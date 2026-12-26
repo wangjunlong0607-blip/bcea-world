@@ -32,7 +32,7 @@ with sync_playwright() as p:
     B.click("#hail"); check("she sits down across from her", until(lambda: B.evaluate("__park.me.sit?.side==='B'"), 120)); check("both see each other seated", until(lambda: A.evaluate("[...__park.others.values()].some(o=>o.body.seated)") and B.evaluate("[...__park.others.values()].some(o=>o.body.seated)")))
     check("the call between them opens by itself", until(lambda: A.evaluate("[...__park.net.links.values()].some(l=>l.up)"))); check("both can choose a task", until(lambda: "选一个任务" in text("小雨") and "Choose a task" in text("Emma")), text("Emma")); shot("小雨", "choose")
     def solve(task, name):
-        A.click(f"#panel .tasks button:has-text('{name}')"); until(lambda: (view("Emma") or {}).get("task") == task); v = view("Emma"); d = B.evaluate("([t,s])=>DU.slots(DU.deal(t,s))", [task, v["seed"]]); return v["seed"], d
+        A.click(f"#panel .tasks button:has-text('{name}')"); until(lambda: all((view(n) or {}).get("task") == task for n in ("小雨", "Emma"))); v = view("Emma"); d = B.evaluate("([t,s])=>DU.slots(DU.deal(t,s))", [task, v["seed"]]); return v["seed"], d
     seed, s = solve("guests", "给四位客人点菜"); ta, tb = text("小雨"), text("Emma"); check("Xiaoyu knows the Hebei dishes, Emma does not", "缸壁" in ta and "clay vat" not in tb); check("Emma knows the Iowa dishes, Xiaoyu does not", "Czech" in tb and "捷克" not in ta); shot("小雨", "guests_a"); shot("Emma", "guests_b")
     def fill(g, i, dish):
         rows = g.locator("#panel .fill .line > button"); rows.nth(i).click(); g.locator("#panel .fill nav button").nth(dish).click(); g.wait_for_timeout(120)
