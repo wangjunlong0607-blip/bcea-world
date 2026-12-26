@@ -29,15 +29,19 @@ export function makePerson(look) {
   const limb = (x, y, gs) => { const o = new THREE.Mesh(mergeGeometries(gs), m); o.position.set(x, y, 0); o.castShadow = true; group.add(o); return o; };
   const arm = s => limb(s * .29, 1.13, [paint(caps(.068, .26, s * .02, -.16, 0), shirt), paint(ball(.072, s * .025, -.38, 0), skin)]);
   const leg = s => limb(s * .11, .62, [paint(caps(.088, .3, 0, -.24, 0), pants), paint(new THREE.CapsuleGeometry(.08, .1, 3, 10).rotateX(Math.PI / 2).translate(0, -.54, .05), "#f2eee6")]);
-  const A = [arm(-1), arm(1)], G = [leg(-1), leg(1)]; let phase = Math.random() * 6, amp = 0;
+  const A = [arm(-1), arm(1)], G = [leg(-1), leg(1)], rest = [...A, ...G].map(o => o.position.clone()); let bike = null, phase = Math.random() * 6, amp = 0;
   return {
     group, waving: 0,
+    get riding() { return !!bike; },
+    /** Sits down on a bicycle (a group with its own wheels on the ground), or gets off with null. */
+    ride(b) { bike?.removeFromParent(); bike = b; if (b) group.add(b); [...A, ...G].forEach((o, i) => { o.position.copy(rest[i]); if (b) { o.position.y += .36; o.position.z += i < 2 ? -.13 : -.27; } }); body.position.set(0, b ? .36 : 0, b ? -.29 : 0); body.rotation.x = b ? .14 : 0; },
     /** speed in m/s drives the walk; t is the clock */
     animate(dt, t, speed) {
+      if (bike) { phase += dt * speed * 1.15; const s = Math.sin(phase); G[0].rotation.x = -.5 + s * .34; G[1].rotation.x = -.5 - s * .34; for (const o of A) o.rotation.x = -1.02; A[0].rotation.z = -.06; A[1].rotation.z = .06; body.position.y = .36 + Math.abs(s) * .012 * Math.min(1, speed); if (this.waving > 0) { this.waving -= dt; A[1].rotation.x = -.2; A[1].rotation.z = 2.5 + Math.sin(t * 11) * .35; } return; }
       amp += ((speed > .2 ? Math.min(1, speed / 4) : 0) - amp) * Math.min(1, dt * 10); phase += dt * (4 + speed * 1.55); const s = Math.sin(phase) * amp;
       G[0].rotation.x = s * .85; G[1].rotation.x = -s * .85; A[0].rotation.x = -s * .8; A[1].rotation.x = s * .8; A[0].rotation.z = -.1; A[1].rotation.z = .1;
       body.position.y = Math.abs(Math.cos(phase)) * .05 * amp + Math.sin(t * 2 + phase * .01) * .008; if (this.waving > 0) { this.waving -= dt; A[1].rotation.x = -.2; A[1].rotation.z = 2.5 + Math.sin(t * 11) * .35; }
     },
-    dispose() { group.removeFromParent(); group.traverse(o => o.geometry?.dispose()); },
+    dispose() { bike?.removeFromParent(); group.removeFromParent(); group.traverse(o => o.geometry?.dispose()); },
   };
 }

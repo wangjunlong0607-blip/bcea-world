@@ -1,4 +1,4 @@
-import test from "node:test"; import assert from "node:assert/strict"; import { WebSocket } from "ws"; import { createPark } from "../server.mjs"; import fs from "node:fs";
+import test from "node:test"; import assert from "node:assert/strict"; import { WebSocket } from "ws"; import { createPark } from "../server.mjs"; import fs from "node:fs"; import { building, toWorld } from "../public/js/layout.mjs"; import { Net } from "../public/js/net.js";
 const RULES = JSON.parse(fs.readFileSync(new URL("../public/content.json", import.meta.url))).rules;
 async function open(env = {}) { const park = createPark({ MAX_PEOPLE: "4", ...env }); await new Promise(r => park.server.listen(0, r)); const port = park.server.address().port; return { ...park, port }; }
 async function visitor(port, extra = {}) {
@@ -36,3 +36,15 @@ test("on the Iowa island: text stays there, the Town Hall has its own vote, and 
   a.send({ t: "chat", text: "hi from Iowa" }); assert.ok(await h.wait(m => m.t === "chat" && m.text === "hi from Iowa")); await pause(150); assert.ok(!b.got.some(m => m.t === "chat")); assert.deepEqual(a.first.votes, { "hebei-2": 0, townhall: 0 });
   b.send({ t: "vote" }); a.send({ t: "vote" }); const v = await b.wait(m => m.t === "vote"); assert.deepEqual(v, { t: "vote", room: "townhall", i: 1 }); a.send({ t: "host", act: "gather" }); await pause(150); assert.ok(!b.got.some(m => m.t === "gather")); h.send({ t: "host", act: "gather" }); const g = await b.wait(m => m.t === "gather"); assert.equal(g.x, 2001); assert.equal(g.z, -36); assert.ok(!h.got.some(m => m.t === "gather")); await p.stop();
 });
+test("in a chamber of the Capitol whoever is at the rostrum reaches everybody there, and nobody outside; riding is seen by others", async () => {
+  const p = await open({ MAX_PEOPLE: "6" }), at = (x, z) => { const q = toWorld(building("capitol"), x, z); return [q.x, q.z]; }, a = await visitor(p.port), b = await visitor(p.port), c = await visitor(p.port), d = await visitor(p.port); a.at(...at(31.9, 0)); b.at(...at(16.6, 9)); c.at(...at(12, 0)); d.at(...at(17, -9)); await pause(150);
+  for (const v of [b, c, d]) a.send({ t: "sig", to: v.first.id, d: { ice: 1 } }); a.send({ t: "chat", text: "order" }); assert.ok(await b.wait(m => m.t === "sig")); assert.ok(await d.wait(m => m.t === "chat" && m.text === "order")); assert.equal(await c.wait(m => m.t === "sig" || m.t === "chat", 300), null);
+  b.send({ t: "sig", to: d.first.id, d: { ice: 2 } }); assert.equal(await d.wait(m => m.t === "sig" && m.d.ice === 2, 300), null);
+  c.send({ t: "flags", mic: false, cam: false, bike: true }); assert.equal((await a.wait(m => m.t === "flags" && m.id === c.first.id)).bike, true); const e = await visitor(p.port); assert.equal(e.first.people.find(q => q.id === c.first.id).bike, true); await p.stop();
+});
+test("the calls: ten people near you, and on top of that everybody when you are at the rostrum", () => {
+  const at = (x, z) => { const q = toWorld(building("capitol"), x, z); return { x: q.x, z: q.z }; }, make = (me, others) => { const n = new Net({}), asked = []; n.id = 1; n.me = me; others.forEach((p, i) => n.people.set(i + 2, { id: i + 2, ...p })); n.offer = id => { asked.push(id); n.links.set(id, { volume: 0, since: performance.now(), up: true }); return Promise.resolve(); }; n.on.volume = () => {}; n.update(); n.update(); return asked; };
+  const crowd = Array.from({ length: 25 }, (_, i) => at(17 + i * .1, -3 + (i % 5) * .4)); assert.equal(make(at(18, 0), crowd).length, 10);
+  assert.equal(make(at(31.9, 0), crowd).length, 25); const heard = make(at(18, 0), [...crowd, at(34.2, 0)]); assert.equal(heard.length, 11); assert.equal(heard[0], 27);
+});
+test("pages are sent packed, and a browser that has them asks only once", async () => { const p = await open(), u = `http://localhost:${p.port}/content.json`, a = await fetch(u); assert.equal(a.headers.get("content-encoding"), "gzip"); assert.ok((await a.json()).rules); const tag = a.headers.get("etag"), b = await fetch(u, { headers: { "if-none-match": tag } }); assert.equal(b.status, 304); const c = await fetch(u, { headers: { "if-none-match": '"old"' } }); assert.equal(c.status, 200); await c.text(); assert.equal((await fetch(`http://localhost:${p.port}/js/main.js`)).headers.get("content-type"), "text/javascript; charset=utf-8"); await p.stop(); });

@@ -45,26 +45,31 @@ p = shape("pole50"); lathe(p, "steel", [(.05, 0), (.03, 4.6)], n=6, cap=False); 
 for x, z in circle(50, 10.8): put("pole50", x, .2, z)
 
 # ============ the Capitol ============
-b = TOWN["capitol"]; E, I, Y = b["E"], b["I"], b["y"]; W2, D2 = 28, 11; A, C_ = W2 - .13, D2 - .13; H = 7.2
+b = TOWN["capitol"]; E, I, Y = b["E"], b["I"], b["y"]; W2, D2 = b["w"] / 2, 11; A, C_ = W2 - .13, D2 - .13; H = 7.2; HC = 9.2; WX = [18.05 + 3.1 * k for k in range(6)]      # HC: how high the two chambers are; WX: the windows of a wing
 fw = [(x - .75, x + .75, Y + 1.1, Y + 4.1, "window") for x in (-11.9,)] + [(-1.5, 1.5, Y, Y + 3.6, "door")]; sw = []      # the chambers have no windows: what you see outside is shut from within
 for L_, M, hs in ((W2, T(0, 0, D2), fw), (W2, T(0, 0, -D2, pi), []), (D2, T(-W2, 0, 0, -pi / 2), sw), (D2, T(W2, 0, 0, pi / 2), sw)): wall(E, None, -L_ - .13, L_ + .13, Y, 9.6, "marble", None, hs, M=M, trim="lime")
-[box(E, "lime", 58, Y, .85, 0, -.01, s * 11.275, bev=0) for s in (-1, 1)]; [box(E, "lime", 1.2, Y, 21.8, s * 28.4, -.01, 0, bev=0) for s in (-1, 1)]; box(E, "lime", 30.4, Y, 21.8, 0, -.01, 0, bev=0)      # hollow under the two chambers, whose floors go down
+[box(E, "lime", 2 * W2 + 2, Y, .85, 0, -.01, s * 11.275, bev=0) for s in (-1, 1)]; [box(E, "lime", 1.2, Y, 21.8, s * (W2 + .4), -.01, 0, bev=0) for s in (-1, 1)]; box(E, "lime", 30.4, Y, 21.8, 0, -.01, 0, bev=0)      # hollow under the two chambers, whose floors go down
 # the front: terrace steps, a porch of columns in the middle, columns on both wings
-box(E, "lime", 22, Y, 3.2, 0, -.01, 12.5, bev=0); steps(E, "conc", 14, Y, 3.6, 14); [(box(E, "lime", 13.9, Y + .55, 3.4, s * 14.4, 0, 12.6, bev=.02), box(E, "lime", .7, Y + .55, 3.7, s * 7.3, 0, 15.75, bev=.02), box(E, "leafy", 12.8, .5, 1.5, s * 14.6, 0, 15.4, bev=.2, seg=2)) for s in (-1, 1)]
+box(E, "lime", 22, Y, 3.2, 0, -.01, 12.5, bev=0); steps(E, "conc", 14, Y, 3.6, 14); [(box(E, "lime", 20.4, Y, 1.6, s * 25.8, 0, 11.75, bev=.02), box(E, "lime", 20.6, Y + .55, 3.4, s * 17.75, 0, 12.6, bev=.02), box(E, "lime", .7, Y + .55, 3.7, s * 7.3, 0, 15.75, bev=.02), box(E, "leafy", 19.4, .5, 1.5, s * 17.95, 0, 15.4, bev=.2, seg=2)) for s in (-1, 1)]
 for x in (-5.6, -3.4, 3.4, 5.6): column(E, "lime", x, 12.9, Y, 6.6, .36, "corinth")
 box(E, "lime", 13.4, .9, 3, 0, Y + 6.6, 12.35, bev=.02); box(E, "lime", 13.9, .22, 3.4, 0, Y + 7.5, 12.4, bev=.02); rail_(E, "lime", -6.6, 13.7, 6.6, 13.7, Y + 7.72)
 for s in (-1, 1):
-    for x in (16.5, 18.4 + 1.75, 21.9 + 1.75, 27.1): column(E, "lime", s * x, 11.75, Y, 6.9, .34, "corinth", 14)
-    box(E, "lime", 12.6, .8, 1.5, s * 21.8, Y + 6.9, 11.8, bev=.02); box(E, "lime", 13, .2, 1.8, s * 21.8, Y + 7.7, 11.85, bev=.02); box(E, "lime", 12.4, .4, 1.6, s * 21.8, Y - .1, 11.8, bev=0)
-    windows(E, [s * x for x in (18.4, 21.9, 25.2)], D2 + .13, Y + 1.1, 1.4, 3); windows(E, [11.9] if s > 0 else [], D2 + .13, Y + 1.1, 1.4, 3); windows(E, [-8.4, 8.4], W2 + .13, Y + 1.1, 1.4, 3, s * pi / 2); windows(E, [s * x for x in (18.4, 21.9, 25.2)], D2 + .13, 6.7, .95, 1, cap=False); windows(E, [s * 11.9, s * 9.2], D2 + .13, 6.7, .95, 1, cap=False); windows(E, [-8.4, -4.2, 0, 4.2, 8.4], W2 + .13, 6.7, .95, 1, s * pi / 2, cap=False); windows(E, [-4.2, 0, 4.2], W2 + .13, Y + 1.1, 1.5, 3, s * pi / 2)
+    for x in [16.5 + 3.1 * k for k in range(7)]: column(E, "lime", s * x, 11.75, Y, 6.9, .34, "corinth", 14)
+    box(E, "lime", 20.4, .8, 1.5, s * 25.8, Y + 6.9, 11.8, bev=.02); box(E, "lime", 20.8, .2, 1.8, s * 25.8, Y + 7.7, 11.85, bev=.02); box(E, "lime", 20.2, .4, 1.6, s * 25.8, Y - .1, 11.8, bev=0); [box(E, "lime", .16, .14, .2, s * (15.9 + i * .33), Y + 7.55, 12.68, bev=0) for i in range(61)]
+    windows(E, [s * x for x in WX], D2 + .13, Y + 1.1, 1.4, 3); windows(E, [11.9] if s > 0 else [], D2 + .13, Y + 1.1, 1.4, 3); windows(E, [-8.4, 8.4], W2 + .13, Y + 1.1, 1.4, 3, s * pi / 2); windows(E, [s * x for x in WX], D2 + .13, 6.7, .95, 1, cap=False); windows(E, [s * 11.9, s * 9.2], D2 + .13, 6.7, .95, 1, cap=False); windows(E, [-8.4, -4.2, 0, 4.2, 8.4], W2 + .13, 6.7, .95, 1, s * pi / 2, cap=False); windows(E, [-4.2, 0, 4.2], W2 + .13, Y + 1.1, 1.5, 3, s * pi / 2)
     [box(E, "lime", .5, 7.9, .2, s * x, Y, D2 + .2, bev=.01) for x in (8.4, 10.3, 13.6)]
     for z in (-10.6, -6.4, -2.1, 2.1, 6.4, 10.6): box(E, "lime", .2, 7.9, .5, s * (W2 + .2), Y, z, bev=.01)
-windows(E, [-25.4, -21.9, -18.4, -11.9, -8, -4, 0, 4, 8, 11.9, 18.4, 21.9, 25.4], D2 + .13, Y + 1.1, 1.4, 3, pi); windows(E, [-25.4, -21.9, -18.4, -11.9, -8, -4, 0, 4, 8, 11.9, 18.4, 21.9, 25.4], D2 + .13, 6.7, .95, 1, pi, cap=False)
-for w, d, h, y in ((57.2, 23.2, .35, 9.4), (56.4, 22.4, .5, 8.95)): e, f = w / 2, d / 2; [(box(E, "lime", e - 8.4, h, d, s * (e + 8.4) / 2, y, 0, bev=0), box(E, "lime", 16.8, h, f - 8.4, 0, y, s * (f + 8.4) / 2, bev=0)) for s in (-1, 1)]   # hollow in the middle
-[box(E, "conc", 19.6, .12, 22, s * 18.2, 9.72, 0, bev=0) for s in (-1, 1)]; [box(E, "conc", 16.8, .12, 2.6, 0, 9.72, s * 9.7, bev=0) for s in (-1, 1)]
-for z in (D2 + .1, -D2 - .1): rail_(E, "lime", -27.8, z, 27.8, z, 9.75, step=.6)
-for s in (-1, 1): rail_(E, "lime", s * 27.9, -D2, s * 27.9, D2, 9.75, step=.6); lathe(E, "white", [(2.6, 0), (2.6, .5), (2.2, 1.2), (1.2, 1.9), (0, 2.1)], s * 11.8, 9.8, 0, 20)
-[(box(E, "marble", 19.6, 2.4, .5, 0, 9.7, s * 9.55, bev=0), box(E, "marble", .5, 2.4, 19.6, s * 9.55, 9.7, 0, bev=0), box(E, "lime", 20.2, .3, .7, 0, 11.9, s * 9.75, bev=.03), box(E, "lime", .7, .3, 20.2, s * 9.75, 11.9, 0, bev=.03)) for s in (-1, 1)]     # hollow: the Rotunda reaches up through it
+windows(E, [*[-x for x in WX], -11.9, -8, -4, 0, 4, 8, 11.9, *WX], D2 + .13, Y + 1.1, 1.4, 3, pi); windows(E, [*[-x for x in WX], -11.9, -8, -4, 0, 4, 8, 11.9, *WX], D2 + .13, 6.7, .95, 1, pi, cap=False)
+for o_, h, y in ((.6, .35, 9.4), (.2, .5, 8.95)):      # cornices: only a rim, because the chambers reach up through the roof
+    [box(E, "lime", 2 * (W2 + o_), h, .1 + o_, 0, y, s * (D2 + o_ / 2 - .05), bev=0) for s in (-1, 1)]; [box(E, "lime", .1 + o_, h, 2 * D2 - .2, s * (W2 + o_ / 2 - .05), y, 0, bev=0) for s in (-1, 1)]
+for s in (-1, 1):
+    box(E, "conc", 7.4, .12, 22, s * 12.1, 9.72, 0, bev=0); box(E, "conc", 16.8, .12, 2.6, 0, 9.72, s * 9.7, bev=0)
+    # the raised roof over each chamber, with a long skylight
+    [box(E, "marble", 21.12, 1.4, .1, s * 25.48, 9.66, e * 10.95, bev=0) for e in (-1, 1)]; [box(E, "marble", .1, 1.4, 21.8, s * x, 9.66, 0, bev=0) for x in (14.97, 35.99)]; box(E, "lime", 21.7, .26, 22.6, s * 25.5, 11.02, 0, bev=.03); box(E, "conc", 20.8, .1, 21.7, s * 25.5, 11.22, 0, bev=0)
+    box(E, "lime", 9.4, .5, 11.4, s * 25.6, 11.25, 0, bev=.03); [box(E, "pane", 9.0, .06, 1.02, s * 25.6, 11.93 + (4.5 - abs(i - 4.5)) * .06, (i - 4.5) * 1.1, bev=0) for i in range(10)]; box(E, "white", 9.1, .25, 11.1, s * 25.6, 11.7, 0, bev=0)
+for z in (D2 + .1, -D2 - .1): rail_(E, "lime", -W2 + .2, z, W2 - .2, z, 9.75, step=.6)
+for s in (-1, 1): rail_(E, "lime", s * (W2 - .1), -D2, s * (W2 - .1), D2, 9.75, step=.6); lathe(E, "white", [(2.6, 0), (2.6, .5), (2.2, 1.2), (1.2, 1.9), (0, 2.1)], s * 11.8, 9.8, 0, 20)
+[(box(E, "marble", 19.6, 2.4, .5, 0, 9.7, s * 9.55, bev=0), box(E, "marble", .5, 2.4, 18.6, s * 9.55, 9.7, 0, bev=0), box(E, "lime", 20.2, .3, .7, 0, 11.9, s * 9.75, bev=.03), box(E, "lime", .7, .3, 18.8, s * 9.75, 11.9, 0, bev=0)) for s in (-1, 1)]     # hollow: the Rotunda reaches up through it
 for i in range(48): a, c = i * pi / 24, (i + 1) * pi / 24; sq = lambda t: 9.8 / max(abs(sin(t)), abs(cos(t))); E.add([(sin(q) * k, 12.12, cos(q) * k) for q, k in ((a, 8.4), (a, sq(a)), (c, sq(c)), (c, 8.4))], [[0, 1, 2, 3]], "conc")
 # the dome: thirty-six columns round the drum, a second storey, ribs, a lantern and a bronze figure
 D_ = "white"; lathe(E, D_, [(9, 0), (9, .4), (8.2, .5), (8.2, 1.5), (7.9, 1.6)], 0, 12.1, 0, 60, cap=False); lathe(E, D_, [(5.9, 0), (5.9, 5)], 0, 13.6, 0, 48, cap=False)
@@ -91,6 +96,10 @@ shell(8.6, 15.2, -C_, C_, "i_bw", "i_coffer3"); shell(-15.2, -8.6, 1.9, C_, "i_c
 def flute(P, m, w, h, d, M, n=6):      # a flat column with grooves, facing +z
     Q = Part(); g = w / n; pts = [(-w / 2, 0), (-w / 2, d)] + [q for i in range(n) for q in ((-w / 2 + g * (i + .2), d), (-w / 2 + g * (i + .38), d - .045), (-w / 2 + g * (i + .62), d - .045), (-w / 2 + g * (i + .8), d))] + [(w / 2, d), (w / 2, 0)]
     [quad(Q, m, (a, 0, c), (e, 0, f), (e, h, f), (a, h, c)) for (a, c), (e, f) in zip(pts, pts[1:])]; box(Q, m, w + .12, .22, d + .07, 0, 0, d / 2, bev=.01); box(Q, m, w + .06, .12, d + .04, 0, h - .34, d / 2, bev=.01); box(Q, m, w + .16, .2, d + .1, 0, h - .2, d / 2, bev=.015); merge(P, Q, M)
+import bpy as _b, bmesh as _bm
+def carved(Q, size=.024, faces=2000):      # one skin over all the pieces
+    me = _b.data.meshes.new("c"); me.from_pydata([tuple(v) for v in Q.v], [], [tuple(f) for f in Q.f]); bm = _bm.new(); bm.from_mesh(me); _bm.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5); _bm.ops.holes_fill(bm, edges=bm.edges, sides=64); _bm.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free(); o = _b.data.objects.new("c", me); _b.context.scene.collection.objects.link(o); a = o.modifiers.new("r", "REMESH"); a.mode = "VOXEL"; a.voxel_size = size; a.adaptivity = 0; q = o.modifiers.new("s", "SMOOTH"); q.factor = .5; q.iterations = 4; d = o.modifiers.new("d", "DECIMATE"); d.use_collapse_triangulate = True; d.ratio = 1
+    dg = _b.context.evaluated_depsgraph_get(); n = len(o.evaluated_get(dg).data.polygons); d.ratio = min(1, faces / max(n * 2, 1)); dg.update(); e = o.evaluated_get(dg).data; m = Q.m[0]; R = Part(); vs = [tuple(v.co) for v in e.vertices]; R.add(vs, [list(p.vertices) for p in e.polygons], m, [[(vs[i][0], vs[i][1]) for i in p.vertices] for p in e.polygons]); _b.data.objects.remove(o); return R
 def person(P, m, M, seed=0, cloak=False, beard=False, scroll=False, dress=False):
     """A standing figure of stone or bronze, 2 m high. Nobody's likeness: only the outline."""
     Q = Part(); r = np.random.default_rng(seed + 7); t = r.uniform(-.06, .06); box(Q, m, .62, .08, .56, 0, 0, 0, bev=.015)
@@ -100,9 +109,12 @@ def person(P, m, M, seed=0, cloak=False, beard=False, scroll=False, dress=False)
     if cloak: lathe(Q, m, [(.36, .1), (.33, .6), (.29, 1.2), (.25, 1.5), (.15, 1.62)], 0, 0, -.06, 18, a0=pi * .62, a1=pi * 1.38, cap=False); lathe(Q, m, [(.15, 1.62), (.25, 1.5), (.29, 1.2), (.33, .6), (.36, .1)], 0, 0, -.07, 18, a0=pi * .62, a1=pi * 1.38, cap=False)
     ball(Q, m, .115, 0, 1.88, .015, (.88, 1.2, 1), 14); ball(Q, m, .12, 0, 1.92, -.02, (.95, 1.02, 1), 12); beard and ball(Q, m, .07, 0, 1.78, .06, (.9, 1.1, .8), 8)
     for s in (-1, 1): e = (s * .3, 1.18, .02); h_ = (s * .2, 1.06, .24) if s > 0 or r.random() < .5 else (s * .3, .9, .06); bar(Q, m, (s * .21, 1.5, 0), e, .062, 8); bar(Q, m, e, h_, .05, 8); ball(Q, m, .055, *h_, n=8); ball(Q, m, .075, s * .21, 1.5, 0, n=8); scroll and s > 0 and bar(Q, m, (h_[0] - .02, h_[1] - .14, h_[2] + .02), (h_[0] + .02, h_[1] + .14, h_[2] + .04), .035, 8)
+    for k in range(9): a = k * 2 * pi / 9 + r.random() * .4; dress and bar(Q, m, (sin(a) * .27, .1, cos(a) * .27), (sin(a) * .16, .95, cos(a) * .15), .03, 6); cloak and a > pi * .62 and a < pi * 1.38 and bar(Q, m, (sin(a) * .35, .12, cos(a) * .35 - .06), (sin(a) * .22, 1.45, cos(a) * .22 - .06), .028, 6)
+    dress or [box(Q, m, .13, .62, .05, e * .1, .62, .16, .12 * e, rx=-.06, bev=.015) for e in (-1, 1)]; dress or [box(Q, m, .07, .3, .03, e * .07, 1.24, .17, 0, rx=-.1, rz=-e * .3, bev=.01) for e in (-1, 1)]; bar(Q, m, (0, 1.86, .12), (0, 1.9, .155), .018, 6); [ball(Q, m, .028, e * .04, 1.915, .115, n=6) for e in (-1, 1)]; ball(Q, m, .05, 0, 1.8, .09, (1, .7, .8), 8)
+    Q = carved(Q)
     merge(P, Q, M)
 def bust(P, m, M): same(P, "bust " + m, M, lambda p: bust1(p, m, Matrix()))
-def bust1(P, m, M): Q = Part(); lathe(Q, m, [(.16, 0), (.1, .06), (.09, .16), (.22, .28), (.26, .42), (.2, .52), (.08, .58), (.07, .66)], n=16, M=T(s=(1.1, 1, .8)), cap=False); ball(Q, m, .13, 0, .8, .02, (.88, 1.2, 1), 14); ball(Q, m, .13, 0, .84, -.02, (.95, 1, 1), 12); merge(P, Q, M)
+def bust1(P, m, M): Q = Part(); lathe(Q, m, [(.16, 0), (.1, .06), (.09, .16), (.22, .28), (.26, .42), (.2, .52), (.08, .58), (.07, .66)], n=16, M=T(s=(1.1, 1, .8)), cap=False); ball(Q, m, .13, 0, .8, .02, (.88, 1.2, 1), 14); ball(Q, m, .13, 0, .84, -.02, (.95, 1, 1), 12); bar(Q, m, (0, .8, .14), (0, .84, .19), .02, 6); [ball(Q, m, .03, e * .045, .855, .135, n=6) for e in (-1, 1)]; ball(Q, m, .055, 0, .72, .1, (1, .7, .8), 8); [ball(Q, m, .035, e * .125, .8, 0, (.5, 1.2, .8), 6) for e in (-1, 1)]; merge(P, carved(Q, .017, 1500), M)
 def pedestal(P, m, x, z, h, w, ry=0): Q = Part(); box(Q, m, w + .14, .12, w + .14, 0, 0, 0, bev=.015); box(Q, m, w, h - .2, w, 0, .12, 0, bev=.01); box(Q, m, w + .1, .08, w + .1, 0, h - .08, 0, bev=.015); merge(P, Q, T(x, Y, z, ry))
 # the Rotunda: rings of sandstone round a white marble disc, fluted pilasters, eight paintings, carved panels, a painted band, 36 windows, the coffered dome with its opening
 RR = 7.9
@@ -147,73 +159,147 @@ for s in (-1, 1): Q = Part(); [box(Q, "i_red2", .55, 3.4, .1, e * 1.75, 0, .08, 
 for z in (-5.4, 0, 5.4): bar(I, "i_gold", (11.9, Y + 5.4, z), (11.9, Y + H, z), .02, 6); lathe(I, "i_gold", [(.05, 0), (.62, .1), (.64, .16), (.08, .32), (.05, .8)], 11.9, Y + 4.9, z, 20, cap=False); [(ball(I, "glow", .07, 11.9 + x_, Y + 5.18, z + z_, n=6), bar(I, "i_gold", (11.9 + x_, Y + 5.04, z + z_), (11.9 + x_, Y + 5.14, z + z_), .02, 5)) for x_, z_ in circle(12, .62)]
 # ---- the two chambers: half circles that rise in steps, seats for the public all round, no windows
 def arcpath(cx, s, r, a0, a1, y, n=14): return [(cx - s * cos(lerp(a0, a1, i / n)) * r, y, sin(lerp(a0, a1, i / n)) * r) for i in range(n + 1)]
-def lying(P, m, pts, y):      # a flat piece of floor, whatever way round its corners are given
-    k = sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(pts, pts[1:] + pts[:1])); pts = pts if k < 0 else pts[::-1]; P.add([(x, y, z) for x, z in pts], [list(range(len(pts)))], m, [[(x / 2, z / 2) for x, z in pts]])
+def clip(pts, x0, x1, z0, z1):      # the part of a flat piece that lies inside a rectangle
+    for ax, v, sg in ((0, x0, 1), (0, x1, -1), (1, z0, 1), (1, z1, -1)):
+        out = []
+        for a, c in zip(pts, pts[1:] + pts[:1]):
+            da, dc = sg * (a[ax] - v), sg * (c[ax] - v)
+            if da >= 0: out.append(a)
+            if da * dc < 0: k = da / (da - dc); out.append((a[0] + (c[0] - a[0]) * k, a[1] + (c[1] - a[1]) * k))
+        pts = out
+        if len(pts) < 3: return []
+    return pts
+ROOM = [15.27, A, -C_, C_]
+def lying(P, m, pts, y, s=0):      # a flat piece of floor, whatever way round its corners are given; s: cut off at the walls of that chamber
+    if s: pts = clip(pts, *(ROOM[:2] if s > 0 else (-ROOM[1], -ROOM[0])), *ROOM[2:])
+    if len(pts) < 3: return
+    k = sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(pts, pts[1:] + pts[:1])); pts = pts if k < 0 else pts[::-1]
+    if abs(k) > 1e-4: P.add([(x, y, z) for x, z in pts], [list(range(len(pts)))], m, [[(x / 2, z / 2) for x, z in pts]])
 def tiers(s, C, mat, edge):
-    rows, cx, st = C["rows"], C["cx"], C["step"]; n = len(rows); g = rows[1] - rows[0]; far = A - abs(cx); at = lambda t, r: (cx - s * cos(t) * r, sin(t) * r); lim = lambda r: math.acos(max(-1, -far / r)) if r > far else pi; N_ = 48
-    for i in range(n):
-        r1 = rows[i] + g / 2; y = Y - st * (n - i); T1 = lim(r1)
-        if i == 0: [lying(I, mat, [(cx, 0), at(T1 * (k / N_ * 2 - 1), r1), at(T1 * ((k + 1) / N_ * 2 - 1), r1)], y) for k in range(N_)]; lying(I, mat, [(cx, 0), at(T1, r1), at(-T1, r1)], y)
-        else: r0 = rows[i] - g / 2; T0 = lim(r0); [lying(I, mat, [at(T0 * (k / N_ * 2 - 1), r0), at(T1 * (k / N_ * 2 - 1), r1), at(T1 * ((k + 1) / N_ * 2 - 1), r1), at(T0 * ((k + 1) / N_ * 2 - 1), r0)], y) for k in range(N_)]
-        for k in range(N_): p, q = at(T1 * (k / N_ * 2 - 1), r1), at(T1 * ((k + 1) / N_ * 2 - 1), r1); p, q = (p, q) if s > 0 else (q, p); quad(I, edge, (q[0], y, q[1]), (p[0], y, p[1]), (p[0], y + st, p[1]), (q[0], y + st, q[1]))
-    X0, X1 = abs(cx) - 15.27, far; ks = sorted({T1 * (k / 64 * 2 - 1) for k in range(65)} | {e * math.atan2(C_, X0) for e in (-1, 1)} | {e * math.atan2(C_, -X1) for e in (-1, 1) if math.atan2(C_, -X1) < T1})
-    def out(t): c, k = cos(t), abs(sin(t)); d = min(X0 / c if c > 1e-6 else 1e9, X1 / -c if c < -1e-6 else 1e9, C_ / k if k > 1e-6 else 1e9); return at(t, max(d, r1))
-    [lying(I, mat, [at(p, r1), out(p), out(q), at(q, r1)], Y) for p, q in zip(ks, ks[1:])]
+    rows, cx, st = C["rows"], C["cx"], C["step"]; n = len(rows); g = rows[1] - rows[0]; N_ = 96; at = lambda k, r: (cx - s * cos(k * 2 * pi / N_) * r, sin(k * 2 * pi / N_) * r); far = 40
+    for i in range(n + 1):
+        y = Y - st * (n - i); r0 = rows[i] - g / 2 if i < n else rows[-1] + g / 2; r1 = rows[i] + g / 2 if i < n else far
+        if i == 0: r0 = 0
+        for k in range(N_):
+            lying(I, mat, [at(k, r0), at(k, r1), at(k + 1, r1), at(k + 1, r0)] if r0 else [(cx, 0), at(k, r1), at(k + 1, r1)], y, s)
+            if i == 0: continue
+            p, q = at(k, r0), at(k + 1, r0)      # the riser, seen from the well, with a dark edge on the step
+            if max(abs(p[1]), abs(q[1])) > C_ + .2 or not (15.2 < min(abs(p[0]), abs(q[0])) and max(abs(p[0]), abs(q[0])) < A + .2): continue
+            p, q = (p, q) if s < 0 else (q, p); quad(I, edge, (p[0], y - st, p[1]), (q[0], y - st, q[1]), (q[0], y, q[1]), (p[0], y, p[1])); u, v = at(k, r0 + .07), at(k + 1, r0 + .07); lying(I, edge, [at(k, r0), u, v, at(k + 1, r0)], y + .006, s)
+def leather(P, m, w, h, d, x, y, z, rx=0): box(P, m, w, h, d, x, y, z, rx=rx, bev=min(w, h, d) * .36, seg=3)
+p = shape("hseat"); leather(p, "i_seat", .5, .11, .46, 0, .38, .02); leather(p, "i_seat", .5, .5, .1, 0, .48, -.24, -.12); box(p, "i_dark", .52, .05, .07, 0, .97, -.3, bev=.015); box(p, "i_dark", .46, .36, .34, 0, .02, 0, bev=.01); [(box(p, "i_dark", .05, .06, .42, e * .27, .6, 0, bev=.018), box(p, "i_dark", .04, .24, .06, e * .27, .38, .14, bev=.01)) for e in (-1, 1)]
+p = shape("mic"); lathe(p, "i_ink", [(.06, 0), (.06, .02), (.02, .035)], n=12); bar(p, "i_ink", (0, .02, 0), (0, .2, .02), .009, 6); bar(p, "i_ink", (0, .2, .02), (0, .36, -.05), .007, 6); ball(p, "i_ink", .024, 0, .375, -.058, (1, 1.1, 1.5), 10)
+p = shape("desklamp"); lathe(p, "i_gold", [(.075, 0), (.07, .015), (.015, .03), (.012, .3)], n=12); lathe(p, "i_gold", [(.03, .33), (.13, .25), (.128, .245)], n=14, cap=False); lathe(p, "i_gold", [(.128, .245), (.03, .33)], n=14, cap=False)
+def lectern(P, m, w=.86, h=1.16, trim="i_gold2", mics=2):
+    """A speaker's stand. Its front, with a wreath on it, looks along +z; the speaker stands behind it."""
+    box(P, m, w + .1, .1, .56, 0, 0, 0, bev=.02); box(P, m, w - .1, h - .28, .42, 0, .1, 0, bev=.012); [box(P, m, .09, h - .28, .05, e * (w / 2 - .1), .1, .215, bev=.012) for e in (-1, 1)]; box(P, "i_wood" if m == "i_dark" else m, w - .34, h - .52, .03, 0, .22, .215, bev=.015); [box(P, trim, w - .3, .02, .02, 0, y, .226, bev=0) for y in (.2, h - .3)]
+    box(P, m, w + .06, .07, .54, 0, h - .2, 0, bev=.02); box(P, m, w + .02, .05, .56, 0, h - .1, .0, rx=.24, bev=.012); box(P, m, w + .02, .05, .04, 0, h - .16, -.27, bev=.01); box(P, "i_paper", .3, .012, .4, -.1, h - .05, -.0, rx=.24, bev=0); box(P, "i_paper", .3, .012, .4, .23, h - .05, -.0, rx=.24, bev=0)
+    lathe(P, trim, [(.15, 0), (.13, .03), (0, .03)], n=24, M=T(0, h * .52, .226, 0, pi / 2)); [ball(P, trim, .03, sin(a) * .19, h * .52 + cos(a) * .19, .235, (1, 1.4, .5), 6) for a in [k * pi / 8 for k in range(16)]]
+    for i in range(mics): there_(P, "mic", (i - (mics - 1) / 2) * .16 + .02, h - .06, .2)
+def there_(P, k, x, y, z, ry=0, s=1): P.inst = getattr(P, "inst", []) + [(k, T(x, y, z, ry, s=s))]
+def door2(P, m, w=1.5, h=2.7):      # two closed doors with a gable, looking along +z
+    box(P, m, w + .4, h + .16, .12, 0, 0, .06, bev=.01); [(box(P, "i_wood", w / 2 - .04, h, .06, e * w / 4, 0, .13, bev=.01), [box(P, "i_dark", w / 2 - .24, .02 + hh, .02, e * w / 4, y, .165, bev=.012) for y, hh in ((.18, .7), (1.08, 1.4))], ball(P, "i_gold", .035, e * .1, 1.05, .2, n=8)) for e in (-1, 1)]; box(P, m, w + .7, .14, .28, 0, h + .14, .12, bev=.02); plate(P, m, [(-w / 2 - .35, 0), (w / 2 + .35, 0), (0, .42)], .16, T(0, h + .28, .02), 0)
+R_o = layout("ROSTRUM")
 def chamber(s, panel, cloth, C, senate):
-    x0, x1 = 15.27, A; X = lambda q: s * q; low = Y - C["step"] * len(C["rows"]); G = Y + 4.1
-    corner(I, "i_white", *sorted((X(x0), X(x1))), Y + H, -C_, C_, up=False); tiers(s, C, "i_stars" if senate else "i_stars2", "i_dark" if senate else "i_brown")
-    sides = [(T(X(x0 + 6.3), 0, -C_), 12.6, ()), (T(X(x0 + 6.3), 0, C_, pi), 12.6, ()), (T(X(x0), 0, 0, s * pi / 2), 2 * C_, ((-1.5, 1.5),)), (T(X(x1), 0, 0, -s * pi / 2), 2 * C_, ((-3.6, 3.6),))]
-    for k, (M, L_, holes) in enumerate(sides):
-        Q = Part(); f = (lambda x: any(p < x < q for p, q in holes)); n = max(3, round(L_ / 2.1)); w_ = L_ / n
+    x0, x1 = 15.27, A; X = lambda q: s * q; low = Y - C["step"] * len(C["rows"]); G = Y + 4.5; mid = (x0 + x1) / 2; L0 = x1 - x0; stone_ = "i_marbw" if senate else "i_wood"; gild = "i_gold2"
+    tiers(s, C, "i_stars" if senate else "i_stars2", "i_dark")
+    # the walls above the height of the other rooms, and a ceiling of deep panels round a long skylight
+    [quad(I, "i_cream", *q) for q in ([(X(x0) if s > 0 else X(x1), Y + H, z), (X(x1) if s > 0 else X(x0), Y + H, z), (X(x1) if s > 0 else X(x0), Y + HC, z), (X(x0) if s > 0 else X(x1), Y + HC, z)][::(1 if z < 0 else -1)] for z in (-C_, C_))]
+    lo_, hi_ = sorted((X(x0), X(x1))); quad(I, "i_cream", (lo_, Y + H, C_), (lo_, Y + H, -C_), (lo_, Y + HC, -C_), (lo_, Y + HC, C_)); quad(I, "i_cream", (hi_, Y + H, -C_), (hi_, Y + H, C_), (hi_, Y + HC, C_), (hi_, Y + HC, -C_))
+    sx, sz = 5.0, 6.2; corner(I, "i_white", lo_, X(mid) - sx, Y + HC, -C_, C_, up=False); corner(I, "i_white", X(mid) + sx, hi_, Y + HC, -C_, C_, up=False); [corner(I, "i_white", X(mid) - sx, X(mid) + sx, Y + HC, *sorted((e * sz, e * C_)), up=False) for e in (-1, 1)]
+    for e in (-1, 1): box(I, "i_white", 2 * sx + .5, .5, .26, X(mid), Y + HC - .28, e * (sz + .12), bev=.03); box(I, "i_white", .26, .5, 2 * sz + .5, X(mid) + e * (sx + .12), Y + HC - .28, 0, bev=.03); box(I, gild, 2 * sx + .1, .05, .06, X(mid), Y + HC - .3, e * (sz + .02), bev=0); box(I, gild, .06, .05, 2 * sz + .1, X(mid) + e * (sx + .02), Y + HC - .3, 0, bev=0)
+    corner(I, "sky", X(mid) - sx, X(mid) + sx, Y + HC + .1, -sz, sz, up=False); [box(I, "i_white", .1, .14, 2 * sz, X(mid) - sx + i * sx / 3, Y + HC - .02, 0, bev=0) for i in range(1, 6)]; [box(I, "i_white", 2 * sx, .14, .1, X(mid), Y + HC - .02, -sz + i * sz / 4, bev=0) for i in range(1, 8)]
+    for u in (x0 + .55 + 1.5, x1 - .55 - 1.5): box(I, "i_white", .3, .24, 2 * C_, X(u), Y + HC - .24, 0, bev=.02)
+    for z in (-9.1, 9.1): box(I, "i_white", L0, .24, .3, X(mid), Y + HC - .24, z, bev=.02)
+    for i in range(6): z = (i - 2.5) * 3.4; [box(I, "i_white", 1.9, .2, .26, X(u), Y + HC - .22, z, bev=.02) for u in (x0 + 1.05, x1 - 1.05)]; [lathe(I, gild, [(0, .05), (.22, .03), (.26, 0)], n=16, M=T(X(u), Y + HC - .01, z + 1.7, 0, pi)) for u in (x0 + 1.05, x1 - 1.05) if i < 5]
+    [(box(I, "i_white", L0, .3, .34, X(mid), Y + HC - .42, e * (C_ - .15), bev=.05), box(I, gild, L0, .04, .36, X(mid), Y + HC - .5, e * (C_ - .14), bev=0)) for e in (-1, 1)]; [(box(I, "i_white", .34, .3, 2 * C_, X(u), Y + HC - .42, 0, bev=.05), box(I, gild, .36, .04, 2 * C_, X(u), Y + HC - .5, 0, bev=0)) for u in (x0 + .15, x1 - .15)]
+    sides = [(T(X(mid), 0, -C_), L0, (), (-4.6, 4.6)), (T(X(mid), 0, C_, pi), L0, (), (-4.6, 4.6)), (T(X(x0), 0, 0, s * pi / 2), 2 * C_, ((-1.5, 1.5),), (-6.3, 6.3)), (T(X(x1), 0, 0, -s * pi / 2), 2 * C_, ((-4.3, 4.3),), ())]
+    for k, (M, L_, holes, doors) in enumerate(sides):
+        Q = Part(); f = (lambda x: any(p < x < q for p, q in holes) or any(abs(x - q) < 1.15 for q in doors)); n = max(3, round(L_ / 2.1)); w_ = L_ / n
         for i in range(n + 1):
             x = -L_ / 2 + i * w_
-            if not f(x): (box(Q, "i_levanto", .34, 2.9, .12, x, .95, .06, bev=.01), box(Q, "i_marbw", .42, .16, .18, x, 3.85, .08, bev=.01), box(Q, "i_marbw", .42, .12, .18, x, .86, .08, bev=.01)) if senate else flute(Q, "i_wood", .36, 4, .13, T(x, 0, 0), 4)
+            if not f(x): (box(Q, "i_levanto", .34, 3.3, .12, x, .95, .06, bev=.01), box(Q, "i_marbw", .42, .16, .18, x, 4.25, .08, bev=.01), box(Q, "i_marbw", .42, .12, .18, x, .86, .08, bev=.01)) if senate else flute(Q, "i_wood", .36, 4.4, .13, T(x, 0, 0), 4)
         for i in range(n):
             x = -L_ / 2 + (i + .5) * w_
-            if f(x - .3) or f(x + .3): continue
-            box(Q, panel, w_, 1.75, .06, x, -.85, .03, bev=0); box(Q, panel, w_ - .7, .6, .03, x, .15, .07, bev=.01); w = w_ - .8
-            quad(Q, "i_damask" if senate else "i_wood", (x - w / 2, 1.2, .04), (x + w / 2, 1.2, .04), (x + w / 2, 3.6, .04), (x - w / 2, 3.6, .04)); [box(Q, "i_gold2" if senate else "i_dark", w + .1, .06, .06, x, y, .04, bev=0) for y in (1.16, 3.56)]; [box(Q, "i_gold2" if senate else "i_dark", .06, 2.4, .06, x + e * w / 2, 1.2, .04, bev=0) for e in (-1, 1)]
+            if any(p < x < q for p, q in holes): continue
+            box(Q, panel, w_ + .01, 2.05, .1, x, -1.2, .05, bev=0); senate or box(Q, "i_wood", w_ + .01, 3.7, .024, x, .84, .012, bev=0); box(Q, "i_dark" if not senate else "i_marbw", w_ + .01, .09, .1, x, .82, .05, bev=.015)
+            if any(abs(x - q) < 1.15 + w_ / 2 - .2 for q in doors): continue
+            box(Q, panel if senate else "i_walnut", w_ - .7, .5, .03, x, .2, .1, bev=.01); w = w_ - .8
+            quad(Q, "i_damask" if senate else "i_walnut", (x - w / 2, 1.2, .04), (x + w / 2, 1.2, .04), (x + w / 2, 4.0, .04), (x - w / 2, 4.0, .04)); [box(Q, gild if senate else "i_dark", w + .1, .06, .06, x, y, .04, bev=0) for y in (1.16, 3.96)]; [box(Q, gild if senate else "i_dark", .06, 2.8, .06, x + e * w / 2, 1.2, .04, bev=0) for e in (-1, 1)]
+            if not senate: same(Q, "sconce", T(x, 2.9, .06), lambda p: (box(p, "i_gold", .12, .3, .04, 0, -.15, 0, bev=.015), [(bar(p, "i_gold", (0, 0, .02), (e * .13, .04, .14), .012, 6), lathe(p, "lampglass", [(.035, 0), (.06, .12), (.05, .2)], e * .13, .06, .14, 10)) for e in (-1, 1)]))
+        for q in doors: P = Part(); door2(P, "i_dark" if not senate else "i_marbw"); merge(Q, P, T(q, 0, .02))
         merge(I, Q, M @ T(0, Y, 0))
-        # the gallery above: a floor that hangs out, a front, two rows of seats, pictures in stone on the wall
-        Q = Part(); dp = 1.6 if k != 3 else 1.1; box(Q, "i_white", L_, .3, dp, 0, 0, dp / 2, bev=.02); box(Q, panel if not senate else "i_marbw", L_ - 2 * dp * (k > 1) + .1, .72, .1, 0, .22, dp - .02, bev=.01); box(Q, "i_gold2", L_ - 2 * dp * (k > 1) + .1, .05, .13, 0, .94, dp - .02, bev=.01)
-        for i in range(round((L_ - 3) / .66)):
-            for r in range(2 if k != 3 else 1): x = -(L_ - 3) / 2 + .33 + i * .66; same(Q, "gseat " + cloth, T(x, .68 - r * .3, .42 + r * .56), lambda p: (box(p, cloth, .5, .08, .4, 0, 0, 0, bev=.02), box(p, cloth, .5, .42, .07, 0, .04, -.2, bev=.02)))
-        box(Q, "i_white", L_, .36, .5, 0, .28, .3, bev=0)
+        # the gallery for the public: a floor that hangs out, its front, seats that rise to the wall
+        Q = Part(); rows_ = 3 if k != 3 else 1; dp = 2.7 if k != 3 else 1.3; cut = 2 * dp * (k > 1); box(Q, "i_white", L_, .3, dp, 0, 0, dp / 2, bev=.02); box(Q, "i_white", L_ - cut, .16, .24, 0, -.1, dp - .16, bev=.04); [box(Q, "i_white", .16, .22, dp - .3, -L_ / 2 + i * w_, -.2, dp / 2, bev=.04) for i in range(1, n)]
+        box(Q, "i_marbw" if senate else "i_wood", L_ - cut + .1, .8, .1, 0, .24, dp - .02, bev=.01); box(Q, gild if senate else "i_dark", L_ - cut + .1, .06, .16, 0, 1.03, dp - .02, bev=.015); [box(Q, gild if senate else "i_dark", w_ - .5, .5, .02, x, .38, dp + .035, bev=.01) if not senate else lathe(Q, gild, [(.18, 0), (.16, .02), (0, .03)], n=18, M=T(x, .64, dp + .03, 0, pi / 2)) for x in [-L_ / 2 + (i + .5) * w_ for i in range(n)] if abs(x) < (L_ - cut) / 2 - .5]
+        for r in range(rows_):
+            z = .5 + r * .76; y = .3 + (rows_ - 1 - r) * .32; y > .3 and box(Q, "i_dark", L_ - .2, y - .29, .78, 0, .29, z + .02, bev=0)
+            for i in range(round((L_ - 3 - 1.4 * (r > 0) * (k > 1)) / .62)): x = -(L_ - 3 - 1.4 * (r > 0) * (k > 1)) / 2 + .31 + i * .62; abs(x) > .7 and same(Q, "gseat " + cloth, T(x, y, z), lambda p: (box(p, cloth, .5, .08, .42, 0, .4, .04, bev=.025), box(p, cloth, .5, .46, .07, 0, .44, -.18, bev=.025), [box(p, "i_dark", .05, .5, .36, e * .28, 0, 0, bev=.01) for e in (-1, 1)]))
         for i in range(n):
             x = -L_ / 2 + (i + .5) * w_
-            if senate: box(Q, "i_navy", .8, 1.25, .04, x, 1.3, .02, bev=0); box(Q, "i_marbw", .5, .14, .34, x, 1.22, .16, bev=.02); bust(Q, "i_paper", T(x, 1.36, .18, s=.95))
-            else: lathe(Q, "i_marbw", [(.48, 0), (.48, .06), (.4, .08), (0, .09)], n=20, M=T(x, 1.95, .0, 0, pi / 2), cap=False); ball(Q, "i_marbw", .22, x, 1.98, .08, (.85, 1.2, .5), 12); ball(Q, "i_marbw", .3, x, 1.68, .05, (1.1, .5, .4), 10)
+            if senate: lathe(Q, "i_navy", [(0, 0), (.44, 0)], n=24, M=T(x, 3.05, .025, 0, pi / 2), cap=False); box(Q, "i_navy", .88, 1.15, .02, x, 1.9, .012, bev=0); box(Q, "i_marbw", .6, .14, .36, x, 1.86, .18, bev=.02); bust(Q, "i_paper", T(x, 2.0, .19, s=1.05))
+            else: lathe(Q, "i_marbw", [(.5, 0), (.5, .06), (.42, .08), (0, .09)], n=24, M=T(x, 2.6, .0, 0, pi / 2), cap=False); ball(Q, "i_marbw", .22, x, 2.65, .08, (.85, 1.2, .5), 14); ball(Q, "i_marbw", .3, x, 2.32, .05, (1.1, .5, .4), 12)
+            box(Q, "i_white", .2, 3.1, .08, x - w_ / 2, 1.0, .03, bev=.02); box(Q, "i_white", .3, .14, .14, x - w_ / 2, 4.02, .05, bev=.02)
         merge(I, Q, M @ T(0, G + .01 * (k < 2), 0))
-    lathe(I, "i_white", [(4.6, 0), (4.6, .22), (4.4, .3), (3.9, .3)], n=40, M=T(X(21.6), Y + H - .32, 0, s=(.82, 1, 1.18)), cap=False, inside=True); lathe(I, "sky", [(0, 0), (3.9, 0)], n=40, M=T(X(21.6), Y + H - .03, 0, s=(.82, 1, 1.18)), cap=False, inside=True); [bar(I, "i_white", (X(21.6) - 3.2, Y + H - .08, z), (X(21.6) + 3.2, Y + H - .08, z), .035, 4) for z in (-3, -1.5, 0, 1.5, 3)]; lathe(I, "i_gold2", [(4.66, 0), (4.66, .06)], n=40, M=T(X(21.6), Y + H - .36, 0, s=(.82, 1, 1.18)), cap=False)
-    # the rostrum: three steps of desks, the president's chair on top, columns and cloth behind
-    top = "i_marbw" if senate else "i_wood"
-    for d_, w_, h_ in ((2.4, 6.4, .5), (1.6, 4.6, .95), (.95, 2.6, 1.4)): box(I, "i_dark", d_, h_, w_, X(x1 - .2 - d_ / 2), low, 0, bev=.02)
-    for d_, w_, h_, t_ in ((2.0, 5.4, .5, .6), (1.2, 3.6, .95, .55), (.55, 1.8, 1.4, .55)): box(I, top, .34, t_, w_, X(x1 - .2 - d_ - .2), low + h_, 0, bev=.02); box(I, "i_dark", .48, .05, w_ + .1, X(x1 - .2 - d_ - .2), low + h_ + t_, 0, bev=.01); [box(I, "i_gold2" if not senate else "i_levanto", .02, t_ - .24, .5, X(x1 - .2 - d_ - .38), low + h_ + .1, (i - 1.5) * w_ / 4.4, bev=0) for i in range(4)]
-    box(I, cloth, .5, 1.05, .62, X(x1 - .45), low + 1.4, 0, bev=.06); [box(I, "i_dark", .5, .3, .06, X(x1 - .5), low + 1.75, e * .36, bev=.02) for e in (-1, 1)]
-    box(I, "i_marbw" if senate else "i_wood", .1, 5.2, 9.2, X(x1 - .05), low, 0, bev=.01)
-    for z in (-3.1, -1.9, 1.9, 3.1): column(I, "i_levanto" if senate else "i_breccia", X(x1 - .34), z, low + 1.0 * (abs(z) < 2), Y + 4.05 - low - 1.0 * (abs(z) < 2), .17, "plain", 16)
-    box(I, "i_marbw", .62, .34, 7.4, X(x1 - .32), Y + 3.8, 0, bev=.02)
-    if senate: Q = Part(); [Q.add([(p, 0, .07 * (i % 2)), (p + .16, 0, .07 * ((i + 1) % 2)), (p + .16, 3.3, .07 * ((i + 1) % 2)), (p, 3.3, .07 * (i % 2))], [[0, 1, 2, 3]], "i_navy") for i, p in enumerate([-1.6 + k * .16 for k in range(20)])]; box(Q, "i_gold2", 3.3, .1, .12, 0, 3.28, .05, bev=.01); ball(Q, "i_gilt", .16, 0, 2.55, .14, (.8, 1.3, .6), 10); ball(Q, "i_gilt", .08, .03, 2.8, .17, n=8); [plate(Q, "i_gilt", [(0, 0), (e * .75, .38), (e * .8, .2), (e * .5, -.12), (e * .1, -.18)][::e], .05, T(0, 2.58, .12), 0) for e in (-1, 1)]; merge(I, Q, T(X(x1 - .14), Y + .45, 0, -s * pi / 2))
-    # the doors stand open against the wall, a carved panel over them
+    # ---- the rostrum: two levels that people walk on, stairs at both ends
+    R = R_o; h1, h2, W_h = low + R["low"], low + R["high"], R["half"]; carpet_ = "i_stars" if senate else "i_stars2"; box3 = lambda m, xa, xb, y, h, w, z=0, bev=.01: box(I, m, xb - xa, h, w, X((xa + xb) / 2), y, z, bev=bev)
+    box3("i_dark", R["x0"], R["x1"], low, R["low"], 2 * W_h, bev=0); box3("i_dark", R["x1"], x1 - .05, low, R["high"], 2 * W_h, bev=0); lying(I, carpet_, [(X(R["x0"]), -W_h), (X(R["x1"]), -W_h), (X(R["x1"]), W_h), (X(R["x0"]), W_h)], h1 + .008); lying(I, carpet_, [(X(R["x1"]), -W_h), (X(x1 - .1), -W_h), (X(x1 - .1), W_h), (X(R["x1"]), W_h)], h2 + .008)
+    for i, t in enumerate(R["stairs"]):
+        H_ = (R["low"], R["high"])[i]; n = round(H_ / .175)
+        for e in (-1, 1):
+            for j in range(n): h = H_ * (n - j) / n - H_ / n * .0; za, zb = W_h + t["run"] * j / n, W_h + t["run"] * (j + 1) / n; j and (box3("i_dark", t["x0"] - .04, t["x1"] + .04, low, H_ * (n - j) / n, zb - za + .02, e * (za + zb) / 2, 0), lying(I, carpet_, [(X(t["x0"] + .1), e * za), (X(t["x1"] - .1), e * za), (X(t["x1"] - .1), e * (zb - .03)), (X(t["x0"] + .1), e * (zb - .03))], low + H_ * (n - j) / n + .006)) or box3("i_dark", t["x0"] - .04, t["x1"] + .04, low, H_, zb - za + .02, e * (za + zb) / 2, 0)
+    def rail(xa, za, ya, xb, zb, yb, e):      # a brass handrail on posts
+        n = max(1, round(math.hypot(xa - xb, za - zb) / .55)); P_ = [(X(lerp(xa, xb, i / n)), lerp(ya, yb, i / n), e * lerp(za, zb, i / n)) for i in range(n + 1)]; [(bar(I, "i_gold", p, (p[0], p[1] + .86, p[2]), .018, 8), ball(I, "i_gold", .03, p[0], p[1] + .88, p[2], n=8)) for p in P_]; [bar(I, "i_gold", (*P_[0][:1], P_[0][1] + h, P_[0][2]), (*P_[-1][:1], P_[-1][1] + h, P_[-1][2]), r, 8) for h, r in ((.86, .026), (.45, .012))]
+    for e in (-1, 1):
+        t, u = R["stairs"]; rail(31.02, W_h, h1, 31.02, W_h + t["run"], low, e); rail(33.2, W_h + .1, h2 - .04, 33.2, W_h + u["run"], low + .02, e); box3(stone_, 32.86, 33.16, low, R["high"] + .05, 1.7, e * (W_h + .85)); box3("i_dark", 32.82, 33.2, h2 + .05, .06, 1.74, e * (W_h + .85))
+        box3(stone_, 35.2, x1 - .04, low, R["high"] + .12, 3.2, e * (W_h + 1.6)); box3("i_dark", 35.16, x1 - .04, h2 + .12, .07, 3.26, e * (W_h + 1.6))
+        [bar(I, "i_gold", (X(35.5), h2 + .18, e * 4.6), (X(35.5), h2 + 3.5, e * 4.6), .024, 8), lathe(I, "i_gold", [(.2, 0), (.2, .05), (.05, .12)], X(35.5), h2 + .18, e * 4.6, 14), ball(I, "i_gold", .06, X(35.5), h2 + 3.55, e * 4.6, n=10)]
+    # the desks along the front of both levels, with panels between small columns
+    def desk(xa, base, top, w, z, items):
+        Q = Part(); hh = top - base; box(Q, stone_, w, hh, .1, 0, 0, .05, bev=.01); box(Q, "i_dark", w + .06, .05, .56, 0, hh, -.2, bev=.015); box(Q, "i_dark", w, .12, .16, 0, 0, .06, bev=.015); m = max(1, round(w / .95)); g = w / m
+        for i in range(m): c = -w / 2 + (i + .5) * g; box(Q, "i_dark" if not senate else "i_levanto", g - .26, hh - .5, .03, c, .28, .1, bev=.012); box(Q, gild, g - .2, .02, .03, c, .24, .11, bev=0); box(Q, gild, g - .2, .02, .03, c, hh - .19, .11, bev=0)
+        for i in range(m + 1): lathe(Q, "i_marbw" if senate else "i_dark", [(.06, .12), (.045, .2), (.04, hh - .14), (.065, hh - .05)], -w / 2 + i * g, 0, .13, 12, cap=False)
+        for kind, a in items:
+            if kind == "paper": box(Q, "i_paper", .22, .012, .3, a, hh + .05, -.22, .1 * sin(a * 9), bev=0); box(Q, "i_paper", .22, .02, .3, a + .28, hh + .05, -.24, -.06, bev=0)
+            elif kind == "screen": box(Q, "i_ink", .42, .28, .025, a, hh + .12, -.12, rx=.2, bev=.008); box(Q, "i_ink", .06, .1, .05, a, hh + .04, -.13, bev=0); box(Q, "i_ink", .2, .015, .14, a, hh + .05, -.13, bev=0)
+            elif kind == "books": [box(Q, ("i_red2", "i_navy", "i_dark")[j % 3], .06, .2 + .03 * (j % 2), .16, a + j * .066, hh + .05, -.16, bev=.004) for j in range(5)]
+            elif kind == "gavel": lathe(Q, "i_dark", [(.09, 0), (.09, .03), (.07, .035)], a, hh + .05, -.2, 16); bar(Q, "i_wood", (a - .06, hh + .115, -.2), (a + .22, hh + .1, -.26), .012, 8); lathe(Q, "i_wood", [(0, -.07), (.036, -.07), (.036, -.045), (.028, -.04), (.028, .04), (.036, .045), (.036, .07), (0, .07)], n=14, M=T(a - .06, hh + .12, -.2, .2, pi / 2), cap=False)
+            else: there_(Q, kind, a, hh + .05, -.12)
+        merge(I, Q, T(X(xa), base, z, -s * pi / 2))
+    for e in (-1, 1): desk(R["x0"], low, h1 + .8, W_h - .62, e * (W_h + .62) / 2, [("paper", -1.1), ("screen", -.35), ("mic", .5), ("books", .95)] if e < 0 else [("screen", -1.0), ("paper", -.1), ("mic", .55), ("desklamp", 1.3)])
+    box3(stone_, R["x0"], R["x0"] + .1, low, R["low"] + .1, 1.3); Q = Part(); lectern(Q, "i_dark" if not senate else "i_marbw", 1.04, 1.18, gild, 3); merge(I, Q, T(X(R["x0"] + .26), h1 + .008, 0, -s * pi / 2))
+    desk(R["x1"], h1, h2 + .84, 3.2, 0, [("gavel", -.75), ("mic", -.1), ("mic", .1), ("paper", .3), ("desklamp", 1.15), ("books", -1.45)]); [desk(R["x1"], h1, h2 + .74, W_h - 1.66, e * (W_h + 1.66) / 2, [("paper", -.6 * e), ("mic", .3)]) for e in (-1, 1)]
+    # the high chair
+    Q = Part(); cl = "i_seat" if not senate else "i_navy"; box(Q, "i_dark", .7, .34, .62, 0, 0, 0, bev=.03); leather(Q, cl, .62, .16, .6, 0, .34, .03); leather(Q, cl, .62, .95, .14, 0, .52, -.26, -.06); [(box(Q, "i_dark", .09, 1.2, .12, e * .37, .3, -.28, bev=.02), box(Q, "i_dark", .1, .08, .56, e * .37, .64, 0, bev=.03), box(Q, "i_dark", .08, .32, .08, e * .37, .34, .22, bev=.015), ball(Q, "i_dark", .06, e * .37, 1.54, -.28, n=10)) for e in (-1, 1)]; box(Q, "i_dark", .8, .12, .12, 0, 1.44, -.29, bev=.04); ball(Q, gild, .09, 0, 1.56, -.25, (1.4, .9, .5), 10); merge(I, Q, T(X(35.22), h2 + .008, 0, -s * pi / 2))
+    # behind it: a wall of stone or wood, four columns, a beam with the motto of the house on it (the page writes the words)
+    top_ = G - .02; box3(stone_, x1 - .16, x1 - .02, low, top_ - low, 2 * W_h + .3); 
+    for e in (-1, 1): Q = Part(); w, hh = 1.9, top_ - h2 - 1.3; quad(Q, "i_damask" if senate else "i_walnut", (-w / 2, 0, .02), (w / 2, 0, .02), (w / 2, hh, .02), (-w / 2, hh, .02)); [box(Q, gild if senate else "i_dark", w + .1, .07, .06, 0, y, .02, bev=.01) for y in (-.035, hh - .035)]; [box(Q, gild if senate else "i_dark", .07, hh, .06, k * w / 2, 0, .02, bev=.01) for k in (-1, 1)]; merge(I, Q, T(X(x1 - .17), h2 + .4, e * 2.75, -s * pi / 2))
+    for z in (-3.95, -1.55, 1.55, 3.95): box3("i_marbw", x1 - .62, x1 - .02, h2, .16, .62, z, .015); column(I, "i_levanto" if senate else "i_breccia", X(x1 - .33), z, h2 + .16, top_ - .5 - h2 - .16, .2, "ionic" if senate else "plain", 20)
+    box3("i_marbw", x1 - .66, x1 - .02, top_ - .5, .5, 2 * W_h + .4, 0, .02); box3(gild, x1 - .69, x1 - .02, top_ - .5, .04, 2 * W_h + .44, 0, 0)
+    if senate: Q = Part(); [Q.add([(p, 0, .07 * (i % 2)), (p + .16, 0, .07 * ((i + 1) % 2)), (p + .16, 3.5, .07 * ((i + 1) % 2)), (p, 3.5, .07 * (i % 2))], [[0, 1, 2, 3]], "i_navy") for i, p in enumerate([-1.36 + k * .16 for k in range(17)])]; box(Q, gild, 2.8, .1, .12, 0, 3.46, .05, bev=.01); ball(Q, "i_gilt", .16, 0, 2.75, .14, (.8, 1.3, .6), 12); ball(Q, "i_gilt", .08, .03, 3.0, .17, n=10); [[plate(Q, "i_gilt", [(0, 0), (e * w, h), (e * (w + .05), h - .16), (e * w * .6, -.16), (e * .1, -.2)][::e], .04, T(0, 2.76, .1 + .015 * j), 0) for j, (w, h) in enumerate(((.75, .4), (.66, .27), (.55, .14)))] for e in (-1, 1)]; merge(I, Q, T(X(x1 - .2), h2 + .55, 0, -s * pi / 2))
+    else:      # two bundles of bronze rods with an axe, as on both sides of the real one
+        for e in (-1, 1): Q = Part(); [bar(Q, "i_bronze", (cos(a) * .15, .1, sin(a) * .15), (cos(a) * .13, 2.4, sin(a) * .13), .04, 6) for a in [i * 2 * pi / 11 for i in range(11)]]; [lathe(Q, "i_gilt", [(.2, 0), (.21, .04), (.2, .08)], 0, y, 0, 20) for y in (.12, .8, 1.5, 2.25)]; plate(Q, "i_bronze", [(.1, 1.75), (.42, 1.66), (.46, 1.95), (.42, 2.2), (.1, 2.1)], .05, T(), 0); lathe(Q, "i_gilt", [(.18, 0), (.2, .1), (.06, .18), (.1, .3), (0, .42)], 0, 2.36, 0, 16); merge(I, Q, T(X(x1 - .42), h2 + .62, e * 2.75, -s * pi / 2))
+    # the doors stand open against the wall, a carved panel over them, a clock on the gallery's front
     for e in (-1, 1): Q = Part(); box(Q, "i_dark", 1.0, 2.7, .07, 0, 0, 0, bev=.01); [box(Q, "i_wood", .74, .95, .03, 0, .25 + i * 1.2, .04, bev=.015) for i in (0, 1)]; ball(Q, "i_gold", .04, .4 * e, 1.15, .07, n=8); merge(I, Q, T(X(15.2 + .16), Y, e * 1.72, s * pi / 2))
     Q = Part(); box(Q, "i_marbw", 2.9, .2, .22, 0, 2.86, .1, bev=.02); quad(Q, "i_relief", (-.9, 3.08, .1), (.9, 3.08, .1), (.9, 3.95, .1), (-.9, 3.95, .1), uv=[(0, 0), (1.6, 0), (1.6, 1), (0, 1)]); merge(I, Q, T(X(x0), Y, 0, s * pi / 2))
+    Q = Part(); lathe(Q, "i_gilt", [(.3, 0), (.32, .05), (.26, .07)], n=28, M=T(0, 0, 0, 0, pi / 2)); lathe(Q, "i_paper", [(.25, .07), (0, .075)], n=28, M=T(0, 0, 0, 0, pi / 2), cap=False); [box(Q, "i_ink", .014, .04, .01, sin(a) * .21, cos(a) * .21 - .02, .08, bev=0) for a in [i * pi / 6 for i in range(12)]]; bar(Q, "i_ink", (0, 0, .09), (.08, .1, .09), .008, 4); bar(Q, "i_ink", (0, 0, .09), (-.05, .17, .09), .006, 4); merge(I, Q, T(X(x0 + 2.72), G + .62, 0, s * pi / 2))
     return low
 HL_ = layout("HOUSE"); SL_ = layout("SENATE"); lowH = chamber(1, "i_wood", "i_brown", HL_, False); lowS = chamber(-1, "i_dark", "i_blue", SL_, True)
 lev = lambda C, i: Y - C["step"] * (len(C["rows"]) - i)
-for ri, r in enumerate(HOUSE):
-    n = max(6, round(r * 1.3 / .55)); yy = lev(HL_, ri) - Y
-    for q in (-1, 1): a0 = math.asin(1.35 / r); a1 = min(1.25, math.asin(min(1, 10.2 / r))); path = arcpath(25.4, 1, r, q * a0, q * a1, Y + yy, n); sweep(I, "i_brown", path, [(q * .24, .4), (-q * .24, .4), (-q * .24, .48), (q * .24, .48)]); sweep(I, "i_brown", [(x - .22 * cos(lerp(q * a0, q * a1, i / n)), y, z + .22 * sin(lerp(q * a0, q * a1, i / n))) for i, (x, y, z) in enumerate(path)], [(.05, .45), (-.05, .45), (-.05, .98), (.05, .98)]); sweep(I, "i_wood", path, [(.2, 0), (-.2, 0), (-.2, .4), (.2, .4)]); sweep(I, "i_dark", [(x - .23 * cos(lerp(q * a0, q * a1, i / n)), y, z + .23 * sin(lerp(q * a0, q * a1, i / n))) for i, (x, y, z) in enumerate(path)], [(.065, .98), (-.065, .98), (-.065, 1.03), (.065, 1.03)])
-# the hopper: a wooden box on the clerk's desk, where a bill begins
-hy = lowH + .06; box(I, "i_wood", .8, .82, .7, 23.4, hy, 2.2, bev=.015); box(I, "i_dark", .44, .3, .5, 23.4, hy + .82, 2.2, bev=.012); box(I, "i_ink", .36, .01, .42, 23.4, hy + 1.121, 2.2, bev=0); box(I, "i_paper", .03, .26, .3, 23.38, hy + 1.02, 2.2, rz=.18, bev=0); box(I, "i_paper", .03, .24, .3, 23.46, hy + 1.0, 2.2, rz=-.1, bev=0)
+# House: seats of brown leather, side by side along each row; nobody has a place of their own there
+SEATS_H = 0
+for ri, a0, a1 in HL_["arcs"]:
+    r = HL_["rows"][ri]; n = int((a1 - a0) * r / .57); g = (a1 - a0) / n; y = lev(HL_, ri); SEATS_H += n
+    for i in range(n): a = a0 + (i + .5) * g; there(b, "hseat", HL_["cx"] - cos(a) * r, y, sin(a) * r, math.atan2(cos(a), -sin(a)))
+    for a in (a0, a1): e = 1 if a == a1 else -1; q = a + e * .03 / r; box(I, "i_dark", .07, .92, .62, HL_["cx"] - cos(q) * (r + .06), y, sin(q) * (r + .06), math.atan2(cos(a), -sin(a)), bev=.025)
+print("seats in the House:", SEATS_H)
+for x, z in layout("WELL"): Q = Part(); lectern(Q, "i_dark", .7, 1.12, "i_gold2", 2); merge(I, Q, T(x, lowH, z, -pi / 2))
+# the hopper: a wooden box beside the clerks' desk, where a bill begins
+hx, hz = 30.3, 3.6; hy = lowH; box(I, "i_wood", .7, .82, .62, hx, hy, hz, bev=.015); box(I, "i_dark", .44, .3, .5, hx, hy + .82, hz, bev=.012); box(I, "i_ink", .36, .01, .42, hx, hy + 1.121, hz, bev=0); box(I, "i_paper", .03, .26, .3, hx - .02, hy + 1.02, hz, rz=.18, bev=0); box(I, "i_paper", .03, .24, .3, hx + .06, hy + 1.0, hz, rz=-.1, bev=0)
 # Senate: one hundred desks, one for each senator
-p = shape("sdesk"); box(p, "i_dark", .62, .16, .46, 0, .62, .1, bev=.015); box(p, "i_dark", .64, .03, .48, 0, .78, .1, rx=.08, bev=.008); box(p, "i_wood", .5, .012, .34, 0, .805, .11, rx=.08, bev=0); [lathe(p, "i_dark", [(.028, 0), (.018, .1), (.03, .4), (.024, .62)], x, 0, z, 7, cap=False) for x in (-.27, .27) for z in (-.08, .28)]; box(p, "i_brown", .44, .07, .42, 0, .42, -.36, bev=.02); box(p, "i_brown", .42, .44, .06, 0, .5, -.56, bev=.03); [bar(p, "i_dark", (x, 0, z), (x, .44, z), .018, 5) for x in (-.18, .18) for z in (-.52, -.2)]; [box(p, "i_dark", .05, .05, .38, x, .62, -.36, bev=.01) for x in (-.24, .24)]
-SEATS = 0
-for ri, (r, n) in enumerate(zip(SENATE, (4, 5, 6, 7, 8, 9, 11))):
-    for q in (-1, 1):
-        a0 = math.asin(1.4 / r); a1 = min(1.3, a0 + (n - 1) * (.86 if n < 11 else .84) / r)
-        for i in range(n): a = q * lerp(a0, a1, i / (n - 1)); there(b, "sdesk", -25.4 + cos(a) * r, lev(SL_, ri), sin(a) * r, math.atan2(-cos(a), -sin(a))); SEATS += 1
-assert SEATS == 100, SEATS
-[(bar(I, "i_gold", (s * 27.2, lo, z), (s * 27.2, lo + 3.4, z), .025, 8), lathe(I, "i_gold", [(.2, 0), (.2, .05), (.05, .1)], s * 27.2, lo, z, 12), ball(I, "i_gold", .07, s * 27.2, lo + 3.45, z, n=8)) for s, lo in ((-1, lowS), (1, lowH)) for z in (-3.7, 3.7)]
+p = shape("sdesk"); box(p, "i_dark", .62, .16, .46, 0, .62, .1, bev=.015); box(p, "i_dark", .64, .03, .48, 0, .78, .1, rx=.08, bev=.008); box(p, "i_wood", .5, .012, .34, 0, .805, .11, rx=.08, bev=0); box(p, "i_paper", .2, .012, .27, -.1, .815, .1, .1, rx=.08, bev=0); lathe(p, "i_ink", [(.025, 0), (.03, .03), (.015, .045)], .2, .8, .27, 8); [lathe(p, "i_dark", [(.028, 0), (.018, .1), (.03, .4), (.024, .62)], x, 0, z, 7, cap=False) for x in (-.27, .27) for z in (-.08, .28)]; leather(p, "i_seat", .44, .09, .42, 0, .42, -.36); leather(p, "i_seat", .42, .46, .08, 0, .5, -.56, -.08); [bar(p, "i_dark", (x, 0, z), (x, .44, z), .018, 5) for x in (-.18, .18) for z in (-.52, -.2)]; [(box(p, "i_dark", .05, .05, .38, x, .62, -.36, bev=.01), bar(p, "i_dark", (x, .42, -.2), (x, .62, -.2), .014, 5)) for x in (-.24, .24)]
+for ri, a in SL_["desks"]: r = SL_["rows"][ri]; there(b, "sdesk", SL_["cx"] + cos(a) * r, lev(SL_, ri), sin(a) * r, math.atan2(-cos(a), -sin(a)))
+assert len(SL_["desks"]) == 100
 # the meeting room: committees sit here, and the two houses settle their differences here
 def table(x, z, w, d, m="i_dark"): box(I, m, w, .07, d, x, Y + .7, z, bev=.02); [box(I, m, .3, .7, d * .7 if w < d else .3, x + a, Y, z, bev=.02) for a in ((-w * .3, w * .3) if w >= d else (0,))]
 books(I, T(-14.94, Y, 6.3, pi / 2), 3, 5, 21, h=.36)
@@ -283,19 +369,19 @@ def bay(P, m, x, z, y0, h, w=2.7, d=.95, trim="white", floors=((1.0, 1.5),), roo
         L = math.hypot(x1 - x0, z1 - z0); ry = -math.atan2(z1 - z0, x1 - x0); q = Part(); quad(q, m, (-L / 2, 0, 0), (L / 2, 0, 0), (L / 2, h, 0), (-L / 2, h, 0)); [panes(q, 0, yy, .02, min(L - .4, 1.0), hh, trim=trim, cols=1) for yy, hh in floors]; merge(Q, q, T((x0 + x1) / 2, 0, (z0 + z1) / 2, ry))
     Q.add([(a * 1.06, h + .02, c * 1.1) for a, c in pts] + [(a * .5, h + .75, 0) for a, c in (pts[0], pts[-1])], [[0, 1, 4], [1, 2, 5, 4], [2, 3, 5]], roof); Q.add([(a * 1.08, h, c * 1.12) for a, c in pts] + [(a * 1.08, h + .16, c * 1.12) for a, c in pts], [[0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6]], trim); merge(P, Q, T(x, y0, z))
 for k in range(R_["n"]):
-    x, zf = R_["x0"] + k * R_["step"], -41.5; m = BR[k % len(BR)]; tr = ("white", "cream", "white", "ink", "cream", "white")[k]
-    if k != R_["open"]: box(E_, m, 7.56, 9.1, 15, x, 0, -49, bev=0)
+    x, zf = R_["x0"] + k * R_["step"], R_["z"] + 7.5; m = BR[k % len(BR)]; tr = ("white", "cream", "white", "ink", "cream", "white")[k]
+    if k != R_["open"]: box(E_, m, 7.56, 9.1, 15, x, 0, R_["z"], bev=0)
     else:
         q = TOWN["rowhouse"]; P = q["E"]; wall(P, None, -3.8, 3.8, 0, 9.1, m, None, [(-2.75, -1.45, .9, 3.2, "door"), (.35, 1.35, 1.75, 3.35, "window"), (1.65, 2.65, 1.75, 3.35, "window")], M=T(0, 0, 7.5), trim=tr); wall(P, None, -3.8, 3.8, 0, 9.1, m, None, [(-3.2, -2.1, 1.9, 3.2, "window")], M=T(0, 0, -7.5, pi), trim=tr); [quad(P, m, *(((s * 3.79, 0, s * 7.5), (s * 3.79, 0, -s * 7.5), (s * 3.79, 9.1, -s * 7.5), (s * 3.79, 9.1, s * 7.5)))) for s in (1, -1)]; quad(P, "metal", (-3.8, 9.0, 7.5), (3.8, 9.0, 7.5), (3.8, 9.0, -7.5), (-3.8, 9.0, -7.5))
-    box(E_, "metal", 7.4, .08, 14.6, x, 9.06, -49, bev=0); box(E_, tr, 7.6, .5, .5, x, 8.7, zf + .1, bev=.04); box(E_, tr, 7.7, .14, .75, x, 9.2, zf + .2, bev=.02); [box(E_, tr, .16, .4, .36, x - 3.4 + i * .85, 8.4, zf + .16, bev=.03) for i in range(9)]
+    box(E_, "metal", 7.4, .08, 14.6, x, 9.06, R_["z"], bev=0); box(E_, tr, 7.6, .5, .5, x, 8.7, zf + .1, bev=.04); box(E_, tr, 7.7, .14, .75, x, 9.2, zf + .2, bev=.02); [box(E_, tr, .16, .4, .36, x - 3.4 + i * .85, 8.4, zf + .16, bev=.03) for i in range(9)]
     if k != R_["open"]: bay(E_, m, x + 1.5, zf, 0, 8.1, trim=tr, floors=((1.7, 1.6), (4.6, 1.6), (6.5, 1.1)))
     else: bay(E_, m, x + 1.5, zf, 4.1, 4, trim=tr, floors=((.6, 1.6), (2.5, 1.1)))
-    panes(E_, x - 2.1, 4.7, zf + .02, .95, 1.6, trim=tr); panes(E_, x - 2.1, 6.75, zf + .02, .85, 1.1, trim=tr); [panes(E_, x + a, y, -56.52, .95, 1.4, pi, trim=tr) for a in (-2, 1.6) for y in (4.6, 6.8)]; box(E_, tr, 1.7, .3, .3, x - 2.1, 3.3, zf + .12, bev=.03)
+    panes(E_, x - 2.1, 4.7, zf + .02, .95, 1.6, trim=tr); panes(E_, x - 2.1, 6.75, zf + .02, .85, 1.1, trim=tr); [panes(E_, x + a, y, R_["z"] - 7.52, .95, 1.4, pi, trim=tr) for a in (-2, 1.6) for y in (4.6, 6.8)]; box(E_, tr, 1.7, .3, .3, x - 2.1, 3.3, zf + .12, bev=.03)
     if k != R_["open"]: Q = Part(); leaf(Q, 0, .9, 0, 0, ("red", "green", "navy", "teal", "ink", "gold")[k], w=1.1, h=2.2, trim=tr, knob="gold", glass=0); box(Q, "pane", 1.1, .34, .04, 0, 3.16 - .02, 0, bev=0); merge(E_, Q, T(x - 2.1, 0, zf + .02)); box(E_, "ink", 1.1, .8, .05, x + 1.5, .3, zf + .97, bev=0)
     box(E_, "conc", 1.8, .9, .9, x - 2.1, 0, zf + .45, bev=.015); steps(E_, "conc", 1.7, .9, 1.7, zf + .9, 5, x - 2.1)
     for s in (-1, 1): bar(E_, "ink", (x - 2.1 + s * .92, 1.85, zf + .1), (x - 2.1 + s * .92, 1.85, zf + .9), .022, 5); bar(E_, "ink", (x - 2.1 + s * .92, 1.85, zf + .9), (x - 2.1 + s * .92, .95, zf + 2.6), .022, 5); [bar(E_, "ink", (x - 2.1 + s * .92, .9 * max(0, 1 - max(0, (d - .9) / 1.7)), zf + d), (x - 2.1 + s * .92, 1.85 - .9 * max(0, (d - .9) / 1.7), zf + d), .012, 4) for d in (.1, .5, .9, 1.33, 1.75, 2.2, 2.6)]
-    for i in range(12): bar(E_, "ink", (x - .7 + i * .4, 0, -38.95), (x - .7 + i * .4, .85, -38.95), .012, 4) if x - .7 + i * .4 < x + 3.7 else None
-    bar(E_, "ink", (x - .7, .82, -38.95), (x + 3.7, .82, -38.95), .016, 4); box(E_, "leafy", 2.3, .55, .7, x + 1.5, 0, -39.7, bev=.2, seg=2) if k % 2 else [ball(E_, "leafy", .34, x + .8 + i * .7, .3, -39.7, n=8) for i in range(3)]
+    for i in range(12): bar(E_, "ink", (x - .7 + i * .4, 0, zf + 2.55), (x - .7 + i * .4, .85, zf + 2.55), .012, 4) if x - .7 + i * .4 < x + 3.7 else None
+    bar(E_, "ink", (x - .7, .82, zf + 2.55), (x + 3.7, .82, zf + 2.55), .016, 4); box(E_, "leafy", 2.3, .55, .7, x + 1.5, 0, zf + 1.8, bev=.2, seg=2) if k % 2 else [ball(E_, "leafy", .34, x + .8 + i * .7, .3, zf + 1.8, n=8) for i in range(3)]
 b = TOWN["rowhouse"]; I, Y = b["I"], b["y"]; A, C_ = 3.67, 7.37; H = 2.9
 for L_, M, hs in ((A, T(0, 0, 7.5), [(-2.75, -1.45, Y, 3.2, "door"), (.35, 1.35, 1.75, 3.35, "door"), (1.65, 2.65, 1.75, 3.35, "door")]), (A, T(0, 0, -7.5, pi), [(-3.2, -2.1, 1.9, 3.2, "door")]), (C_, T(-3.8, 0, 0, -pi / 2), []), (C_, T(3.8, 0, 0, pi / 2), [])): wall(None, I, -L_, L_, Y, Y + H, None, "i_cream", hs, M=M)
 [inner(b, k, w, H, *c) for k, (w, c) in enumerate(zip(PLAN["rowhouse"], (("i_cream", "i_sage"), ("i_sage", "i_sage"), ("i_sage", "i_sage"))))]; corner(I, "i_floor", -A, A, Y + .012, -3.1, C_); corner(I, "i_vct", -A, A, Y + .012, -C_, -3.1); corner(I, "i_white", -A, A, Y + H, -C_, C_, up=False); quad(I, "i_brick2", (-A + .005, Y, 7.37), (-A + .005, Y, -3), (-A + .005, Y + H, -3), (-A + .005, Y + H, 7.37), scale=2)
@@ -346,7 +432,7 @@ def block(x, z, w, d, h, m, ry=0, n=6, rows=((1.4, 2.6), (5.2, 2)), trim="lime",
     merge(E_, Q, T(x, 0, z, ry))
 block(26.5, -15.6, 20.6, 4.2, 6.8, "stone", 0, 7, ((1.3, 2), (4.1, 1.4)), porch=7, dome=(2.0, .9, "copper", 1.8))                       # the museum of natural history, turned to the Mall
 block(98.5, 19, 21, 18, 9.6, "stone", -pi / 2, 7, ((1.6, 2.6), (5.8, 2.2)), porch=8.5, dome=(4.4, 1.8, "copper", 4))       # the Library of Congress
-block(73.5, 47, 32, 17, 10.4, "marble", pi, 11, ((1.4, 2.2), (4.6, 2), (7.6, 1.5)), porch=11)                                  # offices of the House
+block(73.5, 58, 32, 17, 10.4, "marble", pi, 11, ((1.4, 2.2), (4.6, 2), (7.6, 1.5)), porch=11)                                  # offices of the House
 # the red Castle, first building of the Smithsonian
 Q = Part(); R9 = "redstone"; box(Q, R9, 17, 6, 4.6, 0, 0, 0, bev=0); P = Part(); slope(P, "slate", R9, 17, 4.8, 6, 1.8, .15, gable=R9); merge(Q, P); [windows(Q, [-7 + i * 2 for i in range(8) if abs(-7 + i * 2) > 2], 2.3, y, .8, h, trim=R9, cap=True) for y, h in ((1, 2), (3.9, 1.3))]
 for x, z, w, h, sp in ((-1.7, 2.6, 1.8, 11.4, 0), (1.7, 2.6, 1.9, 13.6, 1), (-8.4, 1.4, 1.8, 8.6, 1), (8.4, 1.4, 2, 9.4, 0), (4.8, -1.6, 1.5, 10.2, 1)):
@@ -461,6 +547,7 @@ for x, z, a, n in DC["docks"]:
     M = T(x, 0, z, a)
     for i in range(n): put("dock", (i - n / 2) * .86, 0, 0, 0, M=M); i != (n * 2) // 3 and put("sharebike", (i - n / 2) * .86, .02, -.0, 0, M=M)      # one dock stays empty: somebody is out riding
     put("kiosk", n / 2 * .86, 0, .2, pi, M=M)
+p = stock("bike"); merge(p, LIB["sharebike"], T(s=(1.002, 1.002, 1.002)))      # the one a visitor rides
 p = stock("cyclist"); b_ = LIB["sharebike"]; merge(p, b_); [bar(p, m, a, c, r, 6) for m, a, c, r in (("navy", (-.09, .95, -.26), (-.1, .72, .12), .075), ("navy", (-.1, .72, .12), (-.12, .33, -.02), .055), ("navy", (.09, .95, -.26), (.1, .62, .1), .075), ("navy", (.1, .62, .1), (.12, .2, -.1), .055), ("teal", (-.17, 1.4, -.06), (-.24, 1.18, .1), .05), ("teal", (-.24, 1.18, .1), (-.24, 1.08, .24), .042), ("teal", (.17, 1.4, -.06), (.24, 1.18, .1), .05), ("teal", (.24, 1.18, .1), (.24, 1.08, .24), .042))]
 lathe(p, "teal", [(.14, 0), (.17, .3), (.18, .46), (.08, .54)], n=12, M=T(0, .94, -.28, 0, .38), cap=False); ball(p, "tan2", .11, 0, 1.6, .02, (.9, 1.15, 1), 12); lathe(p, "white", [(.135, 0), (.13, .06), (.09, .13), (0, .15)], 0, 1.62, .01, 12, cap=False); [box(p, "ink", .08, .05, .2, s * .12, .28 - (s > 0) * .13, .0 - (s > 0) * .08, bev=.02) for s in (-1, 1)]
 
@@ -496,16 +583,16 @@ q = DC["pool"]; [box(E_, "marble", q["x1"] - q["x0"] + 1.2, .3, .6, (q["x0"] + q
 q = DC["basin"]; sweep(E_, "conc", [(q["x"] + sin(a) * (q["a"] + .5), 0, q["z"] + cos(a) * (q["b"] + .5)) for a in [k * 2 * pi / 72 for k in range(72)]], [(.3, 0), (-.3, 0), (-.3, .28), (.3, .28)], closed=True)
 [bar(E_, "ink", (q["x"] + sin(a) * (q["a"] + .55), .28, q["z"] + cos(a) * (q["b"] + .55)), (q["x"] + sin(a) * (q["a"] + .55), .95, q["z"] + cos(a) * (q["b"] + .55)), .025, 5) for a in [pi / 2 + k * pi / 48 for k in range(49)]]; sweep(E_, "ink", [(q["x"] + sin(a) * (q["a"] + .55), .95, q["z"] + cos(a) * (q["b"] + .55)) for a in [pi / 2 + k * pi / 48 for k in range(49)]], [(.03, .03), (-.03, .03), (-.03, -.03), (.03, -.03)])
 for x in (-46, -36, -26, 17, 27, 37 - .5): [put("lamp", x, 0, s * (10.6 if x > 0 else 9.1), 0 if s > 0 else pi) for s in (-1, 1)]
-for x, z in ((-84, -19.4), (-60, -19.4), (-6, -19.4), (53, -30.3), (68, -30.3), (81, -30.3), (-84, 19.4), (-60, 19.4), (-20, 19.4), (4, 19.4), (44, 19.4), (54, 30.3), (68, 30.3), (81, 30.3), (62, -37.2), (76, -37.2), (92, -37.2), (105, -37.2), (47.2, -66), (47.2, -78), (56.8, -66), (56.8, -78), (47.2, -54), (55.6, -48), (-8, -27), (7.8, -27.4), (13, -44), (13, -58), (7.6, -40), (7.6, -62), (-14.2, -40), (-14.2, -62), (-19.4, -34), (-19.4, -58), (-24, -76.4), (24, -76.4), (-45, -27.2), (-70, -27.2), (-90, -27.2), (-30, -46.6), (-72, -46.6), (32, -27.2), *[PA(s, e * 6.1) for s in (10, 22, 34, 44) for e in (-1, 1)], (-20, 27), (20, 27.2), (80.6, -4), (80.6, 5), (41, 13), (41, -13)): put("lamp", x, 0, z)
+for x, z in ((-84, -19.4), (-60, -19.4), (-6, -19.4), (53, -38.3), (68, -38.3), (81, -38.3), (-84, 19.4), (-60, 19.4), (-20, 19.4), (4, 19.4), (44, 19.4), (54, 38.3), (68, 38.3), (81, 38.3), (62, -45.2), (76, -45.2), (92, -45.2), (105, -45.2), (47.2, -66), (47.2, -78), (56.8, -66), (56.8, -78), (47.2, -54), (55.6, -48), (-8, -27), (7.8, -27.4), (13, -44), (13, -58), (7.6, -40), (7.6, -62), (-14.2, -40), (-14.2, -62), (-19.4, -34), (-19.4, -58), (-24, -76.4), (24, -76.4), (-45, -27.2), (-70, -27.2), (-90, -27.2), (-30, -46.6), (-72, -46.6), (32, -27.2), *[PA(s, e * 6.1) for s in (10, 22, 34, 44) for e in (-1, 1)], (-20, 27), (20, 27.2), (80.6, -4), (80.6, 5), (41, 13), (41, -13)): put("lamp", x, 0, z)
 for x, z, r in ((16, 9.9, pi), (22, 9.9, pi), (30, 9.9, pi), (18.5, -9.9, 0), (24, -9.9, 0), (34, -9.9, 0), (-24, 8.9, pi), (-38, 8.9, pi), (-24, -8.9, 0), (-38, -8.9, 0), (-24, 28.6, 0), (-44, 28.9, 0), (-52, 32, .6), (15.0, 36, pi / 2), (41.2, 5.6, pi / 2), (41.2, -5.6, pi / 2)): put("bench", x, 0, z, r)
-for x, z in ((14.4, -8.6), (36.4, 9), (-15, 9), (-50.6, -9.4), (8.6, 27.4), (-10.6, 28.4), (57.6, -38.4), (46.8, -62.6), (80.8, 14), (42, 16)): put("bin", x, 0, z)
-for x, z, r in ((73, -30.4, pi), (79, 30.4, 0), (38.2, -26.6, 0), (55.6, -39.6, 0), (12.8, -29, 0), (-14.2, -29, 0), (-9, -20, pi), (-14, 20, 0)): put("stop", x, 0, z, r); 
-for x, z, r in ((45.2, -64.4, pi / 2), (59.6, -36.2, 0), (-55.4, 17.4, 0), (13.2, -36, 0)): put("hydrant", x, 0, z, r)
-put("postbox", 58.9, 0, -38.3, pi); put("news", 9.6, 0, 11.6, pi / 2);
+for x, z in ((14.4, -8.6), (36.4, 9), (-15, 9), (-50.6, -9.4), (8.6, 27.4), (-10.6, 28.4), (57.8, -46.4), (46.8, -62.6), (80.8, 14), (42, 16)): put("bin", x, 0, z)
+for x, z, r in ((73, -38.4, pi), (79, 38.4, 0), (38.2, -26.6, 0), (55.6, -47.6, 0), (12.8, -29, 0), (-14.2, -29, 0), (-9, -20, pi), (-14, 20, 0)): put("stop", x, 0, z, r); 
+for x, z, r in ((45.2, -64.4, pi / 2), (59.6, -44.2, 0), (-55.4, 17.4, 0), (13.2, -36, 0)): put("hydrant", x, 0, z, r)
+put("postbox", 58.9, 0, -46.3, pi); put("news", 9.6, 0, 11.6, pi / 2);
 q = shape("citybus"); o = LIB["bus"]; q.v, q.f, q.uv, q.c = o.v, o.f, o.uv, o.c; q.m = [{"bus": "white", "ink": "red"}.get(m, m) for m in o.m]
-for k, x, z, r in (("sedan", 60, -34.3, -pi / 2), ("pickup2", 70, -34.3, -pi / 2), ("sedan", 86, -34.3, -pi / 2), ("sedan", 101, -34.3, -pi / 2), ("sedan", 49, -76, 0), ("pickup", 55, -70.4, pi), ("sedan", 55, -86, pi), ("sedan", 53.2, -50, pi), ("sedan", 9.4, -40, 0), ("pickup2", 11.1, -55, pi), ("sedan", 11.1, -34, pi), ("sedan", -17.7, -38, 0), ("sedan", -15.7, -60, pi), ("sedan", -50, -74.5, -pi / 2), ("citybus", -30, -72.6, pi / 2), ("sedan", -48, -50.4, -pi / 2), ("sedan", -75, -48.4, pi / 2), ("sedan", 14, -74.5, -pi / 2), *[(k, *PA(s, d), (0 if d > 0 else pi) + math.atan2(PN["u"][0], PN["u"][1])) for k, s, d in (("sedan", 17, 3.5), ("citybus", 31, 3.45), ("pickup2", 40, 3.5), ("sedan", 21, -3.5), ("sedan", 37, -3.5))], ("citybus", -40, -24.4, -pi / 2), ("sedan", -20, 21.9, pi / 2), ("citybus", 30, 21.9, pi / 2), ("sedan", 66, 34, -pi / 2), ("sedan", -66, -21.8, pi / 2), ("sedan", 24, -24.6, -pi / 2)): put(k, x, 0, z, r)
+for k, x, z, r in (("sedan", 60, -42.3, -pi / 2), ("pickup2", 70, -42.3, -pi / 2), ("sedan", 86, -42.3, -pi / 2), ("sedan", 101, -42.3, -pi / 2), ("sedan", 49, -76, 0), ("pickup", 55, -70.4, pi), ("sedan", 55, -86, pi), ("sedan", 53.2, -50, pi), ("sedan", 9.4, -40, 0), ("pickup2", 11.1, -55, pi), ("sedan", 11.1, -34, pi), ("sedan", -17.7, -38, 0), ("sedan", -15.7, -60, pi), ("sedan", -50, -74.5, -pi / 2), ("citybus", -30, -72.6, pi / 2), ("sedan", -48, -50.4, -pi / 2), ("sedan", -75, -48.4, pi / 2), ("sedan", 14, -74.5, -pi / 2), *[(k, *PA(s, d), (0 if d > 0 else pi) + math.atan2(PN["u"][0], PN["u"][1])) for k, s, d in (("sedan", 17, 3.5), ("citybus", 31, 3.45), ("pickup2", 40, 3.5), ("sedan", 21, -3.5), ("sedan", 37, -3.5))], ("citybus", -40, -24.4, -pi / 2), ("sedan", -20, 21.9, pi / 2), ("citybus", 30, 21.9, pi / 2), ("sedan", 66, 42, -pi / 2), ("sedan", -66, -21.8, pi / 2), ("sedan", 24, -24.6, -pi / 2)): put(k, x, 0, z, r)
 [put("finger", x, 0, z) for x, z, _ in DC["guides"]]
-for x, z, r in ((14.6, 5.2, pi), (6.4, -5.0, pi), (6.4, 5.0, 0), (43, 10.2, pi), (0, -76.7, 0), (45.2, -66.2, -pi / 2), (*PA(19.4, 6.4), pa + pi), (4.9, 17.9, 0), (22.6, -28.7, 0), (-55.9, 6.9, pi), (-30, 28.8, pi), (17.3, 40.6, -pi / 2), (82.6, 12, -pi / 2), (56.7, -37.2, pi / 2), (-1.8, 29.6, pi), (10.4, 18.2, pi)): put("wayside", x, 0, z, r)
+for x, z, r in ((14.6, 5.2, pi), (6.4, -5.0, pi), (6.4, 5.0, 0), (43, 10.2, pi), (0, -76.7, 0), (45.2, -66.2, -pi / 2), (*PA(19.4, 6.4), pa + pi), (4.9, 17.9, 0), (22.6, -28.7, 0), (-55.9, 6.9, pi), (-30, 28.8, pi), (17.3, 40.6, -pi / 2), (82.6, 12, -pi / 2), (56.7, -45.2, pi / 2), (-1.8, 29.6, pi), (10.4, 18.2, pi)): put("wayside", x, 0, z, r)
 # trees and grass that the page puts about
 tree("elm", 9.2, 3.3, 15, (.25, .43, .15), 11, 1.05); tree("oak", 7.2, 3, 13, (.20, .38, .14), 1); tree("cherry", 4.6, 2.5, 12, (.97, .69, .85), 12, .95)
 p = stock("cedar"); lathe(p, "bark", [(.14, 0), (.1, .8)], n=6, cap=False); [lathe(p, "leaf", [(1.5 - i * .3, .5 + i * 1.05), (.1, 2.5 + i * 1.05)], n=9, cap=False, col=(.17 + .02 * i, .30 + .03 * i, .17)) for i in range(4)]

@@ -66,14 +66,19 @@ def calm(a, mask):   # Intel's denoiser has a mode made for light baked into pic
     import pyoidn; tool = os.path.join(os.path.dirname(pyoidn.__file__), "oidn/bin/oidnDenoise"); os.chmod(tool, 0o755); f = fill(a, mask, 12).astype('<f4'); h, w, _ = f.shape
     with open(WORK + "/in.pfm", "wb") as o: o.write(f"PF\n{w} {h}\n-1.0\n".encode()); o.write(f[::-1].tobytes())
     subprocess.run([tool, "-f", "RTLightmap", "--hdr", WORK + "/in.pfm", "-o", WORK + "/out.pfm"], check=True, stdout=subprocess.DEVNULL, env={**os.environ, "LD_LIBRARY_PATH": os.path.join(os.path.dirname(pyoidn.__file__), "oidn/lib")}); q = open(WORK + "/out.pfm", "rb"); [q.readline() for _ in range(3)]; return np.frombuffer(q.read(), '<f4').reshape(h, w, 3)[::-1].copy()
+def even(a, mask):   # what the denoiser leaves behind: large pale stains and a tint. Smooths them where nothing really changes, keeps the edges of shadows
+    f = np.maximum(a, 1e-4).astype('f4'); lum = f @ np.array((.2126, .7152, .0722), 'f4'); g = np.log2(lum); wide = fill(np.repeat(g[..., None], 3, 2), mask, 14)[..., 0].astype('f4')
+    for _ in range(2): wide = cv2.bilateralFilter(wide, 23, .28, 8)
+    tint = f / lum[..., None]; t2 = cv2.GaussianBlur(fill(tint, mask, 14).astype('f4'), (0, 0), 6); tint = 1 + (t2 - 1) * .55; out = np.exp2(wide)[..., None] * tint; return np.where(mask[..., None], out, a)
 SC = 4.0; os.makedirs(OUT, exist_ok=True); from PIL import Image as PI
 def srgb(a): a = np.clip(a, 0, 1); return np.where(a <= .0031308, a * 12.92, 1.055 * a**(1 / 2.4) - .055)
 def shade(o, dist, samples=40):   # soft shade kept at the corners of a shape
     mesh = o.data; W.light_settings.distance = dist; at = mesh.color_attributes.new("Col", 'FLOAT_COLOR', 'POINT') if "Col" not in mesh.color_attributes else mesh.color_attributes["Col"]; mesh.color_attributes.active_color = at; o.location = (600, 0, 0); S.collection.objects.link(o); bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o; S.cycles.samples = samples; bpy.ops.object.bake(type='AO', target='VERTEX_COLORS'); n = len(mesh.vertices); c = np.empty(n * 4, 'f'); at.data.foreach_get("color", c); c = c.reshape(-1, 4); nn = np.empty(n * 3, 'f'); mesh.vertices.foreach_get("normal", nn); up = nn.reshape(-1, 3)[:, 2]; c[:, :3] = np.clip(np.maximum(c[:, :1], .5) * (.66 + .34 * up[:, None]), 0, 1); c[:, 3] = 1; at.data.foreach_set("color", c.ravel()); S.collection.objects.unlink(o); o.location = (0, 0, 0)
 if MODE == "all":
+    # KEEP=1: only the outside has changed, take the light of last time
     SZ, N = int(os.environ.get("SIZE", 2048)), int(os.environ.get("N", 40)); atlas(ob["int"], "light", 1.6 / SZ); atlas(ob["ext"], "light", .0003)
-    a = bake(ob["int"], "L", SZ, N, 'DIFFUSE', pass_filter={'DIRECT', 'INDIRECT'}); np.save(WORK + "/light.npy", a.astype('f2')); W.light_settings.distance = 3; b = bake(ob["ext"], "A", 2048, 24, 'AO'); np.save(WORK + "/ao.npy", b.astype('f2'))
-    a, m = a[..., :3], a[..., 3] > .5; a = fill(calm(a, m), m, 8); PI.fromarray((srgb(a / SC) * 255 + .5).astype(np.uint8)).save(OUT + f"/{NAME}-light.webp", quality=84, method=6)
+    a = np.load(WORK + "/light.npy").astype('f4') if os.environ.get("KEEP") else bake(ob["int"], "L", SZ, N, 'DIFFUSE', pass_filter={'DIRECT', 'INDIRECT'}); np.save(WORK + "/light.npy", a.astype('f2')); W.light_settings.distance = 3; b = bake(ob["ext"], "A", 2048, 24, 'AO'); np.save(WORK + "/ao.npy", b.astype('f2'))
+    a, m = a[..., :3], a[..., 3] > .5; a = fill(even(calm(a, m), m), m, 8); PI.fromarray((srgb(a / SC) * 255 + .5).astype(np.uint8)).save(OUT + f"/{NAME}-light.webp", quality=86, method=6)
     q, mq = b[..., :1], b[..., 3] > .5; q = fill(calm(np.repeat(q, 3, 2), mq), mq, 6); PI.fromarray((np.clip(q[..., 0], 0, 1) * 255).astype(np.uint8)).convert("RGB").save(OUT + f"/{NAME}-ao.webp", quality=72, method=6)
     # how bright it is where each loose thing stands: taken from the floor under it
     me = ob["int"].data; uv = me.uv_layers["light"].data; soft_ = cv2.blur(a, (SZ // 90, SZ // 90)); names = [x.name for x in me.materials]; floors = []

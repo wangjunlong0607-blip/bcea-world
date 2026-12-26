@@ -4,7 +4,8 @@ import { NodeIO } from "@gltf-transform/core"; import { ALL_EXTENSIONS } from "@
 const [, , a, b] = process.argv, io = new NodeIO().registerExtensions(ALL_EXTENSIONS), d = await io.read(a); let far = 0;
 export const UV = 32;   // picture positions are stored divided by this; hall.js multiplies them back
 for (const m of d.getRoot().listMeshes()) for (const p of m.listPrimitives()) {
-  const t = p.getMaterial()?.getBaseColorTexture(), n = m.getName(), u = p.getAttribute("TEXCOORD_0"); if (!t) p.setAttribute("TEXCOORD_0", null); else { const c = u.clone(), v = c.getArray().slice(); for (let i = 0; i < v.length; i++) { far = Math.max(far, Math.abs(v[i])); v[i] /= UV; } p.setAttribute("TEXCOORD_0", c.setArray(v)); }
+  const t = p.getMaterial()?.getBaseColorTexture(), n = m.getName(), u = p.getAttribute("TEXCOORD_0"); if (!t) p.setAttribute("TEXCOORD_0", null); else { const c = u.clone(), v = c.getArray().slice(); for (const k of [0, 1]) { let lo = 1e9, hi = -1e9; for (let i = k; i < v.length; i += 2) { lo = Math.min(lo, v[i]); hi = Math.max(hi, v[i]); } if (Math.max(-lo, hi) > UV) { const by = Math.round((lo + hi) / 2); for (let i = k; i < v.length; i += 2) v[i] -= by; } }   // a pattern that repeats looks the same moved by whole steps
+    for (let i = 0; i < v.length; i++) { far = Math.max(far, Math.abs(v[i])); v[i] /= UV; } p.setAttribute("TEXCOORD_0", c.setArray(v)); }
   if (n !== "int" && n !== "ext") p.setAttribute("TEXCOORD_1", null);
 }
 if (far > UV) throw new Error("picture positions too large: " + far);

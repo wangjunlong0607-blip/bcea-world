@@ -1881,7 +1881,7 @@
     "title": "一百张桌子",
     "body": [
      "参议院会场没有窗，一百张木桌排成半圆，一层比一层高，每位参议员一张。有 48 张是 1819 年做的，今天还在用。",
-     "讲台上坐的是主持会议的人。美国副总统是参议院议长，表决打平的时候可以投一票。四面楼上是旁听席，墙边放着历任副总统的半身像。",
+     "讲台上坐的是主持会议的人。美国副总统是参议院议长，表决打平的时候可以投一票。四面楼上是旁听席，墙边放着历任副总统的半身像。这里的讲台可以上去：从两头的台阶走，站到话筒前，整个会场都听得到你。",
      "红色大理石柱和大理石讲台，是 1949 到 1950 年重修时的样子。这里的尺寸和装饰做了简化。"
     ],
     "ask": "公众可以坐在楼上看，但不能说话。你觉得这样的旁听有没有用？"
@@ -1890,7 +1890,7 @@
     "title": "One hundred desks",
     "body": [
      "The Senate Chamber has no windows. A hundred wooden desks stand in a half circle on rising steps, one for each senator. Forty-eight of them were made in 1819 and are still in use.",
-     "The person at the rostrum runs the meeting. The vice president is the president of the Senate and may vote when there is a tie. The public sits in the gallery above, on all four sides, near busts of past vice presidents.",
+     "The person at the rostrum runs the meeting. The vice president is the president of the Senate and may vote when there is a tie. The public sits in the gallery above, on all four sides, near busts of past vice presidents. You can go up to our rostrum by the steps at either end. At the microphones the whole room hears you.",
      "The red marble and the marble rostrum date from the rebuilding of 1949 and 1950. We simplified the sizes and the decoration."
     ],
     "ask": "The public may watch from above but may not speak. Is that kind of watching worth anything?"
@@ -1935,7 +1935,7 @@
     "body": [
      "华盛顿的街边常能看到一排锁在桩子上的共享自行车。从一个站取车，骑到目的地，还到那附近的任何一个站就行。",
      "整个地区有七百多个站，用太阳能供电。白宫的院子里也有一个。",
-     "这里的车还骑不走。每一站总空着一个位置：有人正骑着它。"
+     "这里的车真的能骑。走到车旁边按 E，W 往前骑，到任何一站再按 E 就还了。这座岛上一共五个站。"
     ],
     "ask": "你那里的共享单车是停在固定的站里，还是哪里都能停？哪一种更好？"
    },
@@ -1944,7 +1944,7 @@
     "body": [
      "In Washington you often see a row of shared bicycles locked to docks by the curb. You take one from a station, ride where you are going and leave it at any station nearby.",
      "There are more than 700 stations in the region, and they run on solar power. There is even one on the White House grounds.",
-     "You cannot ride ours yet. One dock at every station is always empty: somebody is out on that bike."
+     "You can ride ours. Walk up to a bike and press E, ride with W, and press E again at any station to bring it back. This island has five stations."
     ],
     "ask": "Where you live, do shared bikes go back to a station, or can you leave them anywhere? Which works better?"
    },

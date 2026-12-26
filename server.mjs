@@ -60,7 +60,7 @@ export function createPark(env = process.env) {
   const wss = new WebSocketServer({ server, path: "/ws", maxPayload: 32 * 1024 }), people = new Map(), seats = new Set(); let next = 1; const votes = Object.fromEntries(VOTES.map(v => [v.room, 0]));
   const send = (w, m) => { if (w.readyState === 1 && w.bufferedAmount < 1e6) w.send(JSON.stringify(m)); };
   const all = (m, but) => { for (const p of people.values()) if (p !== but) send(p.ws, m); };
-  const view = p => ({ id: p.id, name: p.name, look: p.look, x: p.x, z: p.z, a: p.a, mic: p.mic, cam: p.cam, host: p.host, muted: p.muted });
+  const view = p => ({ id: p.id, name: p.name, look: p.look, x: p.x, z: p.z, a: p.a, mic: p.mic, cam: p.cam, bike: !!p.bike, host: p.host, muted: p.muted });
   wss.on("connection", ws => {
     let me = null, seat = null, budget = 60; ws.alive = true; ws.on("pong", () => { ws.alive = true; });
     const refill = setInterval(() => { budget = Math.min(80, budget + 40); }, 1000), late = setTimeout(() => me || seat || ws.close(4000, "no join"), 15000), slow = setTimeout(() => me || ws.close(4000, "no agreement"), 20 * 60000);
@@ -85,7 +85,7 @@ export function createPark(env = process.env) {
       }
       if (!me) return;
       if (m.t === "pos") { if (![m.x, m.z, m.a].every(Number.isFinite)) return; { const p = clampSpot(m.x, flat(m.z)); me.x = p.x; const f = isleOf(p.x) ? 0 : floorOf(m.z), z = p.z; me.z = f && f < 4 && groundHeight(me.x, z + f * FLOOR) > 0 ? z + f * FLOOR : z; } me.a = m.a; me.moved = true; }
-      else if (m.t === "flags") { me.mic = !!m.mic; me.cam = !!m.cam; all({ t: "flags", id: me.id, mic: me.mic, cam: me.cam }, me); }
+      else if (m.t === "flags") { me.mic = !!m.mic; me.cam = !!m.cam; me.bike = !!m.bike; all({ t: "flags", id: me.id, mic: me.mic, cam: me.cam, bike: me.bike }, me); }
       else if (m.t === "vote") { const room = zoneAt(me.x, me.z).id; if (room in votes) { votes[room] = (votes[room] + 1) % 1000; all({ t: "vote", room, i: votes[room] }); } }
       else if (m.t === "wave") all({ t: "wave", id: me.id }, me);
       else if (m.t === "cheer") { if ([0, 1, 2, 3].includes(m.k)) all({ t: "cheer", id: me.id, k: m.k }, me); }

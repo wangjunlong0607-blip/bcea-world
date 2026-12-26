@@ -48,10 +48,10 @@ export const TOWN = [
   { id: "school", zh: "高中", en: "High School", x: -69.5, z: 11.5, w: 34, d: 21, rot: 0, doors: [0], door: 3, h: 3.6, ceil: 3.3, top: 4.7, y: 0.12, out: 1.6 },
 ].map(b => ({ ...at(b), isle: "iowa" })).concat([
   // run: how far the steps reach out in front of the landing; stair: half their width
-  { id: "capitol", zh: "国会大厦", en: "The Capitol", x: 62, z: 0, w: 56, d: 22, rot: 3, doors: [0], door: 3, h: 7.4, ceil: 7.2, top: 9, y: 1.5, out: 3, run: 3.6, stair: 7 },
+  { id: "capitol", zh: "国会大厦", en: "The Capitol", x: 62, z: 0, w: 72, d: 22, rot: 3, doors: [0], door: 3, h: 7.4, ceil: 7.2, top: 9, y: 1.5, out: 3, run: 3.6, stair: 7 },
   { id: "court", zh: "最高法院", en: "The Supreme Court", x: 98, z: -17, w: 24, d: 20, rot: 3, doors: [0], door: 3, h: 6.6, ceil: 6.1, top: 9, y: 1.5, out: 4.4, run: 3.6, stair: 6 },
   { id: "lincoln", zh: "林肯纪念堂", en: "Lincoln Memorial", x: -73, z: 0, w: 22, d: 14, rot: 1, doors: [0], door: 7, h: 7.6, ceil: 7.1, top: 11, y: 2.4, out: 4.6, run: 7, stair: 9 },
-  { id: "rowhouse", zh: "国会山联排屋", en: "Capitol Hill Row House", x: 68, z: -49, w: 7.6, d: 15, rot: 0, doors: [-2.1], door: 1.3, h: 3.6, ceil: 2.9, top: 10, y: 0.9, out: 0.9, run: 1.7, stair: 0.9 },
+  { id: "rowhouse", zh: "国会山联排屋", en: "Capitol Hill Row House", x: 68, z: -57, w: 7.6, d: 15, rot: 0, doors: [-2.1], door: 1.3, h: 3.6, ceil: 2.9, top: 10, y: 0.9, out: 0.9, run: 1.7, stair: 0.9 },
 ].map(b => ({ ...at(b, MALL.x), isle: "dc", h: b.h + b.y, top: b.top + b.y })));
 /** Inner walls, in each building's own metres: from (x0, z0) to (x1, z1). open: door openings; pass: a hatch you see through but cannot walk through (from, to, bottom, top); glass: a window. m: what the wall is covered with on its +z or -x side, and on the other. The Blender model reads this too. */
 export const PLAN = {
@@ -144,10 +144,27 @@ function thing(id, kind, x, z, w, d, h, extra = {}) {
 export const HAY = [[2.6, -2.4], [2.6, 0.4], [2.6, 3.2], [4.7, -1], [4.7, 1.8]];
 for (const [x, z] of HAY) localBox(building("iowa"), x, z, 0.8, 1.7, 0.55);
 /** Walk into the ring and you come out somewhere else. */
-// cx: the middle of the half circles; step: how much each row is higher than the one before it. The lowest floor is in front of the rostrum.
-export const HOUSE = { rows: [4.4, 5.8, 7.2, 8.6], cx: 25.4, step: 0.17 }, SENATE = { rows: [3.6, 4.5, 5.4, 6.3, 7.2, 8.1, 9], cx: -25.4, step: 0.11 };
+// cx: the middle of the half circles; step: how much each row is higher than the one before it. The lowest floor, the well, is in front of the rostrum.
+// arcs: one piece of a row, from one aisle to the next: [which row, from, to] in radians, 0 is the middle aisle
+const benches = rows => rows.flatMap((r, i) => { const end = Math.min(1.25, 1.05 + (r - 5) * 0.08, Math.asin(Math.min(1, 9.1 / r))), a = 0.62; return [[0.95 / r, Math.min(a - 0.7 / r, end)], [a + 0.7 / r, end]].filter(([p, q]) => (q - p) * r > 0.8).flatMap(([p, q]) => [[i, p, q], [i, -q, -p]]); });
+export const HOUSE = { rows: [5, 6.35, 7.7, 9.05, 10.4, 11.75, 13.1], cx: 31.2, step: 0.15 }, SENATE = { rows: [5.2, 6.6, 8, 9.4, 10.8, 12.2], cx: -31.2, step: 0.12, seats: [6, 7, 9, 11, 9, 8] };
+HOUSE.arcs = benches(HOUSE.rows);
+// one hundred desks, fifty on each side: [which row, angle]
+SENATE.desks = SENATE.rows.flatMap((r, i) => { const n = SENATE.seats[i], p = Math.asin(1.4 / r), q = Math.min(1.3, 1.07 + (r - 5.2) * 0.08, Math.asin(Math.min(1, 8.9 / r))); return Array.from({ length: n }, (_, k) => p + (q - p) * k / (n - 1)).flatMap(a => [[i, a], [i, -a]]); });
+/** The rostrum, the same in both chambers (the Senate's is mirrored): a lower level with the lectern and the clerks' desks, an upper level with the chair, and stairs at both ends. x: metres from the middle of the Capitol; half: half its width; lift: how high above the well. */
+export const ROSTRUM = { x0: 30.7, x1: 32.9, x2: 35.55, half: 4.2, low: 0.7, high: 1.4, stairs: [{ x0: 31.15, x1: 32.7, run: 1.7 }, { x0: 33.35, x1: 35.15, run: 3.2 }] };
+/** Two lecterns in the well of the House, where members speak: x, z of the lectern. The speaker stands on the far side of it. */
+export const WELL = [[28.9, -2.1], [28.9, 2.1]];
+const wing = x => (x > 0 ? HOUSE : SENATE);
 /** How far the floor of the two chambers lies below the door, at this spot in the Capitol's own metres. */
-export function pit(x, z) { if (Math.abs(x) < 15.3) return 0; const q = x > 0 ? HOUSE : SENATE, gap = q.rows[1] - q.rows[0]; return -q.step * Math.max(0, Math.min(q.rows.length, q.rows.length - (Math.hypot(x - q.cx, z) - q.rows[0]) / gap)); }
+export function pit(x, z) {
+  if (Math.abs(x) < 15.3) return 0; const q = wing(x), n = q.rows.length, gap = q.rows[1] - q.rows[0], well = -q.step * n, floor = -q.step * Math.max(0, Math.min(n, n - (Math.hypot(x - q.cx, z) - q.rows[0]) / gap));
+  const R = ROSTRUM, ax = Math.abs(x), out = Math.abs(z) - R.half; if (ax < R.x0 || ax > R.x2) return floor;
+  if (out <= 0) return well + (ax < R.x1 ? R.low : R.high);
+  for (const [i, t] of R.stairs.entries()) if (ax > t.x0 && ax < t.x1 && out < t.run) return Math.max(floor, well + (i ? R.high : R.low) * (1 - out / t.run)); return floor;
+}
+/** Is this a place from which the whole chamber hears you? */
+export const onRostrum = (x, z) => { const R = ROSTRUM, ax = Math.abs(x); return ax > R.x0 && ax < R.x2 + 0.4 && Math.abs(z) < R.half + 0.15 || x > 0 && WELL.some(([a, b]) => Math.hypot(x - a - 0.75, z - b) < 0.75); };
 /** What stands along the walls of the Rotunda and the Hall of statues: who, x, z. */
 export const STATUES = [["washington", 5.1, -5.1], ["lincoln", -5.1, -5.1], ["jefferson", -5.1, 5.1], ["king", 5.1, 5.1], ...[-9, -5.4, 5.4, 9].flatMap((z, i) => [["s" + i, 14.5, z], ["s" + (i + 4), 9.3, z]])];
 export const PORTALS = [
@@ -230,25 +247,25 @@ export const IOWA = {
 }
 // ---------- what stands on the Washington island ----------
 /** Pennsylvania Avenue: the one slanting street, from the Capitol's side to the White House. half: roadway, walk: with the pavement. u, n: along it and across it. */
-export const PENN = (() => { const x0 = 47, z0 = -33, x1 = 20.4, z1 = -70.6, long = Math.hypot(x1 - x0, z1 - z0), u = [(x1 - x0) / long, (z1 - z0) / long], n = [-u[1], u[0]]; return { x0, z0, x1, z1, long, u, n, half: 4.7, walk: 6.9, at: (s, d) => [x0 + u[0] * s + n[0] * d, z0 + u[1] * s + n[1] * d], of: (x, z) => [(x - x0) * u[0] + (z - z0) * u[1], (x - x0) * n[0] + (z - z0) * n[1]] }; })();
+export const PENN = (() => { const x0 = 47, z0 = -33, x1 = 20.4, z1 = -70.6, long = Math.hypot(x1 - x0, z1 - z0), u = [(x1 - x0) / long, (z1 - z0) / long], n = [-u[1], u[0]]; return { x0, z0, x1, z1, long, u, n, from: 6, half: 4.7, walk: 6.9, at: (s, d) => [x0 + u[0] * s + n[0] * d, z0 + u[1] * s + n[1] * d], of: (x, z) => [(x - x0) * u[0] + (z - z0) * u[1], (x - x0) * n[0] + (z - z0) * n[1]] }; })();
 const road = (kind, x0, x1, z0, z1) => ({ kind, x0, x1, z0, z1 });
 export const DC = {
   roads: [
     // the Mall and the south
-    road("asphalt", -93, 47.4, -26, -20.4), road("asphalt", -93, 47.4, 20.4, 26), road("asphalt", 73.8, 78.4, -31, 31), road("asphalt", -13.4, -9.4, -20.4, 20.4), road("asphalt", 38.6, 47.4, -35.6, -26), road("asphalt", 47.4, 111, -35.6, -31), road("asphalt", 38.6, 47.4, 26, 35.6), road("asphalt", 47.4, 111, 31, 35.6),
-    road("walk", 47.4, 111, 35.6, 37.8), road("walk", 47.4, 111, -31, -29.6), road("walk", 47.4, 111, 29.6, 31), road("walk", 57, 111, -38.9, -35.6), road("walk", -93, 47.4, -20.4, -18.6), road("walk", -93, 47.4, 18.6, 20.4), road("walk", -93, 38.6, -28.4, -26), road("walk", -93, 38.6, 26, 28),
-    road("gravel", 12, 38, -9.4, -5.4), road("gravel", 12, 38, 5.4, 9.4), road("pave", 38, 48, -18.6, 18.6), road("pave", 78.4, 83, -29.6, 29.6), road("gravel", -52, -14, -8.4, -5), road("gravel", -52, -14, 5, 8.4), road("pave", -56, -51, -18.6, 18.6), road("walk", 6, 12, -9, 9), road("walk", 9, 13, 9, 18.6), road("walk", -1.2, 1.2, -20.4, -8), road("walk", 15.6, 17.6, 28, 45),
+    road("asphalt", -93, 47.4, -26, -20.4), road("asphalt", -93, 47.4, 20.4, 26), road("asphalt", 73.8, 78.4, -39, 39), road("asphalt", -13.4, -9.4, -20.4, 20.4), road("asphalt", 38.6, 47.4, -43.6, -26), road("asphalt", 47.4, 111, -43.6, -39), road("asphalt", 38.6, 47.4, 26, 43.6), road("asphalt", 47.4, 111, 39, 43.6),
+    road("walk", 47.4, 111, 43.6, 45.8), road("walk", 47.4, 111, -39, -37.6), road("walk", 47.4, 111, 37.6, 39), road("walk", 57, 111, -46.9, -43.6), road("walk", -93, 47.4, -20.4, -18.6), road("walk", -93, 47.4, 18.6, 20.4), road("walk", -93, 38.6, -28.4, -26), road("walk", -93, 38.6, 26, 28),
+    road("gravel", 12, 38, -9.4, -5.4), road("gravel", 12, 38, 5.4, 9.4), road("pave", 38, 48, -18.6, 18.6), road("pave", 78.4, 83, -37.6, 37.6), road("gravel", -52, -14, -8.4, -5), road("gravel", -52, -14, 5, 8.4), road("pave", -56, -51, -18.6, 18.6), road("walk", 6, 12, -9, 9), road("walk", 9, 13, 9, 18.6), road("walk", -1.2, 1.2, -20.4, -8), road("walk", 15.6, 17.6, 28, 45),
     // north of Constitution Avenue: 15th and 17th Street on both sides of the Ellipse, E Street before the White House
     road("asphalt", 8.5, 12, -71.5, -26), road("walk", 12, 13.8, -71.5, -26), road("walk", 7, 8.5, -71.5, -26), road("asphalt", -18.6, -14.8, -71.5, -26), road("walk", -21.6, -18.6, -78, -26), road("walk", -14.8, -13.4, -71.5, -26), road("asphalt", -93, 27, -75.5, -71.5), road("walk", -93, 28, -78, -75.5), road("walk", -13.4, 7, -71.5, -70),
     road("asphalt", -93, -18.6, -51.4, -47.4), road("walk", -93, -21.6, -47.4, -45.6), road("walk", -93, -21.6, -53, -51.4), road("asphalt", -40, -36.6, -71.5, -26), road("asphalt", -64.4, -61, -71.5, -26), road("walk", -36.6, -35.6, -71.5, -26), road("walk", -41, -40, -71.5, -26), road("walk", -61, -60, -71.5, -26), road("walk", -65.4, -64.4, -71.5, -26),
     // 7th Street, up to Chinatown
-    road("asphalt", 48.4, 54.4, -58, -35.6), road("walk", 54.4, 56.5, -58, -38.9), road("walk", 46.2, 48.4, -58, -43.5), road("asphalt", 47.6, 56.4, -99, -58), road("walk", 44.6, 47.6, -99, -58), road("walk", 56.4, 59.6, -99, -58)],
+    road("asphalt", 48.4, 54.4, -58, -43.6), road("walk", 54.4, 56.5, -58, -46.9), road("walk", 46.2, 48.4, -58, -46.9), road("asphalt", 47.6, 56.4, -99, -58), road("walk", 44.6, 47.6, -99, -58), road("walk", 56.4, 59.6, -99, -58)],
   pool: { x0: -50, x1: -16, z0: -4, z1: 4 }, monument: { x: 0, z: 0, s: 4.4, h: 40, plaza: 9 }, basin: { x: -36, z: 45, a: 24, b: 12.4 }, river: { x0: -140, x1: -93.5 }, arch: { x: 52, z: -62.2 },
   house: { x: 0, z: -89 },   // the White House: only from the fence
   ellipse: { x: -3.2, z: -49, a: 9.4, b: 19 },
-  row: { x0: 60.4, step: 7.6, n: 6, z: -49, open: 1 },
+  row: { x0: 60.4, step: 7.6, n: 6, z: -57, open: 1 },
   // signposts with arrows
-  guides: [[13.8, 9.9, ["capitol", "monument", "lincoln", "whitehouse"]], [48.8, -28.6, ["penn", "arch", "capitol", "court", "rowhouse"]], [-54, 9.6, ["lincoln", "basin", "monument", "capitol"]], [14.4, 29.4, ["panda", "basin", "trucks", "capitol"]], [14.6, -69.6, ["whitehouse", "penn", "monument", "arch"]]],
+  guides: [[13.8, 9.9, ["capitol", "monument", "lincoln", "whitehouse"]], [48.8, -36.6, ["penn", "arch", "capitol", "court", "rowhouse"]], [-54, 9.6, ["lincoln", "basin", "monument", "capitol"]], [14.4, 29.4, ["panda", "basin", "trucks", "capitol"]], [14.6, -69.6, ["whitehouse", "penn", "monument", "arch"]]],
   // blocks of offices and museums: x0, z0, x1, z1, height, what kind. tools/dc/city.py builds them
   blocks: [[13.8, -41.5, 21.6, -29.8, 9.6, "tile"], [13.8, -60, 18.6, -43.5, 9.6, "tile"], [23.4, -39, 34, -29.8, 9.4, "archives"], [-34.8, -45, -21.8, -30.6, 7.6, "marble"], [-59.4, -45, -41.6, -31, 8.4, "plain"], [-87, -45, -66, -31, 7.4, "dome"], [-34.8, -70.6, -21.8, -53.6, 9.8, "glass"], [-59.4, -70.6, -41.6, -53.6, 9.8, "lime"], [-87, -70.6, -66, -53.6, 9.4, "concrete"], [-50, -96, -30, -80, 10.4, "mansard"], [-87, -96, -54, -80, 9.4, "lime"], [29.2, -96, 36.8, -80, 8.8, "treasury"], [5.4, -18, 12.6, -11.8, 8.2, "corona"]],
   // houses that stand along Pennsylvania Avenue: middle (metres along it, metres across it), length, depth, height, kind
@@ -256,13 +273,13 @@ export const DC = {
   // shared bicycles: x, z, direction of the row (0 runs along x), how many
   docks: [[2.6, 14.9, 1.5708, 6], [...PENN.at(13, 8.3), Math.atan2(-PENN.u[1], PENN.u[0]), 6], [-57.8, 13.6, 1.5708, 6], [81.9, -9.4, 1.5708, 6], [-16.4, 29.2, 0, 5]],
   solid: [[-10, -95, 10, -83.6, 11], [-25, -95, -10, -86, 6], [10, -95, 27, -85, 3], [-28, -78.2, 28, -77.8, 2], [-28.2, -97.5, -27.8, -78, 2], [27.8, -97.5, 28.2, -78, 2],   // the White House and its fence
-    [16, -18, 37, -11.6, 10], [18, 11.8, 37, 18, 12], [88, 8, 109, 30, 12], [57, 38.5, 90, 56, 11],   // museums on the Mall, the Library of Congress, an office building of the House
-    [37.4, -89, 44.4, -70.6, 9], [59.6, -89, 65.2, -70.9, 9], [106, -56.5, 109, -41.5, 9], [59.6, -97.5, 109, -89, 9], [65, -89, 109, -57, 9], [59.6, -70.9, 65.2, -57, 9], [36.8, -97.5, 44.6, -89, 9],
+    [16, -18, 37, -11.6, 10], [18, 11.8, 37, 18, 12], [88, 8, 109, 30, 12], [57, 46.4, 90, 66, 11],   // museums on the Mall, the Library of Congress, an office building of the House
+    [37.4, -89, 44.4, -70.6, 9], [59.6, -89, 65.2, -70.9, 9], [106, -64.5, 109, -49.5, 9], [59.6, -97.5, 109, -89, 9], [65, -89, 109, -65, 9], [59.6, -70.9, 65.2, -65, 9], [36.8, -97.5, 44.6, -89, 9],
     [-9.4, 29.2, -4.2, 32, 3], [0.4, 29.2, 5.6, 32, 3], [6.2, 11.8, 9.4, 17.8, 1.2]],   // food trucks, the way down to the Metro
   round: [[24, 42, 6.2, 1.3], [47.9, -62.2, 0.45, 9], [56.1, -62.2, 0.45, 9], [-3.2, -49, 1.5, 1]],
   // elms along the Mall and the avenues, cherry trees round the basin
   elms: [...[-7.4, 7.4].flatMap(z => [15, 21, 27, 33].map(x => [x, z + Math.sign(z) * 3.1, 1])), ...[-10.4, 10.4].flatMap(z => [-48, -41, -34, -27, -20].map(x => [x, z, 1.1])), [-30, -14.6, 1], [-42, -15, 1.1], [-22, 14.8, 1], [-44, 14.6, 1], ...[-84, -76, -70, -56, -49.6, -44].map((x, i) => [x, -29.4, 0.62 + (i % 3) * 0.05]), ...[-35, -49, -63].flatMap(z => [[-13, z, 0.6], [6.6, z - 5, 0.6]]), ...[-84, -74, -54, -46, -28].map((x, i) => [x, -46.4, 0.58 + (i % 2) * 0.06]),
-    ...[19, 24.5, 30, 35.5, 41].map(s => [...PENN.at(s, 6.5), 0.55]), ...[13, 33, 39].map(s => [...PENN.at(s, -6.5), 0.55]), [34, 34, 1], [44, 40, 1.1], [40, 52, 1], [4, 46, 1.1], [10, 54, 1], [-2, 54, 1.1], [96, 44, 1], [102, 52, 1.1], [52, 44, 1], [50, 54, 1], [-74, 34, 1], [-82, 46, 1.1], [-70, 52, 1]],
+    ...[19, 24.5, 30, 35.5, 41].map(s => [...PENN.at(s, 6.5), 0.55]), ...[13, 33, 39].map(s => [...PENN.at(s, -6.5), 0.55]), [33, 34, 1], [35.4, 42, 1.1], [41, 51, 1], [4, 46, 1.1], [10, 54, 1], [-2, 54, 1.1], [97, 49.5, 1], [104, 53, 1.1], [53, 49.5, 1], [47, 54, 1], [-74, 34, 1], [-82, 46, 1.1], [-70, 52, 1]],
   cherries: Array.from({ length: 17 }, (_, i) => { const a = (i - 8) / 8 * 1.45; return [-36 + Math.sin(a) * 27.6, 45 - Math.cos(a) * 15.6, 0.9 + (i % 3) * 0.12]; }),
 };
 {
@@ -276,17 +293,23 @@ export const DC = {
  for (const [x, z, r, h] of DC.round) circles.push({ x: X + x, z, r, h }); for (const [x, z] of DC.guides) circles.push({ x: X + x, z, r: 0.14, h: 3 }); for (const [x, z] of [...DC.elms, ...DC.cherries]) circles.push({ x: X + x, z, r: 0.42, h: 3 });
   { const p = DC.pool, m = DC.monument; addBox(X + p.x0, p.z0, X + p.x1, p.z1, 0.4); addBox(X - m.s / 2, -m.s / 2, X + m.s / 2, m.s / 2, m.h); }
   for (let i = -5; i <= 5; i++) { const b = DC.basin, u = i / 5.6, h = b.b * Math.sqrt(1 - u * u); addBox(X + b.x + (i - 0.5) * b.a / 5.5, b.z - h, X + b.x + (i + 0.5) * b.a / 5.5, b.z + h, 0.4); }
-  for (let k = 0; k < DC.row.n; k++) if (k !== DC.row.open) { const x = DC.row.x0 + k * DC.row.step; addBox(X + x - 3.8, -56.5, X + x + 3.8, -41.5, 10); addBox(X + x - 3.2, -41.5, X + x - 1, -39, 0.9); }
+  for (let k = 0; k < DC.row.n; k++) if (k !== DC.row.open) { const x = DC.row.x0 + k * DC.row.step; addBox(X + x - 3.8, DC.row.z - 7.5, X + x + 3.8, DC.row.z + 7.5, 10); addBox(X + x - 3.2, DC.row.z + 7.5, X + x - 1, DC.row.z + 10, 0.9); }
   // landings and the walls beside the steps: nobody falls off the front of a temple
+  for (const s of [-1, 1]) localBox(C, s * 32, 11.8, 8, 1.7, C.y + 0.9);
   for (const [b, w] of [[C, 56], [J, 24], [M, 26]]) for (const s of [-1, 1]) localBox(b, s * (b.stair + w / 2) / 2, b.d / 2 + (b.out + b.run) / 2, w / 2 - b.stair, b.out + b.run, b.y + 0.9);
   for (const x of [-5.6, -3.4, 3.4, 5.6]) post(C, x, 12.9, 0.36, 9); for (const s of [-1, 1]) { for (const x of [1.7, 3.8, 5.9, 8]) post(J, s * x, 13.1, 0.42, 10); for (const x of [2.1, 4.3, 6.5, 8.6, 10.75]) post(M, s * x, 9.9, 0.5, 11); }
   for (const s of [-1, 1]) localBox(R, -2.1 + s * 0.95, 9.4, 0.1, 1.9, 1.9);
   // the Rotunda: a round wall with four openings
   for (let i = 0; i < 40; i++) { const a = i / 40 * Math.PI * 2, x = Math.sin(a) * 8.6, z = Math.cos(a) * 8.6; if (Math.abs(x) < 1.75 && z > 0 || Math.abs(z) < 1.9) continue; post(C, x, z, 0.72, 8); }
   for (const s of [-1, 1]) { localBox(C, s * 1.85, 9.9, 0.3, 2, 8); }
-  // House: five curved rows of benches before the rostrum; Senate: one hundred desks. Both leave the aisle in the middle free.
-  for (const [cx, s, rows] of [[25.4, 1, HOUSE.rows], [-25.4, -1, SENATE.rows]]) { rows.forEach(r => { const n = Math.ceil(r * 2.5 / 0.7); for (let i = 0; i <= n; i++) { const a = -1.25 + 2.5 * i / n, x = cx - s * Math.cos(a) * r, z = Math.sin(a) * r; if (Math.abs(z) < 0.95 || Math.abs(z) > 10.6) continue; post(C, x, z, 0.36, 2.4); } }); put(C, [[s * 26.4, 0, 2.4, 6.4, 1.6]]); }
-  put(C, [[-11.9, 6.3, 2, 4.4, 0.8], [-11.9, -6.8, 1.6, 0.9, 0.8], [-14.7, -6.4, 0.4, 2.4, 2], [23.4, 2.2, 0.8, 0.7, 1.1]]);
+  // House: rows of benches between the aisles; Senate: one hundred desks
+  for (const [i, p, q] of HOUSE.arcs) { const r = HOUSE.rows[i], n = Math.ceil((q - p) * r / 0.6), e = 0.3 / r; for (let k = 0; k <= n; k++) { const a = p + e + (q - p - 2 * e) * k / n; post(C, HOUSE.cx - Math.cos(a) * r, Math.sin(a) * r, 0.34, 2.4); } }
+  for (const [i, a] of SENATE.desks) { const r = SENATE.rows[i] + 0.12; post(C, SENATE.cx + Math.cos(a) * r, Math.sin(a) * r, 0.42, 2.4); }
+  // the rostrum: the desks in front of both levels, the chair, and the rails of the stairs. Its two levels are floor: people walk on them.
+  for (const s of [-1, 1]) { const R = ROSTRUM, up = [R.low, R.high], well = -wing(s).step * wing(s).rows.length; put(C, [[s * (R.x0 + 0.25), 0, 0.5, 2 * R.half, well + up[0] + 0.9], [s * (R.x1 + 0.25), 0, 0.5, 2 * R.half, well + up[1] + 0.9], [s * 35.25, 0, 0.6, 0.8, well + 2.6], [s * 35.72, 0, 0.3, 2 * R.half, 4]]);
+    for (const e of [-1, 1]) put(C, [[s * 31.02, e * (R.half + 0.85), 0.22, 1.7, 0.8], [s * 33.02, e * (R.half + 0.85), 0.34, 1.7, 1.2], [s * 33.2, e * (R.half + 2.45), 0.14, 1.5, 0.8], [s * 35.5, e * (R.half + 1.6), 0.6, 3.2, 1.2]]); }
+  for (const [x, z] of WELL) put(C, [[x, z, 0.5, 0.7, 0.4]]);
+  put(C, [[-11.9, 6.3, 2, 4.4, 0.8], [-11.9, -6.8, 1.6, 0.9, 0.8], [-14.7, -6.4, 0.4, 2.4, 2], [30.3, 3.6, 0.6, 0.7, 0.2]]);
   for (const [, x, z] of STATUES) post(C, x, z, 0.55, 3); for (const z of [-7.2, -3.6, 3.6, 7.2]) for (const x of [9.5, 14.3]) post(C, x, z, 0.36, 7); for (const s of [-1, 1]) localBox(C, s * 2.9, -6.4, 1.7, 0.5, C.y + 0.5);
   // the courtroom: the bench with nine chairs, two tables for the lawyers, the bar, rows of seats
   put(J, [[0, -7.4, 15, 1.6, 1.7], [-2.6, -3.9, 2.6, 0.9, 0.8], [2.6, -3.9, 2.6, 0.9, 0.8], [0, -4.2, 0.7, 0.6, 1.2], ...[-1, 1].flatMap(s => [[s * 6, -2.2, 9.2, 0.12, 0.9], [s * 5.4, -0.8, 7.6, 0.6, 0.9], [s * 5.4, 0.5, 7.6, 0.6, 0.9], [s * 5.4, 1.8, 7.6, 0.6, 0.9]])]); for (const s of [-1, 1]) { for (const z of [-6.6, -3.4, -0.2, 2.8]) post(J, s * 10.4, z, 0.42, 6); for (const x of [4.4, 8.4]) for (const z of [5.1, 8.4]) post(J, s * x, z, 0.42, 6); }
@@ -393,9 +416,9 @@ for (const [id, x, z, r] of [["town", 5.4, 40.6, 2.8], ["land", 10.4, 42.4, 2.6]
 station("vote", "vote-iowa", "townhall", 0, -2.4, 2.2); station("cards", "cards-iowa", "diner", 2.7, 2.6, 2);
 station("greeter", "june", "house", 3.5, -0.6, 1.9); station("greeter", "marisol", "store", 4.3, 0.6, 2.3); STATIONS.push({ type: "greeter", id: "walt", x: ISLE.x + 30.6, z: 20.2, r: 2.4, face: 0 }); for (const [x, z] of IOWA.guides) STATIONS.push({ type: "guide", id: `guide-${x}`, x: ISLE.x + x, z, r: 2, face: 0 }); station("greeter", "nora", "diner", 3.3, -1.5, 2); station("greeter", "ray", "farm", 3, 6.4, 2.4);
 // Washington: the six steps of a bill inside the Capitol, displays, people
-for (const [id, b, x, z, r] of [["hopper", "capitol", 22.4, 1.1, 1.8], ["committee", "capitol", -11.8, 3.4, 1.7], ["house", "capitol", 17.4, 0, 1.8], ["senate", "capitol", -18.6, 0, 1.9], ["conference", "capitol", -9.7, 7.4, 1.7], ["president", "capitol", -11.8, -5.5, 1.9]]) station("bill", id, b, x, z, r);
-for (const [id, b, x, z, r] of [["capitol", "capitol", 0, 4.4, 1.9], ["dome", "capitol", 0, 0, 1.8], ["paintings", "capitol", -4.6, -2.4, 1.8], ["statuary", "capitol", 12, 3.4, 2.2], ["senate-floor", "capitol", -23.1, 0, 1.9], ["court", "court", 0, 6.8, 2.4], ["argument", "court", 0, -2.9, 1.9], ["lincoln", "lincoln", 0, -1.6, 2.6], ["home", "rowhouse", 1, 0.4, 1.6]]) station("exhibit", `dc-${id}`, b, x, z, r);
-for (const [id, x, z, r] of [["mall", 14.6, 4, 2.4], ["monument", 7.2, -4.2, 2.4], ["stone", 7.2, 4.2, 2.2], ["branches", 43, 9, 2.6], ["whitehouse", 0, -75.4, 3], ["arch", 45.9, -65.4, 2.4], ["penn", ...PENN.at(18.4, 5.4), 2.2], ["bikeshare", 4.9, 19, 2.2], ["triangle", 22.6, -27.4, 2.4], ["dream", -56.4, 5.4, 2.2], ["cherry", -30, 27.6, 2.6], ["panda", 16.6, 40.6, 2.4], ["library", 81.4, 12, 2.4], ["vote", 57.6, -37.2, 2], ["trucks", -1.8, 28.6, 2.4], ["metro", 11, 17.4, 1.8]]) STATIONS.push({ type: "exhibit", id: `dc-${id}`, x: MALL.x + x, z, r, face: 0 });
+for (const [id, b, x, z, r] of [["hopper", "capitol", 29.3, 3.7, 1.5], ["committee", "capitol", -11.8, 3.4, 1.7], ["house", "capitol", 17.2, 0, 1.8], ["senate", "capitol", -17.2, 0, 1.9], ["conference", "capitol", -9.7, 7.4, 1.7], ["president", "capitol", -11.8, -5.5, 1.9]]) station("bill", id, b, x, z, r);
+for (const [id, b, x, z, r] of [["capitol", "capitol", 0, 4.4, 1.9], ["dome", "capitol", 0, 0, 1.8], ["paintings", "capitol", -4.6, -2.4, 1.8], ["statuary", "capitol", 12, 3.4, 2.2], ["senate-floor", "capitol", -28.4, 0, 2], ["court", "court", 0, 6.8, 2.4], ["argument", "court", 0, -2.9, 1.9], ["lincoln", "lincoln", 0, -1.6, 2.6], ["home", "rowhouse", 1, 0.4, 1.6]]) station("exhibit", `dc-${id}`, b, x, z, r);
+for (const [id, x, z, r] of [["mall", 14.6, 4, 2.4], ["monument", 7.2, -4.2, 2.4], ["stone", 7.2, 4.2, 2.2], ["branches", 43, 9, 2.6], ["whitehouse", 0, -75.4, 3], ["arch", 45.9, -65.4, 2.4], ["penn", ...PENN.at(18.4, 5.4), 2.2], ["bikeshare", 4.9, 19, 2.2], ["triangle", 22.6, -27.4, 2.4], ["dream", -56.4, 5.4, 2.2], ["cherry", -30, 27.6, 2.6], ["panda", 16.6, 40.6, 2.4], ["library", 81.4, 12, 2.4], ["vote", 57.6, -45.2, 2], ["trucks", -1.8, 28.6, 2.4], ["metro", 11, 17.4, 1.8]]) STATIONS.push({ type: "exhibit", id: `dc-${id}`, x: MALL.x + x, z, r, face: 0 });
 for (const [x, z] of DC.guides) STATIONS.push({ type: "guide", id: `dc-guide-${x}`, x: MALL.x + x, z, r: 2, face: 0 });
 for (const [id, x, z] of [["dee", 13.6, 12.2], ["otis", -3.6, 28.2]]) STATIONS.push({ type: "greeter", id, x: MALL.x + x, z, r: 2.4, face: 0 }); for (const [id, b, x, z] of [["priya", "capitol", 2.9, 5.4], ["sam", "court", -4.2, 6.6], ["grace", "rowhouse", -0.4, 3]]) station("greeter", id, b, x, z, 2.2);
 station("greeter", "dc", "dc", -4.4, 4.6, 2.6);
@@ -441,7 +464,7 @@ export function groundHeight(x, z) {
   const f = floorOf(z); if (f) { for (const id in LEVELS) { const v = LEVELS[id][f - 1], l = v && toLocal(building(id), x, flat(z)); if (v && Math.abs(l.x) <= v.w / 2 + .4 && Math.abs(l.z) <= v.d / 2 + .6) return v.y; } return -60; }
   if (isleOf(x)) {
     const lx = x - ISLE.x, g = IOWA.gazebo, m = IOWA.bluff, e = Math.hypot(lx - g.x, z - g.z), u = Math.hypot(lx - m.x, z - m.z); if (isleOf(x) === "dc") { const p = Math.hypot(x - MALL.x, z), q = DC.monument.plaza; if (p < q + 4) return 0.45 * Math.min(1, (q + 4 - p) / 4); } else if (e < g.r + 0.9) return g.y * Math.min(1, (g.r + 0.9 - e) / 0.6); else if (u < m.r) return m.y * Math.min(1, (m.r - u) / (m.r - m.top));
-    for (const b of TOWN) { const l = toLocal(b, x, z), f = l.z - b.d / 2, q = b.step, y = q ? q.y : b.y, c = l.x - b.doors[0]; if (Math.abs(l.x) >= b.w / 2 || l.z <= -b.d / 2) continue; if (f <= 0 && b.id === "capitol") return b.y + pit(l.x, l.z); if (f <= 0 && q) return Math.abs(l.x - q.x) > q.w / 2 || l.z < q.z0 ? b.y : l.z > q.z1 ? q.y : b.y + (q.y - b.y) * (l.z - q.z0) / (q.z1 - q.z0); if (f <= b.out && (q ? Math.abs(c) < 1.6 : b.id !== "rowhouse" || f <= 0 || Math.abs(c) < 1.1)) return y; const run = b.run || 1.2; if (f >= b.out && f < b.out + run && Math.abs(c) < (b.stair || (b.id === "townhall" ? 1.8 : b.door / 2 + 0.7))) return y * (1 - (f - b.out) / run); } return 0;
+    for (const b of TOWN) { const l = toLocal(b, x, z), f = l.z - b.d / 2, q = b.step, y = q ? q.y : b.y, c = l.x - b.doors[0]; if (Math.abs(l.x) >= b.w / 2 || l.z <= -b.d / 2) continue; if (f <= 0 && b.id === "capitol") return b.y + pit(l.x, l.z); if (f <= 0 && q) return Math.abs(l.x - q.x) > q.w / 2 || l.z < q.z0 ? b.y : l.z > q.z1 ? q.y : b.y + (q.y - b.y) * (l.z - q.z0) / (q.z1 - q.z0); if (b.id === "capitol" && f > 0 && Math.abs(l.x) > 27.6) continue; if (f <= b.out && (q ? Math.abs(c) < 1.6 : b.id !== "rowhouse" || f <= 0 || Math.abs(c) < 1.1)) return y; const run = b.run || 1.2; if (f >= b.out && f < b.out + run && Math.abs(c) < (b.stair || (b.id === "townhall" ? 1.8 : b.door / 2 + 0.7))) return y * (1 - (f - b.out) / run); } return 0;
   }
   const t = (z - BRIDGE.z) / BRIDGE.half;
   if (Math.abs(x) <= BRIDGE.w / 2 && Math.abs(t) < 1) return BRIDGE.rise * (1 - t * t);
@@ -509,12 +532,13 @@ export const ROOMS = { hebei: [
   { id: "hebei-2", b: "hebei", kind: "meeting", zh: "河北馆 二层", en: "Hebei Pavilion, floor 2", big: { zh: "大家的事怎么定", en: "Who decides, and how" } },
   { id: "hebei-3", b: "hebei", kind: "open", zh: "河北馆 三层", en: "Hebei Pavilion, floor 3", big: { zh: "望对岸", en: "Looking across" } },
 ] };
+const CHAMBERS = [{ id: "senate", b: "capitol", isle: "dc", kind: "open", chamber: true, zh: "参议院会场", en: "Senate Chamber" }, { id: "house-floor", b: "capitol", isle: "dc", kind: "open", chamber: true, zh: "众议院会场", en: "House Chamber" }];
 /** Which room a point is in. kind "meeting": the whole room hears each other. */
 export function zoneAt(x, z) {
   if (floorOf(z)) for (const id in ROOMS) { const r = ROOMS[id][floorOf(z)]; if (r) return r; }
   if (isleOf(x)) {
-    for (const b of TOWN) { const l = toLocal(b, x, z); if (Math.abs(l.x) <= b.w / 2 && Math.abs(l.z) <= b.d / 2) return { id: b.id, b: b.id, isle: b.isle, kind: b.id === "townhall" ? "meeting" : "open", zh: b.zh, en: b.en }; }
-    if (isleOf(x) === "dc") { const l = x - MALL.x, p = PENN.of(l, z), [zh, en] = p[0] > 0 && p[0] < PENN.long && Math.abs(p[1]) < 7.2 ? ["宾夕法尼亚大道", "Pennsylvania Avenue"] : z < -70 && Math.abs(l) < 29 ? ["白宫南面", "South of the White House"] : z < -28.4 && l > -14 && l < 8 ? ["椭圆草坪", "The Ellipse"] : z < -28.4 && l < -14 ? ["宪法大道北", "North of Constitution Ave"] : z < -56 && l > 30 ? ["唐人街", "Chinatown"] : z < -28.4 && l < 45 ? ["联邦三角", "Federal Triangle"] : z < -35.6 && l < 57 ? ["第七街", "7th Street"] : z < -28 && l >= 57 ? ["国会山街区", "Capitol Hill"] : z > 26 && l < -8 ? ["潮汐湖", "Tidal Basin"] : z > 26 ? ["独立大道南", "South of Independence Ave"] : l < -51 ? ["林肯纪念堂前", "Before the Lincoln Memorial"] : l < -14 ? ["倒影池", "Reflecting Pool"] : l < 11 ? ["华盛顿纪念碑", "Washington Monument"] : l > 72 ? ["第一街", "First Street"] : ["国家广场", "The National Mall"]; return { id: "dc-land", isle: "dc", kind: "open", zh, en }; }
+    for (const b of TOWN) { const l = toLocal(b, x, z); if (Math.abs(l.x) <= b.w / 2 && Math.abs(l.z) <= b.d / 2) { if (b.id === "capitol" && Math.abs(l.x) > 15.3) return { ...CHAMBERS[+(l.x > 0)], stage: onRostrum(l.x, l.z) }; return { id: b.id, b: b.id, isle: b.isle, kind: b.id === "townhall" ? "meeting" : "open", zh: b.zh, en: b.en }; } }
+    if (isleOf(x) === "dc") { const l = x - MALL.x, p = PENN.of(l, z), [zh, en] = p[0] > PENN.from && p[0] < PENN.long && Math.abs(p[1]) < 7.2 ? ["宾夕法尼亚大道", "Pennsylvania Avenue"] : z < -70 && Math.abs(l) < 29 ? ["白宫南面", "South of the White House"] : z < -28.4 && l > -14 && l < 8 ? ["椭圆草坪", "The Ellipse"] : z < -28.4 && l < -14 ? ["宪法大道北", "North of Constitution Ave"] : z < -56 && l > 30 ? ["唐人街", "Chinatown"] : z < -28.4 && l < 45 ? ["联邦三角", "Federal Triangle"] : z < -43.6 && l < 57 ? ["第七街", "7th Street"] : z < -36 && l >= 47 ? ["国会山街区", "Capitol Hill"] : z > 26 && l < -8 ? ["潮汐湖", "Tidal Basin"] : z > 26 ? ["独立大道南", "South of Independence Ave"] : l < -51 ? ["林肯纪念堂前", "Before the Lincoln Memorial"] : l < -14 ? ["倒影池", "Reflecting Pool"] : l < 11 ? ["华盛顿纪念碑", "Washington Monument"] : l > 72 ? ["第一街", "First Street"] : ["国家广场", "The National Mall"]; return { id: "dc-land", isle: "dc", kind: "open", zh, en }; }
     const l = x - ISLE.x, [zh, en] = l > 25.5 && z > -30 ? ["河滨公园", "Riverside Park"] : l > 12 && z < -30 ? ["观景台", "River Overlook"] : z > 39 ? l < -30 ? ["农场", "The Farm"] : ["玉米地", "Cornfields"] : l < -44.5 ? ["学校和球场", "School and Field"] : l < -20 && z > -4 ? ["邦尼路", "Bonnie Drive"] : ["马斯卡廷", "Muscatine"]; return { id: "iowa-land", isle: "iowa", kind: "open", zh, en };
   }
   for (const b of BUILDINGS) {
@@ -550,9 +574,12 @@ export const FOLK = [
   { isle: "iowa", id: "omar", look: { shirt: "#e0a53c", hair: 0, hairColor: "#2a2220", skin: "#83553a" }, stops: [[6.4, 18.4, 8, E, null], [6.4, -2.5, 3, N, null], [18, 0.6, 1, E, null], [36.4, -1.2, 10, E, null], [36.4, 27, 5, E, null], [22, 35.8, 1, W, null], [6.4, 31.6, 2, N, null]] },
   { isle: "iowa", id: "ruth", look: { shirt: "#3f6fa0", hair: 2, hairColor: "#d9d6d0" }, stops: [[-8.2, -17.2, 6, W, null], [-6.4, -6, 6, W, null], [-2.4, -26, 4, N, null], [6.4, -12, 3, E, null], [6.6, 10.2, 7, E, "bag"], [6.4, -20, 2, N, ""]] },
   { isle: "iowa", id: "cole", look: { shirt: "#4a5058", hair: 0, hairColor: "#d9b36a" }, stops: [[-48.4, 34.9, 5, W, null], [-50.8, 10, 4, N, null], [-50.8, 26, 2, 0, null], [-30.6, 40, 6, 0, null], [-14.6, 39.6, 5, 0, "bag"], [-26, 36, 1, W, null]] },
-  { isle: "dc", id: "maya", look: { shirt: "#4b3f86", hair: 1, hairColor: "#2a2220", skin: "#83553a" }, stops: [[48.8, -37.2, 4, E, "cup"], [57.6, -36.6, 3, E, null], [78, -36.6, 5, E, ""], [79.6, -8, 5, E, null], [79.6, 12, 4, E, null], [41.4, 9.6, 5, E, null], [41.4, -12, 2, N, "cup"]] },
+  { isle: "dc", id: "maya", look: { shirt: "#4b3f86", hair: 1, hairColor: "#2a2220", skin: "#83553a" }, stops: [[50, -38.3, 4, E, "cup"], [59, -44.8, 3, E, null], [78, -44.8, 5, E, ""], [79.6, -8, 5, E, null], [79.6, 12, 4, E, null], [41.4, 9.6, 5, E, null], [41.4, -12, 2, N, "cup"]] },
   { isle: "dc", id: "leo", look: { shirt: "#3f6fa0", hair: 0, hairColor: "#a9682a" }, stops: [[16, -7.4, 3, E, null], [36, -7.4, 6, E, null], [36, 7.4, 3, W, null], [16, 7.4, 3, W, null], [-14.6, 6.6, 2, W, null], [-51, 6.6, 5, W, null], [-51, -6.6, 3, E, null], [-15, -6.6, 2, E, null]] },
   { isle: "dc", id: "hana", look: { shirt: "#d07f9c", hair: 2, hairColor: "#26282b", skin: "#efc7a2" }, stops: [[-20, 27.4, 6, 0, null], [-34, 27.4, 8, 0, null], [-50, 27.4, 6, 0, null], [-7, 27.6, 7, 0, "cup"], [12, 27.4, 3, 0, null], [16.4, 38.4, 7, E, null], [6, 27.4, 1, W, ""]] },
   { isle: "dc", id: "frank", look: { shirt: "#4a5058", hair: 4, hairColor: "#c9c6bf" }, stops: [[46.2, -73, 7, W, "bag"], [46.2, -83, 4, W, null], [...PENN.at(16, 5.8), 4, N, null], [...PENN.at(42, 5.8), 3, N, null], [2, -76.4, 8, N, null], [13, -62, 3, E, null], [24, -27, 2, E, ""]] },
   { isle: "dc", id: "noor", look: { shirt: "#2f7f86", hair: 3, hairColor: "#26282b", skin: "#c68f65" }, stops: [[10.6, 1.6, 6, W, null], [11, 11.6, 3, N, null], [-1, 12.8, 5, N, null], [-12, 18, 2, W, null], [-54, 14, 3, W, null], [-54, -12, 5, W, null], [-14.6, -10.6, 2, E, null]] },
 ];
+
+/** Where a visitor stands to take a shared bicycle or to bring it back. */
+for (const [i, [x, z, a]] of DC.docks.entries()) { const spot = [-1.75, 1.95, -2.4, 2.6].flatMap(d => [0, 0.9, -0.9].map(e => ({ x: MALL.x + x + Math.sin(a) * d + Math.cos(a) * e, z: z + Math.cos(a) * d - Math.sin(a) * e }))).find(p => { const q = collide(p.x, p.z); return Math.hypot(q.x - p.x, q.z - p.z) < 1e-3; }); STATIONS.push({ type: "bike", id: "bike-" + i, ...spot, r: 2.7, face: 0 }); }
