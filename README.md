@@ -20,7 +20,7 @@
 
 ## 放到网上（多人版）
 
-代码在 GitHub 仓库 `bcea-world`，Render 从那里自动更新：往 `main` 分支推送一次，网站就换成新的。
+代码在 GitHub 仓库 `bcea-world`，Render 从那里拿代码。往 `main` 分支推送以后，到 Render 点 Manual Deploy → Deploy latest commit，网站才会换成新的。想要推送后自动更新，在 Render 里连接 GitHub 账号。
 
 - **Render**：`render.yaml` 已经写好（新加坡机房、免费档）。免费档 15 分钟没人就休眠，下一个人要等将近一分钟；重新部署或休眠以后，主持人上传的短片会丢。正式办活动前换成付费档，再加一块硬盘。
 - **其他地方**（Railway、腾讯云、阿里云）：用 `Dockerfile`。`docker build -t bcea-world . && docker run -p 8080:8080 -e HOST_KEY=自己定的密码 bcea-world`
