@@ -28,7 +28,7 @@ export const TABLES = [[42.2, -2.9], [47.2, -2.9], [42.2, 9.9], [47.2, 9.9]].map
 export const tableAt = (x, z) => TABLES.find(t => Math.hypot(t.x - x, t.z - z) < t.r) || null;
 
 /** The board that shows how far the bridge has come. */
-export const SIGN = { x: 47.5, z: 0.35, a: -0.7 };
+export const SIGN = { x: 49.2, z: 7.1, a: -1.92 };
 
 // Each building is drawn facing +z, then turned by quarter turns (rot).
 export const BUILDINGS = [
@@ -422,6 +422,7 @@ export const TREES = [];
     if (Math.abs(x) < 15.5 && z > 29 || x > 12 && x < 36 && z > 28.5 && z < 51 || inland(x, z) > 0.93 || TREES.some(t => Math.hypot(t.x - x, t.z - z) < 4)) continue;
     TREES.push({ x, z, s, kind: x < -8 ? (r() < 0.45 ? "blossom" : r() < 0.6 ? "pine" : "round") : x > 8 ? (r() < 0.45 ? "maple" : "round") : "round" });
   }
+  for (let i = TREES.length; i--;) if (TABLES.some(t => Math.hypot(t.x - TREES[i].x, t.z - TREES[i].z) < 7.6)) TREES.splice(i, 1);   // no leaves in front of the eyes of those who sit there
   for (const t of TREES) circles.push({ x: t.x, z: t.z, r: 0.35, h: 2 });
 }
 
@@ -455,7 +456,7 @@ for (const w of WALLS) STATIONS.push({ type: "wall", id: w.id, x: w.at[0], z: w.
 for (const o of OPENS) STATIONS.push({ type: "exhibit", id: "open-" + o.k, x: o.x, z: o.z, r: 2.5, face: 0 });
 for (const p of PLAQUES) STATIONS.push({ type: "exhibit", id: "arch-" + p.id, x: p.x, z: p.z, r: 2, face: 0 });
 for (const t of TABLES) for (const k of ["A", "B"]) STATIONS.push({ type: "duo", id: `${t.id}-${k}`, table: t.id, side: k, x: t.x, z: t.z + (k === "A" ? -1.62 : 1.62), r: 1.25, face: 0 });
-STATIONS.push({ type: "bridge", id: "bridge", x: 46.6, z: 1.5, r: 1.7, face: 0 });
+STATIONS.push({ type: "bridge", id: "bridge", x: 47.8, z: 6.3, r: 1.6, face: 0 });
 for (const s of STATIONS) if (s.type === "greeter") circles.push({ x: s.x, z: s.z, r: 0.35, h: 1.7 });
 export const PLACES = [
   { id: "gate", zh: "天门", en: "Sky Gate", ...SPAWN }, { id: "plaza", zh: "广场", en: "Plaza", x: 0, z: 6, a: Math.PI }, { id: "cinema", zh: "云幕影院", en: "Sky Cinema", x: 17.6, z: 39.5, a: Math.PI / 2 },
