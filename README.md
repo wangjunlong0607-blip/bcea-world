@@ -37,6 +37,16 @@
 
 不要把主持人链接发给学生。
 
+## 心之桥和双人桌
+
+- 桥在城东边。两个人在桥头的双人桌做完一个任务，一起写一句话，两个人都点“就刻这一句”，桥上就多一块刻着名字的木板。一共 100 块，铺到哪里就能走到哪里。
+- 任务和文字在 `public/js/duo.mjs`，页面上的说明在 `public/js/pair.js`。答案怎么算对也在 `duo.mjs`，服务器和网页用的是同一份。
+- 木板存在数据库里：环境变量 `DATABASE_URL`（现在用的是 Neon）。没设的话，存在 `MEDIA_DIR` 里的 `planks.json`。
+- 备份：打开 `/api/planks`，把整页存下来。换数据库的时候，存成 `planks.seed.json` 放在 `server.mjs` 旁边，新数据库是空的就会自动读进去。
+- 有人写了不合适的话：主持人走到桥头的牌子，打开，点“拿掉这些字”。木板还在，字没有了。
+- 桥的模型在 `tools/bridge`，改完跑 `SIZE=2048 N=34 python3 tools/isle/make.py bridge all`。
+- 测试：`node --test test/duo.test.mjs`；两个真浏览器：`python3 test/duo_e2e.py`。
+
 ## 骑车
 
 华盛顿岛有五个单车站。走到车旁边按 E 骑走，W 往前，A 和 D 转弯，Shift 更快，到任何一站按 E 还车，半路也可以下车。骑不进楼里。别人看得到你在骑。

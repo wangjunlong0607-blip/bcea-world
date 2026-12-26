@@ -6,6 +6,7 @@ import { C, mat, sign, plane, poster, drawLogo, FONT } from "./paint.js";
 import { makePerson } from "./avatar.js";
 import { buildHebei } from "./hebei.js";
 import { loadHall } from "./hall.js";
+import { loadBridge } from "./bridge.js";
 import { Batch, glass, glow, archBridge, sweptRoof, gable, gableSkin } from "./kit.js";
 import { buildSky } from "./sky.js";
 import { buildHall, buildPavilion } from "./halls.js";
@@ -163,14 +164,15 @@ export function buildScene(content, { low = false } = {}) {
   // ---------- day and night ----------
   const lit = []; for (const o of new Set([...Object.values(roofs).map(q => q.parent)])) o.traverse(q => { const m = q.material; if (!m?.isMeshStandardMaterial || lit.includes(m) || m.transparent || m.emissive.getHex()) return; m.emissive.copy(m.color); m.emissiveMap = m.map; m.emissiveIntensity = 0; m.needsUpdate = true; lit.push(m); });
   const day = { fog: new THREE.Color("#e6b9ab"), sun: new THREE.Color("#ffc182"), hemi: new THREE.Color("#b9c4f5"), ground: new THREE.Color("#d9a987") }, dark_ = { fog: new THREE.Color("#141a3c"), sun: new THREE.Color("#8fa6ff"), hemi: new THREE.Color("#7f8fd8"), ground: new THREE.Color("#2b2a48") };
-  const isles = {}, night = k => { scene.fog.color.lerpColors(day.fog, dark_.fog, k); sunlight.color.lerpColors(day.sun, dark_.sun, k); sunlight.intensity = 4.1 - 3.3 * k; hemi.color.lerpColors(day.hemi, dark_.hemi, k); hemi.groundColor.lerpColors(day.ground, dark_.ground, k); hemi.intensity = 2 - .45 * k; sky.material.uniforms.k.value = k; scene.environmentIntensity = .45 - .3 * k; dim = k; upgraded?.night(k); for (const q of Object.values(isles)) q.night(k); for (const m of lit) m.emissiveIntensity = k * .3; sky_.night(k); culture.night(k); };
+  const isles = {}, night = k => { scene.fog.color.lerpColors(day.fog, dark_.fog, k); sunlight.color.lerpColors(day.sun, dark_.sun, k); sunlight.intensity = 4.1 - 3.3 * k; hemi.color.lerpColors(day.hemi, dark_.hemi, k); hemi.groundColor.lerpColors(day.ground, dark_.ground, k); hemi.intensity = 2 - .45 * k; sky.material.uniforms.k.value = k; scene.environmentIntensity = .45 - .3 * k; dim = k; upgraded?.night(k); span?.night(k); for (const q of Object.values(isles)) q.night(k); for (const m of lit) m.emissiveIntensity = k * .3; sky_.night(k); culture.night(k); };
   /** Puts the Blender hall in place of the simple one. */
   const upgrade = async () => { const h = await loadHall({ low }), { g, roof, simple } = better.hall; g.add(h.root); simple.visible = false; g.remove(simple); roof.clear(); upgraded = h; h.night(dim); return h; };
+  let span = null, planks = []; const openBridge = () => loadBridge({ low }).then(b => { span = b; city.add(b.root); b.night(dim); b.show(planks); }).catch(e => console.warn("bridge", e.message));
   // ---------- three worlds in one: only the one you are in is drawn ----------
   const city = new THREE.Group(), stay = new Set([sky, hemi, sunlight, sunlight.target]); city.add(...scene.children.filter(o => !stay.has(o))); scene.add(city, ...Object.values(gates)); let here = null; const coming = {}, load = { iowa: loadIsle, dc: loadMall };
   /** Fetches an island once. Resolves when it can be walked on. */
   const fetchIsle = id => coming[id] ??= load[id]({ low, content }).then(q => { isles[id] = q; scene.add(q.root); q.root.visible = here === id; q.night(dim); persons.push(...q.persons); return q; }).catch(e => { coming[id] = null; throw e; });
   const region = (id, cam) => { if (id !== here) { here = id; city.visible = !id; for (const k in gates) { gates[k].visible = k === id; if (isles[k]) isles[k].root.visible = k === id; } } sky.position.copy(id ? cam.position : ZERO); if (id) sky.position.y = 0; };
   const ZERO = new THREE.Vector3();
-  return { upgrade, fetchIsle, region, get isle() { return isles[here]; }, get isles() { return Object.values(isles); }, detail: c => here ? isles[here]?.detail(c) : upgraded?.detail(c), get solid() { return !!upgraded; }, scene, roofs, floors, hebei: hero, persons, walls, night, climb: sky_.climb, sun, tick: t => { if (here) { gateTicks[here].forEach(f => f(t)); isles[here]?.tick(t); } else ticks.forEach(f => f(t)); } };
+  return { openBridge, planks: (l, fresh) => { planks = l; span?.show(l, fresh); }, near: (t, x) => { if (!here) span?.tick(t, x); }, upgrade, fetchIsle, region, get isle() { return isles[here]; }, get isles() { return Object.values(isles); }, detail: c => here ? isles[here]?.detail(c) : upgraded?.detail(c), get solid() { return !!upgraded; }, scene, roofs, floors, hebei: hero, persons, walls, night, climb: sky_.climb, sun, tick: t => { if (here) { gateTicks[here].forEach(f => f(t)); isles[here]?.tick(t); } else ticks.forEach(f => f(t)); } };
 }

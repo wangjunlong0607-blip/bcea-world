@@ -2,10 +2,12 @@
 // they go straight between visitors' browsers (or through your TURN relay).
 //   PORT=8080  ROOM_CODE=optional door code  HOST_KEY=optional host password  MAX_PEOPLE=30
 //   MEDIA_DIR=folder for uploaded films (default ./media)  MAX_VIDEO_MB=300  MAX_MEDIA_MB=5000
+//   DATABASE_URL=postgres://...  where the planks of the bridge are kept (default: planks.json in MEDIA_DIR)
 //   ICE_SERVERS='[{"urls":"turn:...","username":"...","credential":"..."}]'
 import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import crypto from "node:crypto"; import zlib from "node:zlib";
 import { fileURLToPath } from "node:url"; import { WebSocketServer } from "ws";
-import { SPAWN, WALLS, VOTES, FLOOR, isleOf, clampSpot, floorOf, flat, groundHeight, hearing, zoneAt } from "./public/js/layout.mjs";
+import { SPAWN, WALLS, VOTES, FLOOR, TABLES, SPAN, lay, isleOf, clampSpot, floorOf, flat, groundHeight, hearing, zoneAt } from "./public/js/layout.mjs";
+import { Duo, lineTrouble } from "./public/js/duo.mjs"; import { openPlanks } from "./planks.mjs";
 const RULES = JSON.parse(fs.readFileSync(new URL("./public/content.json", import.meta.url))).rules;
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".json": "application/json; charset=utf-8", ".css": "text/css; charset=utf-8", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".txt": "text/plain; charset=utf-8", ".woff2": "font/woff2", ".mp4": "video/mp4", ".webm": "video/webm" };
 const WALL_IDS = [...WALLS.map(w => w.id), "all"];
@@ -51,12 +53,32 @@ export function createPark(env = process.env) {
     if (p === "/api/films" && q.method === "PUT") return upload(q, s, new URL(q.url, "http://x"));
     if (p.startsWith("/api/films/") && q.method === "DELETE") { const why = bad(q); if (why) return json(s, why === "slow" ? 429 : 403, { why }); const f = films.find(f => f.id === p.slice(11)); if (!f) return json(s, 404, { why: "gone" }); films = films.filter(v => v !== f); keep(); fs.rm(path.join(media, f.id + f.ext), { force: true }, () => {}); for (const w in shows) if (shows[w].id === f.id) delete shows[w]; all({ t: "films", films: list() }); return json(s, 200, {}); }
     if (p.startsWith("/media/") && ["GET", "HEAD"].includes(q.method)) { const f = films.find(f => `/media/${f.id}${f.ext}` === p); if (!f) { s.writeHead(404).end(); return; } return sendFilm(q, s, path.join(media, f.id + f.ext)); }
+    if (p === "/api/planks" && q.method === "GET") return json(s, 200, { planks, of: SPAN.n });   // also the way to keep a copy: save this page as planks.json
     if (p === "/healthz") { s.writeHead(200).end("ok"); return; }
     const f = path.join(root, p.endsWith("/") ? p + "index.html" : p);
     if (!f.startsWith(root + path.sep) || !["GET", "HEAD"].includes(q.method)) { s.writeHead(404).end(); return; }
     if (/\.(mp4|webm)$/.test(f)) return sendFilm(q, s, f);
     sendPage(q, s, f);
   });
+  // ---------- the bridge: every pair that finishes a task at a table lays one plank ----------
+  const book = openPlanks(env, media), tables = Object.fromEntries(TABLES.map(t => [t.id, new Duo()])); lay(0); let planks = [];
+  let loaded = false, ended = false; const load = () => book.load().then(l => { planks = l; lay(l.length); loaded = true; if (l.length) all({ t: "planks", list: l }); }).catch(e => { console.error("planks could not be read:", e.message); if (!ended) setTimeout(load, 15000).unref(); }), ready = load();
+  const seats2 = id => { const d = tables[id]; return { t: "tables", id, A: d.seat.A?.id || 0, B: d.seat.B?.id || 0 }; };
+  /** Only the two at the table are told what is on it. */
+  const tell = id => { const d = tables[id], v = { t: "duo", table: id, ...d.view(), seat: { A: d.seat.A && { id: d.seat.A.id, name: d.seat.A.name }, B: d.seat.B && { id: d.seat.B.id, name: d.seat.B.name } } }; for (const s of ["A", "B"]) if (d.seat[s]) send(d.seat[s].ws, { ...v, side: s }); };
+  const stand = p => { if (!p.sit) return; const { table, side } = p.sit; p.sit = null; tables[table].leave(side); all(seats2(table)); tell(table); };
+  async function finish(id) {
+    const d = tables[id], [a, b] = [d.seat.A, d.seat.B]; if (d.busy || lineTrouble(d.line)) return; d.busy = true;
+    try { if (!loaded) throw new Error("not read yet"); const q = await book.add({ a: a.name, b: b.name, line: d.line.trim(), task: d.task, at: new Date().toISOString() }); planks.push(q); lay(planks.length); if (d.seat.A === a && d.seat.B === b) d.plank = q.n; all({ t: "plank", plank: q }); }
+    catch (e) { console.error("plank was not kept:", e.message); d.ok = { A: false, B: false }; for (const p of [a, b]) send(p.ws, { t: "duofail" }); }
+    d.busy = false; tell(id);
+  }
+  function duo(me, m) {
+    if (m.act === "sit") { const t = TABLES.find(t => t.id === m.table); if (!t || me.sit || !["A", "B"].includes(m.side) || Math.hypot(t.x - me.x, t.z - flat(me.z)) > 6) return; if (!tables[t.id].sit(m.side, me)) return void send(me.ws, { ...seats2(t.id), taken: true }); me.sit = { table: t.id, side: m.side }; all(seats2(t.id)); tell(t.id); return; }
+    if (!me.sit) return; const { table, side } = me.sit; if (m.act === "leave") return stand(me); if (tables[table].busy) return;
+    if (m.act === "call") { if (!tables[table].full && Date.now() - (me.called || 0) > 60000) { me.called = Date.now(); all({ t: "waiting", id: me.id, name: me.name, table }, me); } return; }
+    const { seed, ...safe } = m, got = tables[table].act(side, safe); if (got === "plank") return void finish(table); if (got) tell(table);
+  }
   const wss = new WebSocketServer({ server, path: "/ws", maxPayload: 32 * 1024 }), people = new Map(), seats = new Set(); let next = 1; const votes = Object.fromEntries(VOTES.map(v => [v.room, 0]));
   const send = (w, m) => { if (w.readyState === 1 && w.bufferedAmount < 1e6) w.send(JSON.stringify(m)); };
   const all = (m, but) => { for (const p of people.values()) if (p !== but) send(p.ws, m); };
@@ -64,7 +86,7 @@ export function createPark(env = process.env) {
   wss.on("connection", ws => {
     let me = null, seat = null, budget = 60; ws.alive = true; ws.on("pong", () => { ws.alive = true; });
     const refill = setInterval(() => { budget = Math.min(80, budget + 40); }, 1000), late = setTimeout(() => me || seat || ws.close(4000, "no join"), 15000), slow = setTimeout(() => me || ws.close(4000, "no agreement"), 20 * 60000);
-    ws.on("error", () => {}); ws.on("close", () => { clearInterval(refill); clearTimeout(late); clearTimeout(slow); seats.delete(ws); if (me) { people.delete(me.id); all({ t: "leave", id: me.id }); me = null; } });
+    ws.on("error", () => {}); ws.on("close", () => { clearInterval(refill); clearTimeout(late); clearTimeout(slow); seats.delete(ws); if (me) { stand(me); people.delete(me.id); all({ t: "leave", id: me.id }); me = null; } });
     ws.on("message", raw => {
       if (--budget < 0) return; let m; try { m = JSON.parse(raw); } catch { return; } if (!m || typeof m !== "object") return;
       if (m.t === "join") {
@@ -81,10 +103,12 @@ export function createPark(env = process.env) {
         if (me || !seat) return; const keys = RULES.items.map(r => r.key);
         if (m.version !== RULES.version || !Array.isArray(m.keys) || !keys.every(k => m.keys.includes(k))) return send(ws, { t: "denied", why: "rules" });
         me = { id: next++, ...seat }; seat = null; seats.delete(ws);
-        send(ws, { t: "welcome", id: me.id, x: me.x, z: me.z, host: me.host, ice, films: list(), shows: showNow(), people: [...people.values()].map(view), votes }); people.set(me.id, me); all({ t: "join", p: view(me) }, me); return;
+        send(ws, { t: "welcome", id: me.id, x: me.x, z: me.z, host: me.host, ice, films: list(), shows: showNow(), people: [...people.values()].map(view), votes, planks, tables: TABLES.map(t => seats2(t.id)) }); people.set(me.id, me); all({ t: "join", p: view(me) }, me); return;
       }
       if (!me) return;
-      if (m.t === "pos") { if (![m.x, m.z, m.a].every(Number.isFinite)) return; { const p = clampSpot(m.x, flat(m.z)); me.x = p.x; const f = isleOf(p.x) ? 0 : floorOf(m.z), z = p.z; me.z = f && f < 4 && groundHeight(me.x, z + f * FLOOR) > 0 ? z + f * FLOOR : z; } me.a = m.a; me.moved = true; }
+      if (m.t === "pos") { if (![m.x, m.z, m.a].every(Number.isFinite)) return; { const p = clampSpot(m.x, flat(m.z)); me.x = p.x; const f = isleOf(p.x) ? 0 : floorOf(m.z), z = p.z; me.z = f && f < 4 && groundHeight(me.x, z + f * FLOOR) > 0 ? z + f * FLOOR : z; } me.a = m.a; me.moved = true; if (me.sit) { const t = TABLES.find(t => t.id === me.sit.table); if (Math.hypot(t.x - me.x, t.z - me.z) > 3) stand(me); } }
+      else if (m.t === "duo") duo(me, m);
+      else if (m.t === "host" && m.act === "plank") { const q = me.host && planks.find(q => q.n === m.n); if (q) book.hide(q.n).then(() => { q.a = q.b = q.line = ""; q.hidden = true; all({ t: "planks", list: planks }); }).catch(e => console.error("plank could not be changed:", e.message)); }
       else if (m.t === "flags") { me.mic = !!m.mic; me.cam = !!m.cam; me.bike = !!m.bike; all({ t: "flags", id: me.id, mic: me.mic, cam: me.cam, bike: me.bike }, me); }
       else if (m.t === "vote") { const room = zoneAt(me.x, me.z).id; if (room in votes) { votes[room] = (votes[room] + 1) % 1000; all({ t: "vote", room, i: votes[room] }); } }
       else if (m.t === "wave") all({ t: "wave", id: me.id }, me);
@@ -101,6 +125,6 @@ export function createPark(env = process.env) {
   const beat = setInterval(() => { const p = []; for (const q of people.values()) if (q.moved) { p.push([q.id, +q.x.toFixed(2), +q.z.toFixed(2), +q.a.toFixed(2)]); q.moved = false; } if (p.length) all({ t: "pos", p }); }, 100);
   const alive = setInterval(() => { for (const w of wss.clients) { if (!w.alive) { w.terminate(); continue; } w.alive = false; w.ping(); } }, 20000);
   server.on("close", () => { clearInterval(beat); clearInterval(alive); });
-  return { server, stop: () => new Promise(r => { for (const w of wss.clients) w.terminate(); wss.close(); server.close(r); }) };
+  return { server, ready, stop: () => new Promise(r => { ended = true; book.close(); for (const w of wss.clients) w.terminate(); wss.close(); server.close(r); }) };
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) { const port = +(process.env.PORT || 8080); createPark().server.listen(port, () => console.log(`BCEA park: http://localhost:${port}`)); }

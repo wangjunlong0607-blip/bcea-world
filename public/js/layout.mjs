@@ -11,6 +11,25 @@ export const BRIDGE = { z: 23, half: 7, w: 5.2, rise: 1.9 };
 export const POND = { x0: -17, x1: 17, z0: 17.5, z1: 28.5 };
 const WALL = 0.35, H = 4;
 
+// The bridge that visitors build together. It leaves the east side of the city: first a stone arch after the Zhaozhou Bridge in Hebei, then planks laid by pairs of visitors, then a red covered bridge like those in Madison County, Iowa.
+// x0..x1 the stone part, x1..x2 one hundred planks, x2..x3 the covered bridge, x4 the end of the far shore. half: how far from the middle one can walk.
+export const SPAN = { z: 3.5, x0: 50.4, x1: 66, step: 0.5, n: 100, x2: 116, x3: 130, x4: 142, half: 1.55, y: 1.1, rise: 1.5, sag: 1.5 };
+/** How many planks have been laid. The page and the server both keep it up to date. */
+export const laid = { n: 0 };
+export function lay(n) { if (n === laid.n) return; laid.n = n; open.clear(); }
+/** How far out one can walk now. */
+export const spanEnd = () => (laid.n >= SPAN.n ? SPAN.x4 : SPAN.x1 + laid.n * SPAN.step - 0.3);
+export function spanHeight(x) {
+  const q = SPAN; if (x <= q.x0) return 0; if (x < q.x1) { const t = (x - q.x0) / (q.x1 - q.x0); return q.y * t + (q.rise - q.y / 2) * 4 * t * (1 - t); }
+  if (x < q.x2) { const t = (x - q.x1) / (q.x2 - q.x1); return q.y - q.sag * 4 * t * (1 - t); } return q.y;
+}
+/** Tables for two at the foot of the bridge. Side A looks south, side B north. */
+export const TABLES = [[42.2, -2.9], [47.2, -2.9], [42.2, 9.9], [47.2, 9.9]].map(([x, z], i) => ({ id: `table-${i + 1}`, x, z, r: 2.05, seat: { A: { x, z: z - 1.02, a: 0 }, B: { x, z: z + 1.02, a: Math.PI } } }));
+export const tableAt = (x, z) => TABLES.find(t => Math.hypot(t.x - x, t.z - z) < t.r) || null;
+
+/** The board that shows how far the bridge has come. */
+export const SIGN = { x: 47.5, z: 0.35, a: -0.7 };
+
 // Each building is drawn facing +z, then turned by quarter turns (rot).
 export const BUILDINGS = [
   { id: "bcea", zh: "BCEA 馆", en: "BCEA Pavilion", x: -23, z: 39.5, w: 20, d: 18, rot: 1, doors: [0], h: 5 },
@@ -361,7 +380,10 @@ for (const f of FIELDS) addBox(f.x0, f.z0, f.x1, f.z1, f.kind === "corn" ? 2 : 0
 export const PATHS = [
   { x0: -2.6, x1: 2.6, z0: -12.5, z1: 57 }, { x0: -22, x1: 22, z0: -12.4, z1: -7.6 }, { x0: -22, x1: -18.4, z0: -12, z1: 26 },
   { x0: 18.4, x1: 22, z0: -12, z1: 21 }, { x0: -22, x1: 22, z0: 11.2, z1: 14.4 }, { x0: 13.5, x1: 29.4, z0: 37, z1: 42 },
+  { x0: 22, x1: 39.6, z0: 1.7, z1: 5.3 }, { x0: 39.6, x1: 50.8, z0: -5.6, z1: 12.6 },
 ];
+for (const t of TABLES) { circles.push({ x: t.x, z: t.z, r: 0.56, h: 0.8 }); for (const k of ["A", "B"]) circles.push({ x: t.seat[k].x, z: t.seat[k].z, r: 0.16, h: 0.5 }); }
+for (let i = -3; i <= 3; i++) circles.push({ x: SIGN.x + Math.cos(SIGN.a) * i * 0.38, z: SIGN.z - Math.sin(SIGN.a) * i * 0.38, r: 0.12, h: 2.3 }); circles.push({ x: 40.1, z: 0.6, r: 0.2, h: 1.6 }, { x: 40.1, z: 6.4, r: 0.2, h: 1.6 }); TABLES.forEach((t, i) => circles.push({ x: t.x + (i % 2 ? 1.35 : -1.35), z: t.z, r: 0.08, h: 2.6 }));
 export const TERRACE = { x0: -13.5, x1: 13.5, z0: 31, z1: 57 };
 export const BANNERS = []; for (const z of [47, 41.5, 36, 31.6]) for (const s of [-1, 1]) if (!(s < 0 && z === 41.5)) BANNERS.push([s * 11.6, z]);
 for (const [x, z] of BANNERS) circles.push({ x, z, r: 0.2, h: 5 });
@@ -432,6 +454,8 @@ station("cards", "cards", "bonding", 0, 0, 2.2);
 for (const w of WALLS) STATIONS.push({ type: "wall", id: w.id, x: w.at[0], z: w.at[1], r: w.r, face: 0 });
 for (const o of OPENS) STATIONS.push({ type: "exhibit", id: "open-" + o.k, x: o.x, z: o.z, r: 2.5, face: 0 });
 for (const p of PLAQUES) STATIONS.push({ type: "exhibit", id: "arch-" + p.id, x: p.x, z: p.z, r: 2, face: 0 });
+for (const t of TABLES) for (const k of ["A", "B"]) STATIONS.push({ type: "duo", id: `${t.id}-${k}`, table: t.id, side: k, x: t.x, z: t.z + (k === "A" ? -1.62 : 1.62), r: 1.25, face: 0 });
+STATIONS.push({ type: "bridge", id: "bridge", x: 46.6, z: 1.5, r: 1.7, face: 0 });
 for (const s of STATIONS) if (s.type === "greeter") circles.push({ x: s.x, z: s.z, r: 0.35, h: 1.7 });
 export const PLACES = [
   { id: "gate", zh: "天门", en: "Sky Gate", ...SPAWN }, { id: "plaza", zh: "广场", en: "Plaza", x: 0, z: 6, a: Math.PI }, { id: "cinema", zh: "云幕影院", en: "Sky Cinema", x: 17.6, z: 39.5, a: Math.PI / 2 },
@@ -439,6 +463,7 @@ export const PLACES = [
     const b = building(id), p = toWorld(b, 0, b.d / 2 + (id === "hall" ? 1.2 : id === "iowa" ? 4.4 : 3));
     return { id, zh: b.zh, en: b.en, ...p, a: Math.PI + b.rot * Math.PI / 2 };
   }),
+  { id: "bridge", zh: "心之桥和双人桌", en: "The Bridge", x: 44.6, z: 3.5, a: Math.PI / 2 },
 ];
 
 export const ISLE_PLACES = [{ id: "iowa-gate", zh: "平原路口", en: "Prairie Road", x: ISLE.x, z: 54.5, a: Math.PI }, ...TOWN.filter(b => b.isle === "iowa").map(b => { const p = toWorld(b, b.doors[0], b.d / 2 + b.out + 2.4); return { id: b.id, zh: b.zh, en: b.en, ...p, a: Math.PI + b.rot * Math.PI / 2 }; }),
@@ -447,9 +472,9 @@ export const MALL_PLACES = [{ id: "dc-gate", zh: "史密森地铁口", en: "Smit
   ...[["monument", "华盛顿纪念碑", "Washington Monument", 7.6, 0, -Math.PI / 2], ["whitehouse", "白宫围栏外", "The White House Fence", 0, -73.6, Math.PI], ["arch", "友谊牌楼", "Friendship Archway", 52, -59.4, Math.PI], ["penn", "宾夕法尼亚大道", "Pennsylvania Avenue", PENN.at(17.2, 5.2)[0], PENN.at(17.2, 5.2)[1], Math.atan2(PENN.u[0], PENN.u[1])], ["basin", "潮汐湖", "Tidal Basin", -30, 27.2, 0], ["panda", "熊猫园", "Panda Yard", 16.6, 38, Math.PI / 2], ["trucks", "餐车", "Food Trucks", -1.8, 27.4, 0]].map(([id, zh, en, x, z, a]) => ({ id, zh, en, x: MALL.x + x, z, a }))].map(p => ({ ...p, isle: "dc" }));
 export const placesOf = isle => (isle === "dc" ? MALL_PLACES : isle ? ISLE_PLACES : PLACES);
 /** Is there ground to stand on here? */
-export const onLand = (x, z) => { const i = ISLES[isleOf(x)]; if (!i) return inland(x, z) < 1; const b = i.bounds, l = x - i.x; return l > b.x0 && l < b.x1 && z > b.z0 && z < b.z1; };
+export const onLand = (x, z) => { const i = ISLES[isleOf(x)]; if (!i) return inland(x, z) < 1 || x > SPAN.x0 && x < spanEnd() + 0.4 && Math.abs(z - SPAN.z) < SPAN.half + 0.4; const b = i.bounds, l = x - i.x; return l > b.x0 && l < b.x1 && z > b.z0 && z < b.z1; };
 /** The closest allowed spot, for the server. */
-export function clampSpot(x, z) { const i = ISLES[isleOf(x)], b = i ? i.bounds : BOUNDS, o = i ? i.x : 0; return { x: Math.max(b.x0 + o, Math.min(b.x1 + o, x)), z: Math.max(b.z0, Math.min(b.z1, z)) }; }
+export function clampSpot(x, z) { if (x > BOUNDS.x1 && x < 1000 && Math.abs(z - SPAN.z) < 6) return { x: Math.min(x, spanEnd()), z: Math.max(SPAN.z - 5, Math.min(SPAN.z + 5, z)) }; const i = ISLES[isleOf(x)], b = i ? i.bounds : BOUNDS, o = i ? i.x : 0; return { x: Math.max(b.x0 + o, Math.min(b.x1 + o, x)), z: Math.max(b.z0, Math.min(b.z1, z)) }; }
 
 // ---------- rules ----------
 const inStairs = (x, z) => { const f = floorOf(z), y = flat(z); for (const s of STAIRS) { if (s.f !== f && s.f !== f - 1) continue; const l = toLocal(building(s.b), x, y); if (l.x < s.x0 || l.x > s.x1 || l.z < s.z0 || l.z > s.z1) continue; const t = s.axis === "x" ? (s.x1 - l.x) / (s.x1 - s.x0) : (s.z1 - l.z) / (s.z1 - s.z0); return { s, t, up: f === s.f }; } return null; };
@@ -466,6 +491,7 @@ export function groundHeight(x, z) {
     const lx = x - ISLE.x, g = IOWA.gazebo, m = IOWA.bluff, e = Math.hypot(lx - g.x, z - g.z), u = Math.hypot(lx - m.x, z - m.z); if (isleOf(x) === "dc") { const p = Math.hypot(x - MALL.x, z), q = DC.monument.plaza; if (p < q + 4) return 0.45 * Math.min(1, (q + 4 - p) / 4); } else if (e < g.r + 0.9) return g.y * Math.min(1, (g.r + 0.9 - e) / 0.6); else if (u < m.r) return m.y * Math.min(1, (m.r - u) / (m.r - m.top));
     for (const b of TOWN) { const l = toLocal(b, x, z), f = l.z - b.d / 2, q = b.step, y = q ? q.y : b.y, c = l.x - b.doors[0]; if (Math.abs(l.x) >= b.w / 2 || l.z <= -b.d / 2) continue; if (f <= 0 && b.id === "capitol") return b.y + pit(l.x, l.z); if (f <= 0 && q) return Math.abs(l.x - q.x) > q.w / 2 || l.z < q.z0 ? b.y : l.z > q.z1 ? q.y : b.y + (q.y - b.y) * (l.z - q.z0) / (q.z1 - q.z0); if (b.id === "capitol" && f > 0 && Math.abs(l.x) > 27.6) continue; if (f <= b.out && (q ? Math.abs(c) < 1.6 : b.id !== "rowhouse" || f <= 0 || Math.abs(c) < 1.1)) return y; const run = b.run || 1.2; if (f >= b.out && f < b.out + run && Math.abs(c) < (b.stair || (b.id === "townhall" ? 1.8 : b.door / 2 + 0.7))) return y * (1 - (f - b.out) / run); } return 0;
   }
+  if (x > SPAN.x0 && Math.abs(z - SPAN.z) < 6) return spanHeight(x);
   const t = (z - BRIDGE.z) / BRIDGE.half;
   if (Math.abs(x) <= BRIDGE.w / 2 && Math.abs(t) < 1) return BRIDGE.rise * (1 - t * t);
   const h = toLocal(building("hall"), x, z), ax = Math.abs(h.x);
@@ -498,9 +524,11 @@ export function collide(x, z, r = BODY) {
   }
   if (floorOf(z)) return { x, z };
   if (isleOf(x)) return clampSpot(x, z);
-  const k = inland(x, z); if (k > ISLAND.safe) { x *= ISLAND.safe / k; z *= ISLAND.safe / k; }
-  return { x: Math.max(BOUNDS.x0, Math.min(x, BOUNDS.x1)), z: Math.max(BOUNDS.z0, Math.min(z, BOUNDS.z1)) };
+  const x0 = x, z0 = z, k = inland(x, z); if (k > ISLAND.safe) { x *= ISLAND.safe / k; z *= ISLAND.safe / k; }
+  const c = clampSpot(x, z); if (x0 > BOUNDS.x1 - 0.6 && Math.abs(z0 - SPAN.z) < SPAN.half + 1.2 && x0 > c.x - 0.01) return offSpan(x0, z0); return c;
 }
+/** The nearest spot on the bridge: not over its side, and not past the last plank. */
+function offSpan(x, z) { const e = x > SPAN.x3 ? 5 : SPAN.half, k = x < SPAN.x0 + 0.6 ? 0.9 * Math.max(0, SPAN.x0 + 0.6 - x) : 0; return { x: Math.min(x, spanEnd()), z: Math.max(SPAN.z - e - k, Math.min(SPAN.z + e + k, z)) }; }
 // ---------- finding a way round walls, for "click where you want to go" ----------
 const CELL = 0.5, open = new Map(), clear = (x, z) => { const st = inStairs(x, z); if (st && (st.up ? st.t > 0.66 : st.t < 0.34)) return false; if (floorOf(z) && groundHeight(x, z) < 0) return false; const p = collide(x, z); return Math.hypot(p.x - x, p.z - z) < 1e-3; };
 let shun = [];   // rings that this walk must not cut through: nobody asked to be taken to another island
@@ -547,6 +575,9 @@ export function zoneAt(x, z) {
     if (ROOMS[b.id]) return ROOMS[b.id][0];
     return { id: b.id, b: b.id, kind: "open", zh: b.zh, en: b.en, stage: b.id === "hall" && l.z < HALL.dais.z && Math.abs(l.x) < HALL.dais.x };
   }
+  const t = tableAt(x, z); if (t) return { id: t.id, kind: "meeting", table: true, zh: "双人桌", en: "Table for two" };
+  if (x > SPAN.x0 && Math.abs(z - SPAN.z) < 6) return { id: "span", kind: "open", zh: x > SPAN.x2 ? "对岸" : "心之桥", en: x > SPAN.x2 ? "The Far Shore" : "The Bridge" };
+  if (x > 39.6 && z > -6 && z < 13) return { id: "park", kind: "open", zh: "桥头", en: "Foot of the Bridge" };
   return { id: "park", kind: "open", zh: z > 30 ? x > 14 ? "云幕影院" : "天门广场" : "天空园区", en: z > 30 ? x > 14 ? "Sky Cinema" : "Arrival Terrace" : "Sky Park" };
 }
 export const HEAR = { near: 2, join: 6.5, leave: 8.5 };

@@ -11,7 +11,7 @@ export class Net {
       const ws = this.ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws`); this.inside = false; let seated = false;
       ws.onopen = () => this.send({ t: "join", ...join });
       ws.onclose = () => { this.dropAll(); this.refuse?.(new Error("offline")); if (!seated) return no(new Error("offline")); if (this.closed || this.ws !== ws) return; if (this.inside) { this.on.lost(); this.retry(2000); } else this.seatLost = true; };
-      ws.onmessage = e => { const m = JSON.parse(e.data); if (m.t === "seat") { seated = true; this.seatLost = false; ok(m); } else if (m.t === "welcome") { this.inside = true; this.id = m.id; this.ice = m.ice; this.accept?.(m); this.accept = this.refuse = null; this.on.reset(); this.on.films(m.films || []); for (const k in m.votes || {}) this.on.vote(m.votes[k], k); (m.shows || []).forEach(v => this.on.show(v)); m.people.forEach(p => this.add(p)); this.flags(); } else if (m.t === "denied") { this.closed = true; no(new Error(m.why)); this.refuse?.(new Error(m.why)); ws.close(); } else this.handle(m); };
+      ws.onmessage = e => { const m = JSON.parse(e.data); if (m.t === "seat") { seated = true; this.seatLost = false; ok(m); } else if (m.t === "welcome") { this.inside = true; this.id = m.id; this.ice = m.ice; this.accept?.(m); this.accept = this.refuse = null; this.on.reset(); this.on.films(m.films || []); for (const k in m.votes || {}) this.on.vote(m.votes[k], k); (m.shows || []).forEach(v => this.on.show(v)); m.people.forEach(p => this.add(p)); this.on.planks(m.planks || []); (m.tables || []).forEach(q => this.on.tables(q)); this.flags(); } else if (m.t === "denied") { this.closed = true; no(new Error(m.why)); this.refuse?.(new Error(m.why)); ws.close(); } else this.handle(m); };
     });
   }
   /** Step 2: agree to every rule and walk in. */
@@ -29,6 +29,7 @@ export class Net {
     else if (m.t === "cheer" && p) this.on.cheer(p, m.k);
     else if (m.t === "films") this.on.films(m.films);
     else if (m.t === "show") this.on.show(m);
+    else if (["tables", "duo", "duofail", "waiting"].includes(m.t)) this.on[m.t](m); else if (m.t === "planks") this.on.planks(m.list); else if (m.t === "plank") this.on.plank(m.plank);
     else if (m.t === "vote") this.on.vote(m.i, m.room); else if (m.t === "gather") this.on.gather(m);
     else if (m.t === "chat") this.on.chat(m);
     else if (m.t === "muted") { if (m.id === this.id) this.on.muted(m.muted); else if (p) { p.muted = m.muted; this.on.flags(p); } }
