@@ -1,0 +1,3919 @@
+{
+ "topic": {
+  "zh": "意见不同，怎么继续对话？",
+  "en": "How do we keep talking when we disagree?"
+ },
+ "exhibits": {
+  "about": {
+   "zh": {
+    "title": "关于心之桥 BCEA",
+    "body": [
+     "心之桥文化交流学院（BCEA）由学生在南加州大学创立，用对话把不同国家的年轻人连在一起。",
+     "来自 27 个国家的年轻人参加过我们的项目，300 多人成为 fellow，92% 的参与者愿意再来一次。"
+    ],
+    "ask": "你第一次和另一个国家的人成为朋友，是怎么开始的？"
+   },
+   "en": {
+    "title": "About BCEA",
+    "body": [
+     "Bridge Cultural Exchange Academy was started by students at the University of Southern California to bring young people from different countries into real conversation.",
+     "People from 27 countries have taken part, more than 300 have become fellows, and 92% say they would join again."
+    ],
+    "ask": "How did your first friendship with someone from another country begin?"
+   },
+   "source": "https://bridgeculturalexchangeacademy.org/who-we-are"
+  },
+  "chapters": {
+   "zh": {
+    "title": "五个分会",
+    "body": [
+     "北京 · 洛杉矶 · 华盛顿 · 博洛尼亚 · 南京",
+     "2025 年，峰会的线下活动就在洛杉矶、北京和博洛尼亚三座城市举行。"
+    ],
+    "ask": "如果在你的城市开一个分会，第一次活动你想做什么？"
+   },
+   "en": {
+    "title": "Five chapters",
+    "body": [
+     "Beijing · Los Angeles · Washington DC · Bologna · Nanjing",
+     "In 2025, summit gatherings took place in Los Angeles, Beijing and Bologna."
+    ],
+    "ask": "If your city had a chapter, what would its first event be?"
+   },
+   "source": "https://bridgeculturalexchangeacademy.org/projects"
+  },
+  "hebei-sister": {
+   "zh": {
+    "title": "1983 年的约定",
+    "body": [
+     "1983 年 7 月 22 日，河北省和爱荷华州签下协议，结为友好省州。",
+     "签字的是河北省省长张曙光和爱荷华州州长布兰斯塔德。对面的爱荷华馆讲的是同一个故事。"
+    ],
+    "ask": "你的家乡和国外哪个城市结了对子？你觉得有用吗？"
+   },
+   "en": {
+    "title": "A 1983 agreement",
+    "body": [
+     "On July 22, 1983, Hebei Province and the State of Iowa signed an agreement to become sister states.",
+     "It was signed by Hebei Governor Zhang Shuguang and Iowa Governor Terry Branstad. The Iowa Pavilion tells the same story from the other side."
+    ],
+    "ask": "Does your hometown have a sister city abroad? Has it made a difference?"
+   },
+   "source": "https://opportunityiowa.gov/business/international-trade/partner-state-program"
+  },
+  "hebei-bridge": {
+   "zh": {
+    "title": "赵州桥",
+    "body": [
+     "赵州桥在河北赵县，建于隋朝，距今约 1400 年，由工匠李春主持建造。",
+     "大拱的两肩各有小拱，洪水来时可以从中流过。它是世界上现存最古老的敞肩石拱桥。",
+     "从栏杆往下看，园区水面上那座石桥就是照着它做的。"
+    ],
+    "ask": "你家乡有哪座桥？它把谁和谁连在了一起？"
+   },
+   "en": {
+    "title": "Zhaozhou Bridge",
+    "body": [
+     "In Zhao County, Hebei, stands a stone bridge built about 1,400 years ago under the craftsman Li Chun.",
+     "Small arches on each shoulder let floodwater pass through. It is the oldest bridge of its kind in the world.",
+     "Look over the railing: the stone bridge across the pond is modelled on it."
+    ],
+    "ask": "Which bridge matters in your hometown? Who does it connect?"
+   },
+   "source": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/zhaozhou-bridge"
+  },
+  "hebei-crop": {
+   "zh": {
+    "title": "田里长什么",
+    "body": [
+     "在河北平原，很多农田一年种两季：冬天种小麦，夏天种玉米。",
+     "再去爱荷华馆看看，那里的田里也有玉米。"
+    ],
+    "ask": "你家的饭桌上，哪样东西最能代表家乡？"
+   },
+   "en": {
+    "title": "What we grow",
+    "body": [
+     "On the Hebei plain many fields carry two crops a year: wheat through the winter, corn in the summer.",
+     "Visit the Iowa Pavilion and you will find corn there too."
+    ],
+    "ask": "Which food on your family table says “home”?"
+   },
+   "review": "一年两季的说法是常识，但还没有附来源，请补一个。"
+  },
+  "hebei-voice": {
+   "zh": {
+    "title": "学生的话：河北",
+    "body": [
+     "这里留给河北学生讲自己的故事。"
+    ],
+    "ask": "你最想让爱荷华的同龄人知道家乡的哪件事？"
+   },
+   "en": {
+    "title": "Student voices: Hebei",
+    "body": [
+     "This space is waiting for stories from students in Hebei."
+    ],
+    "ask": "What is one thing about home you want someone your age in Iowa to know?"
+   },
+   "review": "请放入河北学生的文字、照片或视频，并先拿到本人同意；未成年人还要家长同意。"
+  },
+  "iowa-sister": {
+   "zh": {
+    "title": "1983 年的约定",
+    "body": [
+     "爱荷华州和河北省在 1983 年 7 月 22 日结为友好省州。",
+     "推动这件事的人里有肯尼斯·奎因，他后来成为美国驻柬埔寨大使。"
+    ],
+    "ask": "如果你能带一位爱荷华的朋友回家一天，你们会去哪里？"
+   },
+   "en": {
+    "title": "A 1983 agreement",
+    "body": [
+     "Iowa and Hebei became sister states on July 22, 1983.",
+     "One of the people sent to build the relationship was Kenneth Quinn, who later served as U.S. ambassador to Cambodia."
+    ],
+    "ask": "If you could bring a friend from Hebei home for one day, where would you go?"
+   },
+   "source": "https://opportunityiowa.gov/business/international-trade/partner-state-program",
+   "image": "images/iowa-sister.webp"
+  },
+  "iowa-crop": {
+   "zh": {
+    "title": "田里长什么",
+    "body": [
+     "爱荷华的玉米产量在美国各州中排第一。",
+     "它的大部分不是端上餐桌的甜玉米，而是饲料和乙醇的原料。"
+    ],
+    "ask": "你认识种地的人吗？他们最担心什么？"
+   },
+   "en": {
+    "title": "What we grow",
+    "body": [
+     "Iowa grows more corn than any other U.S. state.",
+     "Most of it is not the sweet corn you eat. It becomes animal feed and ethanol."
+    ],
+    "ask": "Do you know anyone who farms? What worries them most?"
+   },
+   "source": "https://history.iowa.gov/history/education/educator-resources/primary-source-sets/iowas-corn-and-agriculture-industry",
+   "review": "玉米用途那一句请再核对一次来源。",
+   "image": "images/iowa-crop.webp"
+  },
+  "iowa-voice": {
+   "zh": {
+    "title": "学生的话：爱荷华",
+    "body": [
+     "这里留给去过石家庄的爱荷华高中生讲自己的故事。"
+    ],
+    "ask": "你最想让河北的同龄人知道家乡的哪件事？"
+   },
+   "en": {
+    "title": "Student voices: Iowa",
+    "body": [
+     "This space is waiting for stories from the Iowa high school students who visited Shijiazhuang."
+    ],
+    "ask": "What is one thing about home you want someone your age in Hebei to know?"
+   },
+   "review": "请从已有的采访里选片段，并先拿到学生和家长的同意。",
+   "image": "images/iowa-voice.webp"
+  },
+  "opens": {
+   "zh": {
+    "title": "全球智慧：四个打开",
+    "body": [
+     "打开心：讨论之前，先体会对方的感受。",
+     "打开头脑：先好奇，再判断，认真听完每一种看法。",
+     "打开双眼：看见世界真实的样子，包括没人给你看过的部分。",
+     "打开双手：把理解变成行动，一起做点什么。",
+     "这套方法叫 GQ（全球智慧），由调解专家 Mark Gerzon 提出，BCEA 的每一次活动都用它。"
+    ],
+    "ask": "这四个里，你觉得哪一个最难做到？"
+   },
+   "en": {
+    "title": "Global Intelligence: the Four Opens",
+    "body": [
+     "Open Heart: feel before you debate.",
+     "Open Mind: be curious before you judge, and hear every view out.",
+     "Open Eyes: see the world as it is, including the parts nobody showed you.",
+     "Open Hands: turn understanding into something you build together.",
+     "This framework, known as GQ, comes from mediator Mark Gerzon and runs through everything BCEA does."
+    ],
+    "ask": "Which of the four is hardest for you?"
+   },
+   "source": "https://bridgeculturalexchangeacademy.org/"
+  },
+  "timeline": {
+   "zh": {
+    "title": "一路走来",
+    "body": [
+     "2021 年：从一次 Zoom 通话开始，在南加州大学成立。",
+     "之后：办了五届线上文化交流峰会，学生在 Gather 的虚拟校园里见面。",
+     "2025 年：峰会走到线下，在洛杉矶、北京、博洛尼亚三地举行。",
+     "2026 年 9 月：成为 Mediators Foundation 的正式项目。",
+     "现在：你站在我们自己的天空园区里。"
+    ],
+    "ask": "你希望下一站写什么？"
+   },
+   "en": {
+    "title": "How we got here",
+    "body": [
+     "2021: one Zoom call, and BCEA begins at the University of Southern California.",
+     "Since then: five online cultural exchange summits, with students meeting on a virtual campus in Gather.",
+     "2025: the summit goes in person, in Los Angeles, Beijing and Bologna.",
+     "September 2026: BCEA becomes a project of the Mediators Foundation.",
+     "Now: you are standing in our own park in the sky."
+    ],
+    "ask": "What should the next line say?"
+   },
+   "source": "https://bridgeculturalexchangeacademy.org/projects",
+   "review": "官网说 2021 年开始，Mediators Foundation 的页面说峰会从 2022 年开始。这里没有写峰会的起始年份，请确认。"
+  },
+  "plans": {
+   "zh": {
+    "title": "2027，一起来",
+    "body": [
+     "继续做 DiplomaC-Tea 和 CommuniTea，走进更多中美校园。",
+     "希望办成第一次中美学生面对面的交流。",
+     "你可以做的第一步：在这里认识一个来自对岸的人。"
+    ],
+    "ask": "如果真的见面，你想带大家去哪里？"
+   },
+   "en": {
+    "title": "2027: join us",
+    "body": [
+     "More DiplomaC-Tea and CommuniTea, on more campuses in both countries.",
+     "Our hope: the first in-person exchange between Chinese and American students.",
+     "Your first step: meet one person here from the other side."
+    ],
+    "ask": "If we met in person, where would you take everyone?"
+   },
+   "review": "2027 年的计划会让所有访客看到，请确认可以公开。"
+  },
+  "hall": {
+   "zh": {
+    "title": "云端会议厅",
+    "body": [
+     "站到前面的讲台上，全场都能听到你。在座位区，只有旁边的人能听到你。",
+     "开会前，主持人会先说明议题和发言顺序。想发言就按 F 挥手。"
+    ],
+    "ask": "如果现在轮到你发言一分钟，你会说什么？"
+   },
+   "en": {
+    "title": "Assembly Hall",
+    "body": [
+     "Stand at the podium and the whole hall hears you. In the seats, only people near you do.",
+     "Before a session, the host explains the topic and the speaking order. Press F to wave when you want to speak."
+    ],
+    "ask": "If you had one minute at the podium right now, what would you say?"
+   }
+  },
+  "open-heart": {
+   "zh": {
+    "title": "一 · 打开心",
+    "body": [
+     "先有同理心。讨论之前，我们先作为人彼此连接。",
+     "可以从一句“你今天过得怎么样”开始。"
+    ],
+    "ask": "上一次有人让你觉得“被听见了”，是什么时候？"
+   },
+   "en": {
+    "title": "1. Open Heart",
+    "body": [
+     "Empathy comes first. We meet as people before we get to the topic.",
+     "You can start with “how was your day?”"
+    ],
+    "ask": "When did you last feel that someone truly heard you?"
+   },
+   "source": "https://bridgeculturalexchangeacademy.org/"
+  },
+  "open-mind": {
+   "zh": {
+    "title": "二 · 打开头脑",
+    "body": [
+     "先好奇，再判断。每一种看法都值得被认真听完。",
+     "听完再说“我有一个不一样的经历”，比说“你错了”走得更远。"
+    ],
+    "ask": "有什么事，你后来改变了看法？是什么让你改变的？"
+   },
+   "en": {
+    "title": "2. Open Mind",
+    "body": [
+     "Be curious before you judge. Every view gets heard to the end.",
+     "“My experience was different” goes further than “you are wrong.”"
+    ],
+    "ask": "What have you changed your mind about, and what changed it?"
+   },
+   "source": "https://bridgeculturalexchangeacademy.org/"
+  },
+  "open-eye": {
+   "zh": {
+    "title": "三 · 打开双眼",
+    "body": [
+     "看见世界真实的样子，包括从来没有人给我们看过的那部分。",
+     "走进对面的馆，找一件你以前不知道的事。"
+    ],
+    "ask": "关于对方的国家，你最近一次感到意外是因为什么？"
+   },
+   "en": {
+    "title": "3. Open Eyes",
+    "body": [
+     "Look at the world as it is, and at the parts nobody ever showed us.",
+     "Walk into the pavilion across the plaza and find one thing you did not know."
+    ],
+    "ask": "What last surprised you about the other country?"
+   },
+   "source": "https://bridgeculturalexchangeacademy.org/"
+  },
+  "open-hand": {
+   "zh": {
+    "title": "四 · 打开双手",
+    "body": [
+     "把理解变成行动，一起做点什么。",
+     "一顿饭、一段视频、一次线上见面，都算。"
+    ],
+    "ask": "如果和刚认识的人一起做一件小事，你想做什么？"
+   },
+   "en": {
+    "title": "4. Open Hands",
+    "body": [
+     "Understanding turns into action when we make something together.",
+     "A meal, a short film, a video call: they all count."
+    ],
+    "ask": "What small thing could you make with someone you just met?"
+   },
+   "source": "https://bridgeculturalexchangeacademy.org/"
+  },
+  "arch-hall": {
+   "zh": {
+    "title": "这座楼来自：北京",
+    "body": [
+     "造型取自故宫太和殿：三层汉白玉台基、红色立柱、两重屋檐、黄色琉璃瓦。",
+     "太和殿是故宫里最大的殿，用来举行最重要的典礼。这里把它变成了每个人都能上台发言的会议厅。"
+    ],
+    "ask": "如果由你来定，什么样的场合才配得上最隆重的房子？"
+   },
+   "en": {
+    "title": "This building comes from Beijing",
+    "body": [
+     "Its shape follows the Hall of Supreme Harmony in the Forbidden City: three marble terraces, red columns, two rows of eaves and yellow glazed tiles.",
+     "That hall was kept for the grandest state ceremonies. Here it is a meeting hall where anyone can take the podium."
+    ],
+    "ask": "If you decided, which occasions would deserve the grandest building?"
+   },
+   "source": "https://govt.chinadaily.com.cn/s/202105/24/WS60ab676e498e7a02c6f6bfd5/hall-of-supreme-harmony-taihe-dian.html"
+  },
+  "arch-bcea": {
+   "zh": {
+    "title": "这座楼来自：南京和华盛顿",
+    "body": [
+     "左边是南京大报恩寺的琉璃塔：八角形，用彩色琉璃砖砌成，明代建成，1856 年被毁，2015 年新塔对外开放。",
+     "右边是华盛顿纪念碑，1884 年完工时是当时世界上最高的建筑，约 169 米。",
+     "两座塔之间架起一座金色的桥，桥上挂着 BCEA 的标志。我们做的事，就是中间这座桥。"
+    ],
+    "ask": "你愿意当哪两个人、哪两个地方之间的桥？"
+   },
+   "en": {
+    "title": "This building comes from Nanjing and Washington",
+    "body": [
+     "On the left, the Porcelain Tower of Nanjing: eight-sided, faced with glazed bricks, built in the Ming dynasty, destroyed in 1856. A new tower opened in 2015.",
+     "On the right, the Washington Monument. At about 169 metres, it was the tallest building in the world when finished in 1884.",
+     "A golden bridge joins the two, and BCEA’s logo hangs from it. That bridge is our work."
+    ],
+    "ask": "Which two people or places would you like to be a bridge between?"
+   },
+   "source": "https://www.chinadaily.com.cn/china/2017-03/27/content_28688168.htm"
+  },
+  "arch-hebei": {
+   "zh": {
+    "title": "这座楼来自：河北山海关",
+    "body": [
+     "造型取自“天下第一关”城楼。它在 1381 年建成，站在城墙上，有两层屋檐和 68 个箭窗。",
+     "门口的铁狮子取自沧州铁狮子，铸于公元 953 年，重约 40 吨。"
+    ],
+    "ask": "一道原来用来挡人的门，今天可以用来做什么？"
+   },
+   "en": {
+    "title": "This building comes from Shanhai Pass, Hebei",
+    "body": [
+     "It follows the gate tower called the First Pass Under Heaven, built on the wall in 1381, with two rows of eaves and 68 arrow windows.",
+     "The lion by the door is based on the Iron Lion of Cangzhou, cast in 953 and weighing about 40 tonnes."
+    ],
+    "ask": "What could a gate built to keep people out be used for today?"
+   },
+   "source": "https://www.travelchinaguide.com/china_great_wall/scene/hebei/shanhaiguan"
+  },
+  "arch-iowa": {
+   "zh": {
+    "title": "这座楼来自：爱荷华州议会大厦",
+    "body": [
+     "议会大厦在得梅因，1871 年动工，1886 年完工，是美国唯一有五个穹顶的州议会大厦。",
+     "中间的大穹顶贴着 23K 金箔，四角的小穹顶包着铜。"
+    ],
+    "ask": "你的城市里，哪座楼最能代表你们？为什么？"
+   },
+   "en": {
+    "title": "This building comes from the Iowa State Capitol",
+    "body": [
+     "The Capitol in Des Moines was built between 1871 and 1886. No other U.S. state capitol has five domes.",
+     "The great dome is covered in 23-karat gold leaf; the four at the corners are clad in copper."
+    ],
+    "ask": "Which building stands for your city, and why?"
+   },
+   "source": "https://www.legis.iowa.gov/resources/tourCapitol/pictorial"
+  },
+  "arch-bonding": {
+   "zh": {
+    "title": "这座楼来自：洛杉矶",
+    "body": [
+     "造型取自洛杉矶联合车站：米白色的墙、红瓦、拱门、彩色瓷砖，还有一座钟楼。它 1939 年启用，由帕金森父子设计。",
+     "BCEA 就是在洛杉矶的南加州大学开始的。车站是人们相遇的地方，这里也是。"
+    ],
+    "ask": "你在哪个车站或机场，有过一次难忘的相遇？"
+   },
+   "en": {
+    "title": "This building comes from Los Angeles",
+    "body": [
+     "It follows Union Station: cream walls, red tiles, arches, painted tilework and a clock tower. It opened in 1939 and was designed by a father and son, John and Donald Parkinson.",
+     "BCEA began in Los Angeles, at USC. A station is a place where people meet, and so is this."
+    ],
+    "ask": "Have you ever had a meeting you still remember at a station or an airport?"
+   },
+   "source": "https://unionstationla.com/history/"
+  },
+  "hebei-breakfast": {
+   "zh": {
+    "title": "坐下，先吃早饭",
+    "body": [
+     "桌上是驴肉火烧和一碗小米粥。驴肉火烧是河北有名的小吃，保定的火烧是圆的，河间的是长条的。",
+     "吃完再去旁边看看窗花、集市和战鼓。"
+    ],
+    "ask": "你今天早饭吃了什么？和旁边的人比一比。"
+   },
+   "en": {
+    "title": "Sit down, breakfast first",
+    "body": [
+     "On the table: donkey-meat huoshao, a stuffed flatbread, and a bowl of millet porridge. In Baoding the bread is round. In Hejian it is long.",
+     "When you are done, try the paper-cut, the market stall and the drums."
+    ],
+    "ask": "What did you have for breakfast today? Compare with the person next to you."
+   },
+   "source": "https://www.ihchina.cn/news_1_details/27767.html",
+   "review": "小米粥是我们配的家常搭配，请河北同学看看像不像自己家的早饭。"
+  },
+  "hebei-papercut": {
+   "zh": {
+    "title": "刻一张窗花",
+    "body": [
+     "蔚县在河北西北部。那里的剪纸不是剪的，是用刀刻的，刻好再上色。2009 年，中国剪纸列入联合国教科文组织的非遗名录。",
+     "在下面的红纸上点一点，刻一张自己的，再贴到屏风上。"
+    ],
+    "ask": "你想把窗花送给谁？"
+   },
+   "en": {
+    "title": "Carve a window flower",
+    "body": [
+     "In Yu County, Hebei, paper-cuts are not cut with scissors. They are carved with a knife and then painted. Chinese paper-cut joined UNESCO's intangible heritage list in 2009.",
+     "Tap the red paper to carve your own, then hang it on the screen."
+    ],
+    "ask": "Who would you give it to?"
+   },
+   "source": [
+    "https://globaltimes.cn/page/202411/1322645.shtml",
+    "https://ich.unesco.org/en/RL/00219"
+   ],
+   "tool": "papercut"
+  },
+  "hebei-fair": {
+   "zh": {
+    "title": "赶集",
+    "body": [
+     "左边一摞是唐山的蜂蜜麻糖，薄得像纸，样子像一朵淡黄色的花。",
+     "右边包着绿叶的是桲椤叶饼。在山海关，端午前后家家吃它。你现在站的这座楼，样子就来自山海关。"
+    ],
+    "ask": "你家乡过节，一定要吃什么？"
+   },
+   "en": {
+    "title": "Market day",
+    "body": [
+     "On the left is honey mahua from Tangshan, thin as paper and shaped like a pale yellow flower.",
+     "On the right, wrapped in green oak leaves, are the pies people in Shanhaiguan eat around the Dragon Boat Festival. This building is modelled on the gate tower at Shanhaiguan."
+    ],
+    "ask": "Which food makes it a holiday where you live?"
+   },
+   "source": "https://www.ihchina.cn/news_1_details/27767.html"
+  },
+  "hebei-drum": {
+   "zh": {
+    "title": "打一段常山战鼓",
+    "body": [
+     "常山战鼓是正定的老传统。当地人说，三国时的将军赵子龙出兵，就用它给士兵鼓劲。",
+     "点下面的鼓面，自己打一段。键盘 J 和 K 也可以。"
+    ],
+    "ask": "你们学校比赛的时候，用什么给队友加油？"
+   },
+   "en": {
+    "title": "Play the Changshan war drums",
+    "body": [
+     "These drums are an old tradition of Zhengding. Local people say the general Zhao Zilong used them to rally his soldiers 1,800 years ago.",
+     "Tap the drums below, or press J and K."
+    ],
+    "ask": "How does your school cheer for its team?"
+   },
+   "source": "https://www.ihchina.cn/news_1_details/27767.html",
+   "tool": "drum"
+  },
+  "hebei-who": {
+   "zh": {
+    "title": "谁选谁",
+    "body": [
+     "村里：村民委员会由村民直接选，每届五年。候选人要比名额多，投票不写名字，当场公布结果。",
+     "县和乡镇：人大代表由选民直接选。市和省：人大代表由下一级人大选。省长由省人民代表大会选举产生。",
+     "中国共产党领导这套制度的各级工作。村里的重要事项，先由村党组织研究，再交给村民会议或村民代表会议决定。"
+    ],
+    "ask": "你住的地方，第一次能投票是几岁？投的是谁？"
+   },
+   "en": {
+    "title": "Who chooses whom",
+    "body": [
+     "In a village, residents vote directly for the village committee every five years. There must be more candidates than seats, the ballot is secret, and results are read out on the spot.",
+     "In counties and towns, voters choose the people's congress directly. City and provincial congresses are chosen by the congress one level below. The provincial congress elects the governor.",
+     "The Communist Party of China leads the system at every level. Important village matters go to the village Party organization first, and then to a meeting of villagers or their representatives."
+    ],
+    "ask": "Where you live, how old must you be to vote? Who do you vote for?"
+   },
+   "source": [
+    "https://m.thepaper.cn/newsDetail_forward_31900852",
+    "https://www.xinhuanet.com/politics/2022-03/12/c_1128462891.htm"
+   ],
+   "review": "政治内容：请熟悉中国制度的老师看一遍再给学生用。"
+  },
+  "hebei-notice": {
+   "zh": {
+    "title": "村务公开栏",
+    "body": [
+     "村里的事和账要贴出来给大家看。法律规定，每次至少贴十五天，一般的事每季度至少公布一次。",
+     "有十分之一以上的村民提议，就应当开村民会议。到会的人过半数同意，才算通过。"
+    ],
+    "ask": "你的学校有哪件事，你也希望贴出来？"
+   },
+   "en": {
+    "title": "The village notice board",
+    "body": [
+     "A village must post its decisions and its accounts where everyone can read them. The law says each notice stays up for at least fifteen days, and ordinary matters are posted at least every three months.",
+     "If one villager in ten asks for a meeting, one should be held. A decision needs more than half of those present."
+    ],
+    "ask": "What would you like your school to post in public?"
+   },
+   "source": "https://m.thepaper.cn/newsDetail_forward_31900852"
+  },
+  "hebei-compare": {
+   "zh": {
+    "title": "同一个问题，两边怎么答",
+    "body": [
+     "先看这张表，再穿过爱荷华馆的传送门，去爱荷华岛的镇公所问同样的问题。"
+    ],
+    "ask": "哪一条最出乎你的意料？为什么？"
+   },
+   "en": {
+    "title": "One question, two answers",
+    "body": [
+     "Read the table, then go through the portal in the Iowa Pavilion and ask the same questions in the Town Hall on Iowa Island."
+    ],
+    "ask": "Which row surprised you most, and why?"
+   },
+   "source": [
+    "https://m.thepaper.cn/newsDetail_forward_31900852",
+    "https://www.xinhuanet.com/politics/2022-03/12/c_1128462891.htm",
+    "https://www.legis.iowa.gov/docs/publications/LP/696321.pdf",
+    "https://www.npr.org/2020/01/30/800588703/how-the-iowa-caucuses-work-and-why-theyre-important"
+   ],
+   "review": "政治内容：请中美两边的老师各看一遍再给学生用。",
+   "table": {
+    "zh": [
+     [
+      "",
+      "河北",
+      "爱荷华"
+     ],
+     [
+      "谁来领导？",
+      "中国共产党领导，人民代表大会制度",
+      "选举中获胜的政党和候选人，两大党竞争"
+     ],
+     [
+      "省长、州长怎么产生？",
+      "省人民代表大会选举",
+      "全州选民直接选，四年一次"
+     ],
+     [
+      "谁来定法规？",
+      "省人大，代表由下一级人大选",
+      "州参议院 50 人、众议院 100 人，都由选民直接选"
+     ],
+     [
+      "离家最近的一次开会？",
+      "村民会议",
+      "党团会议，邻居们在学校、图书馆里碰头"
+     ]
+    ],
+    "en": [
+     [
+      "",
+      "Hebei",
+      "Iowa"
+     ],
+     [
+      "Who leads?",
+      "The Communist Party of China, through the people's congress system",
+      "Whichever party and candidates win elections; two main parties compete"
+     ],
+     [
+      "How is the governor chosen?",
+      "Elected by the provincial people's congress",
+      "Elected directly by voters statewide, every four years"
+     ],
+     [
+      "Who makes local law?",
+      "The provincial congress, whose members are chosen by the congresses below it",
+      "A 50-seat Senate and a 100-seat House, all chosen directly by voters"
+     ],
+     [
+      "The meeting closest to home?",
+      "The villagers' meeting",
+      "The caucus, where neighbors gather in schools and libraries"
+     ]
+    ]
+   }
+  },
+  "hebei-1985": {
+   "zh": {
+    "title": "1985 年的客人",
+    "body": [
+     "1985 年，河北的一个考察团到爱荷华看农业和食品加工，带队的是正定县委书记习近平。他们在马斯卡廷住进了当地人家里。",
+     "2012 年，他以国家副主席的身份回到马斯卡廷，见了当年的老朋友。",
+     "爱荷华岛上有他住过的那栋房子。"
+    ],
+    "ask": "如果一位外国客人来你家住两天，你想让他看见什么？"
+   },
+   "en": {
+    "title": "Guests in 1985",
+    "body": [
+     "In 1985 a delegation from Hebei came to Iowa to look at farming and food processing. It was led by Xi Jinping, then the Party secretary of Zhengding County. In Muscatine they stayed in local homes.",
+     "He came back in 2012, as China's vice president, to see the people he had met.",
+     "The house he stayed in is on Iowa Island."
+    ],
+    "ask": "If a guest from abroad stayed with your family for two days, what would you want them to see?"
+   },
+   "source": [
+    "https://pulitzercenter.org/node/16157",
+    "https://covid-19.chinadaily.com.cn/usa/opinion/2013-10/22/content_17050624.htm"
+   ],
+   "review": "政治内容：请美国和中国的老师各看一遍再给学生用。"
+  },
+  "hebei-students": {
+   "zh": {
+    "title": "轮到学生了",
+    "body": [
+     "2024 年 1 月，二十多名马斯卡廷的中学生来到北京、上海和河北。",
+     "2025 年春节，石家庄外国语学校的学生去了爱荷华，在马斯卡廷交了新朋友。"
+    ],
+    "ask": "如果下一批就有你，你最想问对方什么？"
+   },
+   "en": {
+    "title": "Then the students came",
+    "body": [
+     "In January 2024 more than twenty students from Muscatine visited Beijing, Shanghai and Hebei.",
+     "At Chinese New Year in 2025, students from Shijiazhuang Foreign Language School went to Iowa and made friends in Muscatine."
+    ],
+    "ask": "If you were in the next group, what would you ask first?"
+   },
+   "source": "https://english.www.gov.cn/news/202502/05/content_WS67a30fbcc6d0868f4e8ef5de.html"
+  },
+  "iowa-land": {
+   "zh": {
+    "title": "草原去哪了",
+    "body": [
+     "开垦之前，爱荷华有七成五到八成的土地是高草草原，草能长到比人还高。",
+     "今天，原来的草原剩下不到千分之一，大部分土地成了农田。路边这一小片草和花，是我们按老草原的样子种的。"
+    ],
+    "ask": "你的家乡在一百年前长什么样？问问家里的老人。"
+   },
+   "en": {
+    "title": "Where the prairie went",
+    "body": [
+     "Before it was plowed, 75 to 80 percent of Iowa was tallgrass prairie, with grasses that could grow taller than a person.",
+     "Less than a tenth of one percent of that prairie is left. Most of the land is farmed. The small patch by this road is planted to look like the old one."
+    ],
+    "ask": "What did your hometown look like a hundred years ago? Ask someone older in your family."
+   },
+   "source": [
+    "https://www.inhf.org/blog/blog/remnant-prairie-a-closer-look-at-iowas-rarest-landscape",
+    "https://www.iowapublicradio.org/environment/2022-08-12/acre-by-acre-some-iowans-try-to-restore-the-states-natural-prairie",
+    "https://www.iowapublicradio.org/post/iowa-s-native-ecosystems"
+   ],
+   "image": "images/iowa-land.webp"
+  },
+  "iowa-wind": {
+   "zh": {
+    "title": "老风车和新风车",
+    "body": [
+     "院子里的老风车抽水给牛喝。远处的大风车发电。",
+     "2024 年，爱荷华 63% 的电来自风，这个比例在美国各州里最高。"
+    ],
+    "ask": "你家的电是从哪里来的？查一查，再告诉旁边的人。"
+   },
+   "en": {
+    "title": "Old windmill, new windmills",
+    "body": [
+     "The old one in the yard pumps water for cattle. The big ones on the horizon make electricity.",
+     "In 2024, wind made 63 percent of Iowa’s electricity, the highest share of any U.S. state."
+    ],
+    "ask": "Where does the electricity in your home come from? Look it up and tell the person next to you."
+   },
+   "source": [
+    "https://www.eia.gov/state/print.php?sid=IA"
+   ],
+   "image": "images/iowa-wind.webp"
+  },
+  "iowa-kitchen": {
+   "zh": {
+    "title": "六点钟的晚饭",
+    "body": [
+     "桌上是甜玉米、砂锅菜和牛奶。窗外就是地，下雨前全家都得出去帮忙。",
+     "这张桌子是我们摆的样子，不代表每一家。"
+    ],
+    "ask": "你家晚饭几点吃？谁做饭，谁洗碗？"
+   },
+   "en": {
+    "title": "Supper at six",
+    "body": [
+     "Sweet corn, a casserole and milk. The fields start right outside the window, and before rain everyone goes out to help.",
+     "We set this table as one example. Every family’s looks different."
+    ],
+    "ask": "What time does your family eat supper? Who cooks, and who washes up?"
+   },
+   "review": "没有找资料来源：这是我们设想的场景。请爱荷华的学生看一遍，改成自己家的样子。",
+   "image": "images/iowa-kitchen.webp"
+  },
+  "iowa-4h": {
+   "zh": {
+    "title": "四个 H",
+    "body": [
+     "4-H 是给孩子的社团。四个 H 是头脑、心、双手和健康（Head, Heart, Hands, Health）。",
+     "孩子们养牲口、做面包、缝衣服，再拿到县里的集市上展示。爱荷华 99 个县都有。架子上的奖牌就是这么来的。",
+     "BCEA 的“四个打开”里，也有头脑、心和双手。"
+    ],
+    "ask": "如果你要拿一样自己做的东西去参展，会是什么？"
+   },
+   "en": {
+    "title": "Four H’s",
+    "body": [
+     "4-H is a club for young people. The four H’s are head, heart, hands and health.",
+     "Members raise animals, bake, sew, and show their work at the county fair. It reaches all 99 Iowa counties. That is where the ribbons on the shelf come from.",
+     "BCEA’s Four Opens share three of them: mind, heart and hands."
+    ],
+    "ask": "If you could show one thing you made yourself, what would it be?"
+   },
+   "source": [
+    "https://findingaids.lib.iastate.edu/spcl/arch/rgrp/16-3-4-3.html",
+    "https://whoradio.iheart.com/alternate/amp/2020-07-17-birthplace-of-the-4-h-emblem"
+   ],
+   "image": "images/iowa-4h.webp"
+  },
+  "iowa-diner": {
+   "zh": {
+    "title": "比面包还大的猪排",
+    "body": [
+     "炸猪排三明治是爱荷华小餐馆的招牌，肉常常比面包大出一圈。",
+     "从 2003 年起，州里的猪肉生产者协会每年评一次谁家最好。2024 年有 532 家餐馆被提名。"
+    ],
+    "ask": "你们那里有什么吃的，大家会争哪一家最好？"
+   },
+   "en": {
+    "title": "Bigger than the bun",
+    "body": [
+     "The breaded pork tenderloin sandwich is what small-town Iowa diners are known for. The meat often sticks out well past the bun.",
+     "Since 2003 the state’s pork producers have picked the best one each year. In 2024, people nominated 532 restaurants."
+    ],
+    "ask": "What food do people where you live argue about?"
+   },
+   "source": [
+    "https://www.iowapork.org/newsroom/news/dairy-sweet-becomes-iowas-best-breaded-pork-tenderloin-contest-winner",
+    "https://www.porkbusiness.com/news/industry/who-has-best-breaded-pork-tenderloin-iowa"
+   ],
+   "image": "images/iowa-diner.webp"
+  },
+  "iowa-who": {
+   "zh": {
+    "title": "一座小城的事，谁说了算",
+    "body": [
+     "修路、供水、图书馆几点关门，由居民选出来的市议会决定。学校的事归校董会管，县里的事归县监事会管。",
+     "按州里的公开会议法，这些会都要让公众进来听。法律没有规定一定要让旁听的人发言，不过很多地方会留出时间。",
+     "州长和州议员由全州选民直接选。",
+     "这座楼的外观照着 1909 年建的马斯卡廷县法院。里面的议事厅是我们加的。"
+    ],
+    "ask": "你住的地方，要修一条路，是谁决定的？你能去听吗？"
+   },
+   "en": {
+    "title": "Who decides in a small city",
+    "body": [
+     "Roads, water and library hours are up to a city council that residents elect. The school board runs the schools, and the county board of supervisors runs the county.",
+     "Under the state’s open meetings law, the public can sit in on all of these. The law does not say they must be allowed to speak, but many places set time aside for it.",
+     "Voters across the state elect the governor and the legislature directly.",
+     "The outside of this building follows the Muscatine County Courthouse of 1909. The meeting room inside is our addition."
+    ],
+    "ask": "Where you live, who decides to fix a road? Could you go and listen?"
+   },
+   "source": [
+    "https://iowaleague.org/resource/council-meeting-procedures/",
+    "https://ipib.iowa.gov/open-meetings/chapter-21-frequently-asked-questions-0",
+    "https://www.legis.iowa.gov/docs/publications/LP/696321.pdf",
+    "https://theclio.com/entry/145199"
+   ],
+   "review": "政治内容：请美国和中国的老师各看一遍再给学生用。",
+   "image": "images/iowa-who.webp"
+  },
+  "iowa-caucus": {
+   "zh": {
+    "title": "冬天晚上，邻居开会",
+    "body": [
+     "每四年的冬天，爱荷华的两大党各自召集党员，在学校、教堂、图书馆里开党团会议。从 1972 年起，这里是总统初选季最早有动静的地方之一。",
+     "这是政党办的会，不是政府办的选举。",
+     "2024 年，共和党人当晚到场投票；民主党人当晚只谈党务，总统人选改用邮寄投票。以后怎么办，要看两党的新规定。"
+    ],
+    "ask": "当着邻居的面说出你支持谁，和不记名投票，你更愿意选哪一种？为什么？"
+   },
+   "en": {
+    "title": "Neighbors meeting on a winter night",
+    "body": [
+     "Every four years, in winter, each of the two main parties in Iowa calls its members to caucuses in schools, churches and libraries. Since 1972 this has been one of the first events of the presidential primary season.",
+     "Parties run these meetings. They are not a government election.",
+     "In 2024 Republicans voted in the room that night. Democrats met about party business and chose their presidential candidate by mail. Later years depend on each party’s rules."
+    ],
+    "ask": "Would you rather say who you support in front of neighbors, or vote in secret? Why?"
+   },
+   "source": [
+    "https://www.npr.org/2024/01/11/1222881162/how-does-iowa-caucus-work",
+    "https://www.pbs.org/newshour/politics/heres-how-the-2024-iowa-caucus-will-work",
+    "https://www.cbsnews.com/minnesota/news/why-does-iowa-launch-the-presidential-campaign"
+   ],
+   "review": "政治内容：请美国和中国的老师各看一遍再给学生用。2028 年之前请核对两党的新规定。",
+   "image": "images/iowa-caucus.webp"
+  },
+  "iowa-day": {
+   "zh": {
+    "title": "十四岁，开车上学",
+    "body": [
+     "家和学校之间常常隔着几英里玉米地，没有公交。",
+     "在爱荷华，满 14 岁就能考学车执照。满 14 岁半，上过驾驶课，并且半年没有违章，可以申请一种受限制的执照，自己开车上学、打工或干农活。还有一些别的条件。"
+    ],
+    "ask": "你怎么上学？如果让你十四岁就自己开车，你爸妈会怎么说？"
+   },
+   "en": {
+    "title": "Driving to school at fourteen",
+    "body": [
+     "Home and school are often miles of cornfield apart, with no city bus.",
+     "In Iowa you can get an instruction permit at 14. At 14 and a half, with a driving course and six months of clean driving, you can apply for a restricted license to drive yourself to school, work or farm jobs. Other conditions apply."
+    ],
+    "ask": "How do you get to school? What would your parents say if you could drive at fourteen?"
+   },
+   "source": [
+    "https://iowadot.gov/drivers-licenses-ids/get-or-renew-drivers-licenses-ids-permits/under-18-permit-license-or-id/instruction-permit-under-age-18",
+    "https://iowadot.gov/mvd/driverslicense/smrl"
+   ],
+   "image": "images/iowa-day.webp"
+  },
+  "iowa-friday": {
+   "zh": {
+    "title": "周五晚上，大家都在这里",
+    "body": [
+     "秋天的周五晚上，高中橄榄球赛一开灯，很多家庭都会来。",
+     "爱荷华的高中里，打橄榄球的男生比参加任何别的项目的都多。学校小、凑不齐十一个人，就打八人制。"
+    ],
+    "ask": "在你的学校，哪一天、哪件事会让所有人都到场？"
+   },
+   "en": {
+    "title": "Friday night, everyone is here",
+    "body": [
+     "On fall Fridays the lights come on for high school football, and families fill the stands.",
+     "More boys play football than any other high school sport in Iowa. Schools too small for eleven players play with eight."
+    ],
+    "ask": "At your school, what is the one event everyone shows up for?"
+   },
+   "source": [
+    "https://www.iahsaa.org/football",
+    "https://thelittlehawk.com/?p=32736"
+   ],
+   "image": "images/iowa-friday.webp"
+  },
+  "iowa-town": {
+   "zh": {
+    "title": "这里照着哪座小城做的",
+    "body": [
+     "马斯卡廷是密西西比河边一座两万四千人左右的小城。河在东边，主街叫第二街，北头是县法院，再往北是观景台和去伊利诺伊州的公路桥。这些位置都照真实的来。",
+     "距离缩短了很多，河也窄了。店名、餐馆、高中、农场和路上的居民都是示意，不是真实的那一家、那个人。"
+    ],
+    "ask": "如果把你的家乡缩小成一条街，你会留下哪五样东西？"
+   },
+   "en": {
+    "title": "The city this place is based on",
+    "body": [
+     "Muscatine is a city of about 24,000 on the Mississippi. The river is on the east, the main street is called Second Street, the county courthouse stands at its north end, and beyond it are a lookout and the road bridge to Illinois. We kept all of that in place.",
+     "Distances are much shorter here and the river is narrower. The shops, the diner, the high school, the farm and the people are stand-ins, not real ones."
+    ],
+    "ask": "If you had to shrink your hometown to one street, which five things would you keep?"
+   },
+   "source": [
+    "https://www.dailyherald.com/?p=966862",
+    "https://muscatine.com/downtown/",
+    "https://theclio.com/entry/145199"
+   ],
+   "review": "请马斯卡廷的老师或学生看一遍，告诉我们哪里不像。",
+   "image": "images/iowa-town.webp"
+  },
+  "iowa-house": {
+   "zh": {
+    "title": "邦尼路 2911 号",
+    "body": [
+     "1985 年春天，河北一个五人农业考察团来爱荷华，带队的是正定县委书记习近平。在马斯卡廷，他和翻译夏文义住在德沃切克家，就是这栋房子。女主人说他们住了两晚。",
+     "现在它叫“中美友谊屋”，是一家小博物馆，参观要预约。外观照街景做，屋里的摆设是我们按报道想象的。"
+    ],
+    "ask": "让陌生人住进自己家，需要什么样的信任？"
+   },
+   "en": {
+    "title": "2911 Bonnie Drive",
+    "body": [
+     "In spring 1985 a five-person farm delegation from Hebei came to Iowa. It was led by Xi Jinping, then the Party secretary of Zhengding County. In Muscatine he and the interpreter, Xia Wenyi, stayed with the Dvorchak family in this house. Their host remembered it as two nights.",
+     "It is now a small museum called the Sino-US Friendship House, open by appointment. The outside follows street views. The rooms are our own arrangement, based on news reports."
+    ],
+    "ask": "What kind of trust does it take to let strangers sleep in your home?"
+   },
+   "source": [
+    "https://www.nbcnews.com/news/amp/wbna46396871",
+    "https://www.amchamchina.org/from-iowa-to-beijing-gary-dvorchaks-personal-journey-with-president-xi-jinping/",
+    "https://english.news.cn/20250205/c3089765b34d4efbbdce5bc326afcb12/c.html",
+    "https://business.muscatine.com/list/member/sino-us-friendship-house-19504"
+   ],
+   "review": "政治内容：请美国和中国的老师各看一遍再给学生用。“两晚”是女主人的说法，新华社写的是在马斯卡廷停留三天。",
+   "image": "images/iowa-house.webp"
+  },
+  "iowa-room": {
+   "zh": {
+    "title": "儿子上大学去了，房间空着",
+    "body": [
+     "活动的组织者打电话问，能不能让两位中国客人住几天。家里两个儿子在外地上大学，正好有空房间。",
+     "客人睡的是儿子加里的房间，里面有科幻剧《星际迷航》的摆设，还有橄榄球图案的墙纸。这一间是照这些描述布置的，不是原样。"
+    ],
+    "ask": "客人看你的房间，会猜你是一个什么样的人？"
+   },
+   "en": {
+    "title": "The son was away, so the room was free",
+    "body": [
+     "A local organizer called to ask whether the family could put up two guests from China. Both sons were away at college, so there were empty bedrooms.",
+     "One guest slept in the room of the son named Gary. Reports describe Star Trek models and football wallpaper. This room is built from those descriptions. It is not a copy."
+    ],
+    "ask": "What would a guest guess about you from looking at your room?"
+   },
+   "source": [
+    "https://www.amchamchina.org/from-iowa-to-beijing-gary-dvorchaks-personal-journey-with-president-xi-jinping/",
+    "https://www.globaltimes.cn/page/202307/1295043.shtml",
+    "https://fortune.com/asia/2023/11/11/china-xi-jinping-invites-everyday-people-from-iowa-to-dinner/"
+   ],
+   "review": "政治内容：请美国和中国的老师各看一遍再给学生用。",
+   "image": "images/iowa-room.webp"
+  },
+  "iowa-years": {
+   "zh": {
+    "title": "这栋房子后来怎么样了",
+    "body": [
+     "2012 年，习近平以国家副主席身份回到马斯卡廷，见了当年接待过他的人。",
+     "2013 年一位中国投资人买下房子，2015 年改成友谊屋，向公众开放。2020 年有记者去看，房子空着，没人打理，报道说两国关系也正在变冷。2023 年，德沃切克家把它买了回来，成立非营利机构来管理。"
+    ],
+    "ask": "两个国家关系不好的时候，普通人之间的来往还有用吗？说说你的理由。"
+   },
+   "en": {
+    "title": "What happened to the house",
+    "body": [
+     "In 2012 Xi came back to Muscatine as China’s vice president and met the people who had hosted him.",
+     "A Chinese investor bought the house in 2013, and it opened as the Friendship House in 2015. When a reporter visited in 2020 it was empty and untended, at a time when relations between the two countries were turning cold. The Dvorchak family bought it back in 2023 and set up a nonprofit to run it."
+    ],
+    "ask": "When two countries are not getting along, does contact between ordinary people still matter? Give your reasons."
+   },
+   "source": [
+    "https://www.scmp.com/news/china/diplomacy/article/3110203/xi-jinping-slept-here-iowa-house-once-symbol-us-china-optimism",
+    "https://business.muscatine.com/list/member/sino-us-friendship-house-19504",
+    "https://www.nbcnews.com/news/amp/wbna46396871"
+   ],
+   "review": "政治内容：请美国和中国的老师各看一遍再给学生用。",
+   "image": "images/iowa-years.webp"
+  },
+  "iowa-breakfast": {
+   "zh": {
+    "title": "早饭想吃什么",
+    "body": [
+     "女主人后来说，知道中国客人喜欢喝茶，她每天早上备好茶和普通的美式早饭。第一天晚上，她先问了客人几点起、想吃什么。",
+     "他们早上八点左右出门，傍晚六七点才回来，看农场、食品加工厂，还坐船游了密西西比河。桌上这一份是我们摆的。"
+    ],
+    "ask": "如果外国客人住你家，第一顿早饭你会做什么？"
+   },
+   "en": {
+    "title": "What would you like for breakfast?",
+    "body": [
+     "Their hostess later said she knew guests from China liked tea, so each morning she set out tea and an ordinary American breakfast. On the first night she had asked what time they would get up and what they wanted to eat.",
+     "They left around eight and came back at six or seven in the evening, after farms, food plants and a boat trip on the Mississippi. We laid out this table ourselves."
+    ],
+    "ask": "If a guest from abroad stayed with you, what would you make for the first breakfast?"
+   },
+   "source": [
+    "https://paper.people.com.cn/rmrbwap/html/2023-06/30/nw.D110000renmrb_20230630_2-03.htm",
+    "https://english.news.cn/20250205/c3089765b34d4efbbdce5bc326afcb12/c.html"
+   ],
+   "review": "两个来源都是中国官方媒体（人民日报、新华社）。如果能找到当地报纸 1985 年的报道，请补上。",
+   "image": "images/iowa-breakfast.webp"
+  },
+  "iowa-river": {
+   "zh": {
+    "title": "马克·吐温记得的日落",
+    "body": [
+     "年轻时的马克·吐温在马斯卡廷住过一段时间，在当地报社做事。后来他在《密西西比河上的生活》里专门写到这里夏天的日落。",
+     "对岸是伊利诺伊州。1985 年的考察团也在这条河上坐过船。接待他们的萨拉·兰德说，习近平读过马克·吐温，很想看看密西西比河。"
+    ],
+    "ask": "有没有一条河、一座山，你是先在书里认识的？"
+   },
+   "en": {
+    "title": "The sunsets Mark Twain remembered",
+    "body": [
+     "As a young man Mark Twain lived in Muscatine for a while and worked at the local newspaper. Years later he wrote about its summer sunsets in Life on the Mississippi.",
+     "The far bank is Illinois. The 1985 delegation went out on this river too. Sarah Lande, one of their hosts, said that Xi had read Mark Twain and very much wanted to see the Mississippi."
+    ],
+    "ask": "Is there a river or a mountain you first met in a book?"
+   },
+   "source": [
+    "https://wikiwand.com/en/Muscatine,_Iowa",
+    "https://kids.kiddle.co/Muscatine,_Iowa",
+    "https://fortune.com/asia/2023/11/11/china-xi-jinping-invites-everyday-people-from-iowa-to-dinner/"
+   ],
+   "image": "images/iowa-river.webp"
+  },
+  "iowa-button": {
+   "zh": {
+    "title": "世界上三分之一的贝壳纽扣",
+    "body": [
+     "塑料出现以前，很多衬衫纽扣是用河蚌壳做的。1891 年前后，一位德国移民发现密西西比河的蚌壳正合适，马斯卡廷就成了“珍珠纽扣之都”。",
+     "最忙的时候，这里一年做十五亿颗，大约占全世界的三分之一。后来河蚌捞得太多，塑料又便宜，这一行就没落了。",
+     "河边真的有一座八米多高的捕蚌人铜像。这个大纽扣是 BCEA 自己设计的，不是那座铜像。"
+    ],
+    "ask": "你的家乡以前靠什么出名？现在还在做吗？"
+   },
+   "en": {
+    "title": "One city, a third of the world’s buttons",
+    "body": [
+     "Before plastic, many shirt buttons were cut from river mussel shells. Around 1891 a German immigrant found that shells from the Mississippi were just right, and Muscatine became the “Pearl Button Capital of the World.”",
+     "At its peak it made 1.5 billion a year, about a third of all the pearl buttons in the world. Then the mussels were overfished, plastic got cheap, and the trade faded.",
+     "On the real riverfront there is a bronze clammer 28 feet tall. This big button is BCEA’s own design, not that sculpture."
+    ],
+    "ask": "What was your hometown once known for? Is anyone still making it?"
+   },
+   "source": [
+    "https://www.thegazette.com/?p=141919",
+    "https://twain.medill.northwestern.edu/category/muscatine/feed/index.html",
+    "https://files.constantcontact.com/1cb4eb2f001/a65ed969-fd61-4be6-9552-399547cfd3d9.pdf"
+   ],
+   "image": "images/iowa-button.webp"
+  },
+  "iowa-store": {
+   "zh": {
+    "title": "加油站里买披萨",
+    "body": [
+     "在小城里，便利店常常和加油站是一家。早上有人来倒咖啡，下班有人来买牛奶，放学的孩子来买零食。",
+     "爱荷华最有代表性的是凯西（Casey’s），1968 年在布恩镇开了第一家，1984 年开始卖披萨。它的店有一半左右开在五千人以下的小镇。",
+     "价签上的价钱不含税，结账时才加。爱荷华州税是 6%，很多地方再加 1%。多数生的食物不收这笔税。"
+    ],
+    "ask": "你家附近的小店，除了买东西，还有什么用？"
+   },
+   "en": {
+    "title": "Pizza at the gas station",
+    "body": [
+     "In a small city the convenience store and the gas station are often the same place. People stop for coffee in the morning, milk after work, and snacks after school.",
+     "The best-known one from Iowa is Casey’s. It opened its first store in Boone in 1968 and began selling pizza in 1984. About half its stores are in towns of 5,000 people or fewer.",
+     "The price on the shelf does not include tax. It is added when you pay. Iowa’s rate is 6 percent, and many places add 1 percent more. Most unprepared food is exempt."
+    ],
+    "ask": "What is your corner shop good for, apart from shopping?"
+   },
+   "source": [
+    "https://fortune.com/2026/08/29/caseys-gas-station-pizza-chain-fortune-500-gen-z-texas/",
+    "https://ppd.caseys.com/about-us",
+    "https://revenue.iowa.gov/iowa-sales-and-use-tax-guide",
+    "https://stripe.com/en-ca/resources/more/iowa-sales-tax-rate"
+   ],
+   "review": "税率和门店数会变，每年核对一次。这家店是示意，不是凯西的门店。",
+   "image": "images/iowa-store.webp"
+  },
+  "iowa-pharmacy": {
+   "zh": {
+    "title": "药店为什么也卖生日卡",
+    "body": [
+     "美国的药店前面像小超市，卖洗发水、零食、贺卡，最里面的柜台才拿处方药。",
+     "马斯卡廷第二街上真的有一家独立的老药房，城里还有连锁药店沃尔格林和海威。CVS 在爱荷华城有店，我们没有查到马斯卡廷有。"
+    ],
+    "ask": "在你家那边，买药和买生日卡要去几个地方？"
+   },
+   "en": {
+    "title": "Why the drugstore sells birthday cards",
+    "body": [
+     "The front of an American drugstore is like a small supermarket, with shampoo, snacks and greeting cards. Prescriptions are picked up at the counter in the back.",
+     "The real Second Street in Muscatine has an independent drugstore, and the city also has chain pharmacies, Walgreens and Hy-Vee. CVS has stores in Iowa City. We did not find one in Muscatine."
+    ],
+    "ask": "Where you live, how many places would you go to for medicine and a birthday card?"
+   },
+   "source": [
+    "https://insiderx.com/pharmacy-near-me/ia/muscatine",
+    "https://www.walgreens.com/locator/store/id=5885",
+    "https://www.cvs.com/store-locator/iowa-city-ia-pharmacies/2425-muscatine-avenue-iowa-city-ia-52240/storeid=8547"
+   ],
+   "review": "门店会开会关，请马斯卡廷的老师确认。",
+   "image": "images/iowa-pharmacy.webp"
+  },
+  "iowa-season": {
+   "zh": {
+    "title": "玉米的一年",
+    "body": [
+     "四月中到五月中，等地暖了就下种。",
+     "七月下旬，玉米抽穗吐丝，长得比人高。",
+     "九月中旬以后，玉米熟了，还要在地里晾干一些再收。收割常常要忙到十月，晚的年份拖到十一月。",
+     "岛上现在的玉米，是夏末的样子。"
+    ],
+    "ask": "你家乡一年里最忙的是哪个月？大家在忙什么？"
+   },
+   "en": {
+    "title": "A year of corn",
+    "body": [
+     "From mid-April to mid-May, once the ground is warm, farmers plant.",
+     "In late July the corn tassels and silks, and stands taller than a person.",
+     "From mid-September it is ripe, but it stays in the field a while to dry. Harvest often runs through October, and in a late year into November.",
+     "On this island it is late summer."
+    ],
+    "ask": "Which month is busiest where you live, and what is everyone doing?"
+   },
+   "source": [
+    "https://crops.extension.iastate.edu/post/corn-and-soybean-planting-date-considerations",
+    "https://crops.extension.iastate.edu/post/delayed-planting-afflicted-northern-iowa",
+    "https://news.iastate.edu/news/2019/08/29/2019harvestpreview"
+   ],
+   "image": "images/iowa-season.webp"
+  },
+  "iowa-road": {
+   "zh": {
+    "title": "红色八角牌，车要停稳",
+    "body": [
+     "看到 STOP，不管有没有人，车都要完全停下来再走。这个路口四面都有牌子，先到的先走。",
+     "黄色校车亮起红灯、伸出停车牌的时候，两车道的路上，两个方向的车都要停，等孩子过完马路。",
+     "路边的消防栓前面不能停车。绿色路牌写的是街名，这里是第二街和桑树大道的路口。"
+    ],
+    "ask": "在你家那边，没有红绿灯的路口，大家怎么决定谁先走？"
+   },
+   "en": {
+    "title": "The red sign means a full stop",
+    "body": [
+     "At a STOP sign every car comes to a complete stop, even if nobody is there. This corner has one on each side, so whoever arrives first goes first.",
+     "When a yellow school bus flashes red and puts out its stop arm, cars in both directions on a two-lane road must stop until the children have crossed.",
+     "You may not park in front of a fire hydrant. The green signs are street names. This is the corner of 2nd Street and Mulberry Avenue."
+    ],
+    "ask": "Where you live, how do people decide who goes first when there is no traffic light?"
+   },
+   "source": [
+    "https://educate.iowa.gov/pk-12/operation-support/pupil-transportation/bus-safety",
+    "https://iowadot.gov/media/7308/download"
+   ],
+   "image": "images/iowa-road.webp"
+  },
+  "iowa-melon": {
+   "zh": {
+    "title": "沙地里长出的甜瓜",
+    "body": [
+     "城南有一片沙地，从前的人说搬去那里只会越来越穷。到 1880 年代，大家发现沙土特别适合种瓜。",
+     "1921 年，那里种了大约两千英亩西瓜，还有五百英亩甜瓜。现在种得少多了，不过夏天路边还能买到。",
+     "当地的甜瓜在藤上熟透才摘，好吃，但放不久，所以很难在远处买到。"
+    ],
+    "ask": "有没有一种水果，你觉得只有在家乡吃才对味？"
+   },
+   "en": {
+    "title": "Melons from the sand",
+    "body": [
+     "South of the city is a stretch of sand that people once said would only make you poor. By the 1880s they had found it was just right for melons.",
+     "In 1921 about 2,000 acres there were planted with watermelons and 500 more with muskmelons. Far less is grown now, but you can still buy them at roadside stands in summer.",
+     "Local melons are picked ripe from the vine. They taste better and keep badly, so you seldom find them far away."
+    ],
+    "ask": "Is there a fruit that only tastes right at home?"
+   },
+   "source": [
+    "https://mississippivalleytraveler.com/muscatine-island/",
+    "https://visitmuscatine.com/144/MelonsProduce",
+    "https://www.iowasource.com/2007/12/28/foodcooks_0707/"
+   ],
+   "image": "images/iowa-melon.webp"
+  },
+  "dc-mall": {
+   "zh": {
+    "title": "国家广场怎么看",
+    "body": [
+     "你站在华盛顿市中心的长草坪上。东头是国会大厦，西头是林肯纪念堂，中间的尖塔是华盛顿纪念碑，北边是白宫。",
+     "真的从国会走到林肯纪念堂有三公里多，要走四十多分钟。我们把它缩短了很多，楼与楼的方向没有变。",
+     "唐人街、熊猫和联排屋不在草坪边上，是我们挪近的。"
+    ],
+    "ask": "你家乡有没有一个地方，大家有事都会去那里？"
+   },
+   "en": {
+    "title": "How to read the National Mall",
+    "body": [
+     "You are on the long lawn in the middle of Washington. The Capitol is at the east end, the Lincoln Memorial at the west end, the Washington Monument in between, and the White House to the north.",
+     "The real walk from the Capitol to Lincoln is over three kilometers and takes more than forty minutes. We made it far shorter but kept every direction true.",
+     "Chinatown, the pandas and the row houses are not beside the real lawn. We moved them closer."
+    ],
+    "ask": "Is there one place in your hometown where everybody goes when something big happens?"
+   },
+   "source": [
+    "https://www.nps.gov/linc/planyourvisit/",
+    "https://www.nps.gov/nama/index.htm"
+   ],
+   "review": "请华盛顿的学生或老师看一遍，说得不对的地方直接改。",
+   "image": "images/dc-mall.webp"
+  },
+  "dc-monument": {
+   "zh": {
+    "title": "停工二十多年的石塔",
+    "body": [
+     "这座塔纪念美国第一任总统乔治·华盛顿。真的高 169 米，1884 年完工时是世界上最高的建筑。",
+     "抬头看，大约四分之一高的地方，石头换了颜色。1854 年钱用完了，工程停下来，二十多年后才接着修，石头来自另一个采石场。",
+     "塔下的五十面旗代表五十个州。"
+    ],
+    "ask": "有没有一件事，你停了很久又接着做完了？"
+   },
+   "en": {
+    "title": "The tower that stopped for twenty years",
+    "body": [
+     "It honors George Washington, the first president. The real one is 169 meters tall, and when it was finished in 1884 nothing in the world was taller.",
+     "Look about a quarter of the way up: the stone changes color. Money ran out in 1854, and work began again more than twenty years later with marble from another quarry.",
+     "The fifty flags at the bottom stand for the fifty states."
+    ],
+    "ask": "Have you ever stopped something for a long time and then finished it?"
+   },
+   "source": [
+    "https://home.nps.gov/wamo/faqs.htm",
+    "https://www.nps.gov/wamo/learn/historyculture/index.htm"
+   ],
+   "review": "请华盛顿的学生或老师看一遍，说得不对的地方直接改。",
+   "image": "images/dc-monument.webp"
+  },
+  "dc-stone": {
+   "zh": {
+    "title": "塔里的一块中文石碑",
+    "body": [
+     "华盛顿纪念碑的内墙上嵌着 193 块各地送来的石头，其中一块刻着中文。",
+     "1853 年，它在浙江宁波刻成，由在那里的美国传教士和当地基督徒送来。碑文选自清朝官员徐继畬写的《瀛环志略》，讲的是他怎么看华盛顿这个人。",
+     "真的石碑在塔里面，要坐电梯才看得到。这里只放一块介绍牌。"
+    ],
+    "ask": "如果请你给另一个国家刻一块石头，你会写谁、写什么？"
+   },
+   "en": {
+    "title": "A stone with Chinese writing inside the tower",
+    "body": [
+     "193 stones sent from many places are set into the inner walls of the Washington Monument. One of them is carved in Chinese.",
+     "It was made in Ningbo, Zhejiang, in 1853 and sent by American missionaries and Christians there. The words come from a world geography by Xu Jiyu, a Qing official, about what he thought of Washington as a person.",
+     "The real stone is inside the tower, seen from the elevator. We only put up this board."
+    ],
+    "ask": "If you carved a stone for another country, who would you write about, and what would you say?"
+   },
+   "source": [
+    "https://si.edu/object/washington-monument-commemorative-stone-american-mission-ningpo-china-sculpture:siris_ari_373602",
+    "https://www.nps.gov/parkhistory/online_books/wamo/stones.pdf"
+   ],
+   "review": "历史内容：请中美老师核对碑文的出处和译法。",
+   "image": "images/dc-stone.webp"
+  },
+  "dc-branches": {
+   "zh": {
+    "title": "三栋楼，互相管着",
+    "body": [
+     "美国宪法把联邦政府分成三块。国会写法律，总统执行法律，最高法院判断法律有没有违反宪法。",
+     "它们能互相拦住对方：总统可以否决法案，国会两院各有三分之二同意又能推翻否决；法官由总统提名，要参议院同意。",
+     "三栋楼都在这座岛上，走一圈就能看到。"
+    ],
+    "ask": "在你们学校，谁定规矩，谁执行，有争议找谁？"
+   },
+   "en": {
+    "title": "Three buildings that keep an eye on each other",
+    "body": [
+     "The US Constitution splits the federal government in three. Congress writes laws, the president carries them out, and the Supreme Court decides whether they break the Constitution.",
+     "Each can stop the others. A president can veto a bill, and two thirds of both houses can overturn the veto. The president names judges, and the Senate has to agree.",
+     "All three buildings are on this island. You can walk to each of them."
+    ],
+    "ask": "In your school, who makes the rules, who carries them out, and who settles an argument?"
+   },
+   "source": [
+    "https://www.usa.gov/branches-of-government",
+    "https://www.usa.gov/how-laws-are-made"
+   ],
+   "review": "政治内容：请美国和中国的老师各看一遍再给学生用。",
+   "image": "images/dc-branches.webp"
+  },
+  "dc-whitehouse": {
+   "zh": {
+    "title": "白宫，隔着围栏看",
+    "body": [
+     "总统在这里住，也在这里上班。你看到的是南面，有圆形门廊的这一边。",
+     "旁边低矮的西翼是总统和工作人员的办公室。东翼在 2025 年 10 月拆掉了，到 2026 年 12 月还在重建，所以那边有围挡和吊车。重建的事有官司，也有争论。",
+     "普通人进去参观要提前申请。这里也一样，只能在围栏外面看。"
+    ],
+    "ask": "如果只能问住在里面的人一个问题，你问什么？"
+   },
+   "en": {
+    "title": "The White House, seen through the fence",
+    "body": [
+     "The president lives here and works here. This is the south side, the one with the round porch.",
+     "The low West Wing next to it holds the offices of the president and staff. The East Wing was torn down in October 2025 and was still being rebuilt in December 2026, so there are boards and a crane. The rebuilding has led to a court case and a lot of argument.",
+     "Visitors have to apply ahead of time to go inside. Here too, you can only look from the fence."
+    ],
+    "ask": "If you could ask the person who lives there one question, what would it be?"
+   },
+   "source": [
+    "https://en.wikipedia.org/wiki/White_House_State_Ballroom",
+    "https://www.whitehouse.gov/visit/"
+   ],
+   "review": "政治内容：请美国和中国的老师各看一遍再给学生用。",
+   "image": "images/dc-whitehouse.webp"
+  },
+  "dc-capitol": {
+   "zh": {
+    "title": "圆顶下面",
+    "body": [
+     "国会分成两边。往南是众议院，435 位议员，按各州人口分配。往北是参议院，100 位，每个州两位。",
+     "你站的圆厅在两边中间，真的直径 29 米，从地面到顶画有 55 米高。重要的人去世后，有时会在这里让公众告别。",
+     "墙上挂着八幅美国历史画，顶上还有一幅壁画，走近了可以看介绍。想知道一条法律怎么来，从右手边众议院的木箱开始走。"
+    ],
+    "ask": "大州小州，每个州两位参议员。你觉得公平吗？"
+   },
+   "en": {
+    "title": "Under the dome",
+    "body": [
+     "Congress has two halves. South is the House of Representatives: 435 members, shared out by population. North is the Senate: 100 members, two from every state.",
+     "The Rotunda you are standing in lies between them. The real one is 29 meters across and 55 meters from the floor to the painting at the top. When certain people die, the public can come here to say goodbye.",
+     "Eight paintings of American history hang on the walls, and there is a fresco at the top. Walk up to read about them. To see where a law comes from, start at the wooden box in the House, on your right."
+    ],
+    "ask": "Big or small, every state gets two senators. Is that fair?"
+   },
+   "source": [
+    "https://www.usa.gov/branches-of-government",
+    "https://aoc.gov/dome/by-the-numbers",
+    "https://www.aoc.gov/capitol-buildings/senate-chamber"
+   ],
+   "review": "政治内容：请美国和中国的老师各看一遍再给学生用。",
+   "image": "images/dc-capitol.webp"
+  },
+  "dc-court": {
+   "zh": {
+    "title": "九位大法官",
+    "body": [
+     "最高法院有九位大法官。人数由国会定，1869 年以后一直是九位。他们由总统提名、参议院同意，可以一直做下去。",
+     "每年有五千到七千个案子请求他们审理，真正开庭辩论的只有六七十个。四位大法官愿意听，案子才会被接下来。",
+     "门上那句英文的意思是：法律之下，人人平等。"
+    ],
+    "ask": "九个人一直做到自己愿意退下来，这样做好在哪里，又有什么问题？"
+   },
+   "en": {
+    "title": "Nine justices",
+    "body": [
+     "The Supreme Court has nine justices. Congress sets the number, and it has been nine since 1869. The president names them, the Senate agrees, and they can stay for life.",
+     "Each year five to seven thousand cases ask to be heard. Only about sixty or seventy are argued in court. A case gets in when four justices want to hear it.",
+     "The words over the door say: equal justice under law."
+    ],
+    "ask": "Nine people who can stay as long as they like: what is good about that, and what is the problem?"
+   },
+   "source": [
+    "https://www.supremecourt.gov/visiting/activities/pdf/AboutTheCourtBooklet_February2026.pdf",
+    "https://www.supremecourt.gov/VISITING/activities/pdf/SupremeCourt101_January2026.pdf",
+    "https://www.uscourts.gov/node/4344",
+    "https://ticket.supremecourt.gov/onlineticketing/Request/FAQ"
+   ],
+   "review": "政治内容：请美国和中国的老师各看一遍再给学生用。",
+   "image": "images/dc-court.webp"
+  },
+  "dc-argument": {
+   "zh": {
+    "title": "半小时说服九个人",
+    "body": [
+     "开庭时，两边的律师轮流站到中间的讲台，一边大约半小时。大法官随时会打断，问问题。",
+     "首席大法官坐正中间，其他人按资历左右排开，资历越深越靠近中间。",
+     "法庭里不许拍照，也没有电视转播，不过声音会在网上直播。公众可以进来听。"
+    ],
+    "ask": "你站上讲台试试：用一分钟，说服旁边的人改一条校规。"
+   },
+   "en": {
+    "title": "Half an hour to convince nine people",
+    "body": [
+     "Lawyers for each side take turns at the lectern in the middle, about half an hour each. The justices interrupt with questions whenever they like.",
+     "The chief justice sits in the center. The others sit to the left and right by seniority, longest-serving closest to the middle.",
+     "No photos are allowed and there is no television, but the sound is streamed live online. The public can come in and listen."
+    ],
+    "ask": "Try the lectern: take one minute to convince the person next to you to change a school rule."
+   },
+   "source": [
+    "https://www.supremecourt.gov/visiting/visitorsguidetooralargument.aspx",
+    "https://www.supremecourt.gov/oral_arguments/oral_arguments.aspx",
+    "https://www.supremecourt.gov/About/faq_visiting.aspx"
+   ],
+   "review": "政治内容：请美国和中国的老师各看一遍再给学生用。",
+   "image": "images/dc-argument.webp"
+  },
+  "dc-lincoln": {
+   "zh": {
+    "title": "坐着的林肯",
+    "body": [
+     "林肯是美国第十六任总统，任期里打了内战，也宣布解放南方的黑奴。1865 年战争快结束时，他被人刺杀。",
+     "外面三十六根柱子，代表他去世时的三十六个州。真的坐像高 5.8 米，这里的是我们简化过的。",
+     "两边墙上原本刻着他两篇演说的全文，我们只放了几句。"
+    ],
+    "ask": "一个国家分成两半打过仗，后来要怎么再过到一起？"
+   },
+   "en": {
+    "title": "Lincoln, sitting",
+    "body": [
+     "Lincoln was the sixteenth president. The Civil War was fought while he was in office, and he declared enslaved people in the South free. In 1865, as the war was ending, he was shot and killed.",
+     "The thirty-six columns outside stand for the thirty-six states at the time of his death. The real statue is 5.8 meters tall. Ours is simplified.",
+     "Two of his speeches are carved in full on the real walls. We only put up a few lines."
+    ],
+    "ask": "After a country has fought a war with itself, how do people live together again?"
+   },
+   "source": [
+    "https://home.nps.gov/linc/learn/historyculture/exterior-features.htm",
+    "https://bensguide.gpo.gov/j-lincoln-memorial",
+    "https://www.nps.gov/linc/index.htm"
+   ],
+   "review": "政治内容：请美国和中国的老师各看一遍再给学生用。",
+   "image": "images/dc-lincoln.webp"
+  },
+  "dc-dream": {
+   "zh": {
+    "title": "站在台阶上说话",
+    "body": [
+     "1939 年，黑人歌唱家玛丽安·安德森因为种族，不能在附近的音乐厅演出。她就在这段台阶上唱，来了七万多人。",
+     "1963 年 8 月 28 日，马丁·路德·金也站在这里，对着草坪上大约二十五万人讲“我有一个梦想”。他站的那一级，后来刻了字。",
+     "从倒影池边走到林肯面前，一共八十七级台阶。"
+    ],
+    "ask": "站在高处，让很多人听见你说一句话，你说什么？"
+   },
+   "en": {
+    "title": "Speaking from the steps",
+    "body": [
+     "In 1939 the Black singer Marian Anderson was kept out of a nearby concert hall because of her race. She sang on these steps instead, and over seventy thousand people came.",
+     "On August 28, 1963, Martin Luther King Jr. stood here too and gave his “I Have a Dream” speech to about a quarter of a million people. The step he stood on now has words carved into it.",
+     "From the edge of the pool to Lincoln there are eighty-seven steps."
+    ],
+    "ask": "If a crowd could hear you say one sentence from up here, what would it be?"
+   },
+   "source": [
+    "https://home.nps.gov/articles/lincoln.htm",
+    "https://home.nps.gov/places/000/lincoln-memorial-i-have-a-dream-marker.htm",
+    "https://home.nps.gov/places/lincolnsteps.htm"
+   ],
+   "review": "政治内容：请美国和中国的老师各看一遍再给学生用。",
+   "image": "images/dc-dream.webp"
+  },
+  "dc-cherry": {
+   "zh": {
+    "title": "一座城市送给另一座城市的树",
+    "body": [
+     "1912 年，日本东京送给华盛顿 3020 棵樱花树。3 月 27 日，总统夫人和日本大使夫人一起在湖边种下了头两棵。",
+     "更早的一批有病虫害，只好烧掉。东京没有生气，又送了新的一批。后来东京的樱花老了，美国又把枝条送回去。",
+     "这里的樱花一直开着。真的一年只开几天，大多在三月底四月初。"
+    ],
+    "ask": "如果你的城市要送另一座城市一样会长大的东西，送什么？"
+   },
+   "en": {
+    "title": "Trees from one city to another",
+    "body": [
+     "In 1912 Tokyo gave Washington 3,020 cherry trees. On March 27 the president's wife and the wife of the Japanese ambassador planted the first two beside this water.",
+     "An earlier shipment had pests and had to be burned. Tokyo did not take offense and sent new trees. Later, when Tokyo's own trees grew old, cuttings went back from Washington.",
+     "Here the trees are always in bloom. The real ones flower for a few days a year, mostly in late March or early April."
+    ],
+    "ask": "If your city gave another city something that grows, what would it be?"
+   },
+   "source": [
+    "https://www.nps.gov/subjects/cherryblossom/history-of-the-cherry-trees.htm",
+    "https://www.nps.gov/articles/000/cherry-trees-on-the-national-mall.htm"
+   ],
+   "review": "请华盛顿的学生或老师看一遍，说得不对的地方直接改。",
+   "image": "images/dc-cherry.webp"
+  },
+  "dc-arch": {
+   "zh": {
+    "title": "两座首都一起修的牌楼",
+    "body": [
+     "1984 年，华盛顿和北京结为姐妹城市。两年后，两个市政府一起出钱，在唐人街街口修了这座友谊牌楼。",
+     "设计它的 Alfred Liu 是在华盛顿工作的华裔建筑师。七个屋顶用斗拱拼起来，没有用钉子，横跨整条马路。",
+     "当年也有居民反对，因为他们不同意大陆政府参与。唐人街里的华人，想法从来不是只有一种。"
+    ],
+    "ask": "你家附近有没有别的国家留下来的东西？是谁带来的？"
+   },
+   "en": {
+    "title": "A gate two capitals built together",
+    "body": [
+     "Washington and Beijing became sister cities in 1984. Two years later the two city governments paid for this Friendship Archway at the entrance to Chinatown.",
+     "It was designed by Alfred Liu, a Chinese American architect in Washington. Its seven roofs are fitted together from brackets without nails, and it spans the whole street.",
+     "Some residents protested, because they did not want the mainland government involved. Chinatown has never had only one opinion."
+    ],
+    "ask": "Is there something near your home that came from another country? Who brought it?"
+   },
+   "source": [
+    "https://www.ncpc.gov/news/item/142",
+    "https://www.nps.gov/places/dc-chinatown.htm",
+    "https://en.wikipedia.org/wiki/Friendship_Archway",
+    "https://www.hmdb.org/m.asp?m=130938"
+   ],
+   "review": "含两岸内容：请中美老师各看一遍；几处资料写的高度不一样，所以没有写。",
+   "image": "images/dc-arch.webp"
+  },
+  "dc-panda": {
+   "zh": {
+    "title": "宝力和青宝",
+    "body": [
+     "2024 年 10 月，两只大熊猫从四川坐飞机到华盛顿，住进史密森国家动物园，合作期十年。公的叫宝力，母的叫青宝。",
+     "宝力的妈妈宝宝，就是 2013 年在这个动物园出生的，后来回了中国。",
+     "真的动物园离这里好几公里，免费参观。坐在牌子后面的两只是我们做的模型。"
+    ],
+    "ask": "熊猫常常被叫作“使者”。你觉得动物能当使者吗？"
+   },
+   "en": {
+    "title": "Bao Li and Qing Bao",
+    "body": [
+     "In October 2024 two giant pandas flew from Sichuan to Washington to live at the Smithsonian's National Zoo under a ten-year agreement. The male is Bao Li, the female Qing Bao.",
+     "Bao Li's mother, Bao Bao, was born at this same zoo in 2013 and later moved to China.",
+     "The real zoo is several kilometers away and free to visit. The two behind this board are models we made."
+    ],
+    "ask": "Pandas are often called envoys. Can an animal be one?"
+   },
+   "source": [
+    "https://nationalzoo.si.edu/animals/news/6809",
+    "https://si.edu/newsdesk/releases/two-new-giant-pandas-debut-smithsonians-national-zoo-and-conservation-biology",
+    "https://www.nbcnews.com/news/animal-news/two-giant-pandas-will-arrive-dcs-national-zoo-year-officials-say-rcna154473"
+   ],
+   "review": "请华盛顿的学生或老师看一遍，说得不对的地方直接改。",
+   "image": "images/dc-panda.webp"
+  },
+  "dc-library": {
+   "zh": {
+    "title": "图书馆里最早的中文书",
+    "body": [
+     "国会图书馆在国会大厦对面，给议员查资料，也给普通人看书。",
+     "1869 年，清朝同治皇帝送来十部中文书，有九百多册，里面有讲种田的《农政全书》。这是馆里中文藏书的开头。",
+     "现在它的中文书有一百多万册，是中国以外最大的收藏之一。"
+    ],
+    "ask": "如果送十本书给一个从没来过你家乡的人，你选哪十本？"
+   },
+   "en": {
+    "title": "The library's first Chinese books",
+    "body": [
+     "The Library of Congress stands across from the Capitol. It looks things up for members of Congress, and anyone may read there.",
+     "In 1869 the Tongzhi Emperor sent ten Chinese works in more than nine hundred volumes, among them an encyclopedia of farming. They were the start of the Chinese collection.",
+     "It now has around a million volumes, one of the largest collections outside China."
+    ],
+    "ask": "If you sent ten books to someone who had never seen your hometown, which would you choose?"
+   },
+   "source": [
+    "https://loc.gov/loc/lcib/0712/china.html",
+    "https://loc.gov/acq/devpol/colloverviews/chinese.pdf"
+   ],
+   "review": "请核对书名译法和册数（馆方不同文件写 905 册和 933 册）。",
+   "image": "images/dc-library.webp"
+  },
+  "dc-vote": {
+   "zh": {
+    "title": "住在首都，在国会没有一票",
+    "body": [
+     "华盛顿不属于任何一个州，有大约七十万人住在这里。他们交联邦税，也能选总统：1961 年的宪法第二十三修正案给了他们这个权利。",
+     "可是他们在参议院没有议员，在众议院只有一位代表，能发言，不能投最后一票。",
+     "很多车牌上印着一句抗议的话，意思是“交了税，却没人代表我们”。要不要让华盛顿变成一个州，两边吵了很多年。反对的人说，宪法本来就让首都不属于任何州。"
+    ],
+    "ask": "住在一个地方，却不能决定那里的事，你有过这种感觉吗？"
+   },
+   "en": {
+    "title": "Living in the capital without a vote in Congress",
+    "body": [
+     "Washington is not part of any state. About 700,000 people live here. They pay federal taxes, and since the 23rd Amendment in 1961 they can vote for president.",
+     "But they have no senators, and in the House only one delegate, who can speak but not vote on the final passage of a bill.",
+     "Many license plates carry a protest: “End taxation without representation.” People have argued for years over making Washington a state. Those against it say the Constitution meant the capital to belong to no state."
+    ],
+    "ask": "Have you ever lived somewhere and had no say in what happens there?"
+   },
+   "source": [
+    "https://www.annenbergclassroom.org/resource/23rd-amendment/",
+    "https://www.congress.gov/107/crpt/srpt343/CRPT-107srpt343.pdf",
+    "https://heritage.org/taxes/commentary/the-case-taxation-without-representation",
+    "https://www.brennancenter.org/our-work/research-reports/dc-statehood-explained"
+   ],
+   "review": "政治内容：请美国和中国的老师各看一遍再给学生用。",
+   "image": "images/dc-vote.webp"
+  },
+  "dc-home": {
+   "zh": {
+    "title": "一栋窄房子怎么住人",
+    "body": [
+     "华盛顿是一座联排屋的城市。房子一栋贴着一栋，窄窄的，很深，门口几级台阶，前面常有一扇凸出来的窗。",
+     "进门是客厅，中间吃饭，最里面是厨房，楼梯贴着一边的墙，卧室都在楼上。光从前后两头进来，中间最暗。",
+     "这一栋是我们照这种格局布置的，不是哪一家的真房子。楼上没有做。"
+    ],
+    "ask": "你家最挤的是哪个角落？大家怎么轮流用？"
+   },
+   "en": {
+    "title": "How people live in a narrow house",
+    "body": [
+     "Washington is a city of row houses. They stand wall to wall, narrow and deep, with a few steps at the door and often a bay window in front.",
+     "You come into the living room, eat in the middle and cook at the back. The stairs run along one wall, and the bedrooms are upstairs. Light comes in at the two ends, so the middle is the darkest.",
+     "We arranged this one in the usual way. It is not a real family's house, and we did not build the upstairs."
+    ],
+    "ask": "What is the most crowded corner of your home? How do you take turns?"
+   },
+   "source": [
+    "https://dchistory.org/?p=23917",
+    "https://www.washingtonian.com/2023/06/07/types-of-dc-rowhouses-book",
+    "https://planning.dc.gov/sites/default/files/dc/sites/op/publication/attachments/Capitol_Hill_Brochure_0.pdf"
+   ],
+   "review": "请华盛顿的学生或老师看一遍，说得不对的地方直接改。",
+   "image": "images/dc-home.webp"
+  },
+  "dc-trucks": {
+   "zh": {
+    "title": "午饭站着吃",
+    "body": [
+     "中午，上班的人和游客会在广场边的餐车前排队。",
+     "半熏肠是本地的招牌：一半牛肉一半猪肉，夹在面包里，浇辣肉酱。1958 年开在 U 街的一家小店让它出了名。",
+     "华盛顿的埃塞俄比亚人很多，旅游局说是非洲以外最多的。他们的菜放在一张大酸饼上，用手撕着吃。"
+    ],
+    "ask": "最能代表你家乡的一样街头小吃是什么？怎么跟没吃过的人形容？"
+   },
+   "en": {
+    "title": "Lunch, standing up",
+    "body": [
+     "At noon, office workers and visitors line up at the trucks along the Mall.",
+     "The half-smoke is the local favorite: a sausage of half beef, half pork in a bun with chili on top. A small place that opened on U Street in 1958 made it famous.",
+     "Washington has a large Ethiopian community, the largest outside Africa according to the tourist board. The food comes on one big sour flatbread, and you tear pieces off with your hands."
+    ],
+    "ask": "What street food says the most about your hometown? How would you describe it to someone who has never tried it?"
+   },
+   "source": [
+    "https://washington.org/visit-dc/must-try-dishes-washington-dc",
+    "https://washington.org/visit-dc/black-chefs-restaurants",
+    "https://washington.org/visit-dc/signature-flavors-must-try-dishes-washington-dc"
+   ],
+   "review": "请华盛顿的学生或老师看一遍，说得不对的地方直接改。",
+   "image": "images/dc-trucks.webp"
+  },
+  "dc-metro": {
+   "zh": {
+    "title": "从地铁口上来",
+    "body": [
+     "很多人第一次看到国家广场，是坐扶梯从史密森站上来的。",
+     "草坪两边的博物馆多半属于史密森学会，进去不要门票。旁边这座红色城堡是它最早的房子。",
+     "真的地铁站在地下，这里只做了入口，下不去。"
+    ],
+    "ask": "你第一次去一座大城市，从哪里走出来，最先看到什么？"
+   },
+   "en": {
+    "title": "Coming up from the Metro",
+    "body": [
+     "Many people first see the Mall from the escalator at Smithsonian station.",
+     "Most of the museums along the lawn belong to the Smithsonian and charge no admission. The red castle here was its first building.",
+     "The real station is underground. We only built the entrance, so you cannot go down."
+    ],
+    "ask": "The first time you arrived in a big city, where did you come out, and what did you see first?"
+   },
+   "source": [
+    "https://www.si.edu/visit",
+    "https://www.si.edu/castle"
+   ],
+   "review": "请华盛顿的学生或老师看一遍，说得不对的地方直接改。",
+   "image": "images/dc-metro.webp"
+  },
+  "arch-dc": {
+   "zh": {
+    "title": "这座楼来自：华盛顿联合车站",
+    "body": [
+     "这里照着华盛顿的联合车站做，简化了很多。真的在 1907 年 10 月 27 日开门，建筑师是丹尼尔·伯纳姆。三座大拱门学的是古罗马的凯旋门。",
+     "很多人坐火车来首都，一出站就能看到国会的圆顶。所以我们把去华盛顿岛的传送门放在车站里。"
+    ],
+    "ask": "你会从哪里出发，去看一座从没去过的城市？"
+   },
+   "en": {
+    "title": "This building comes from: Washington Union Station",
+    "body": [
+     "This follows Union Station in Washington, much simplified. The real one opened on October 27, 1907. Its architect was Daniel Burnham, and the three great arches are modeled on the triumphal arches of ancient Rome.",
+     "People who come to the capital by train see the dome of the Capitol as they walk out. So we put the portal to Washington Island in a station."
+    ],
+    "ask": "Where would you set out from to see a city you have never been to?"
+   },
+   "source": [
+    "https://www.unionstationdc.com/history-of-union-station/",
+    "https://planning.org/greatplaces/spaces/2008/unionstation.htm"
+   ],
+   "review": "请华盛顿的学生或老师看一遍，说得不对的地方直接改。",
+   "image": "images/arch-dc.webp"
+  },
+  "dc-paintings": {
+   "zh": {
+    "title": "圆厅里的八幅大画",
+    "body": [
+     "圆厅墙上挂着八幅油画，每幅高 3.7 米、宽 5.5 米。四幅讲独立战争，由约翰·特朗布尔画；另外四幅讲欧洲人来到美洲，由四位画家画，1840 到 1855 年间挂上去。",
+     "画是国会出钱请人画的，画的是当时的人想记住的样子，不等于照片。有的画里，原住民站在边上，或者跪着。画《波卡洪塔斯受洗》的时候，离那件事已经过去两百多年。",
+     "这里用的是国会建筑师办公室公开的照片，比真的画小。"
+    ],
+    "ask": "挑一幅画，换成画里另一个人来画，会画成什么样？"
+   },
+   "en": {
+    "title": "Eight big paintings",
+    "body": [
+     "Eight oil paintings hang in the Rotunda, each 12 feet high and 18 feet wide. Four are about the American Revolution, all by John Trumbull. The other four show Europeans arriving in the Americas. They are by four different painters and went up between 1840 and 1855.",
+     "Congress paid for them. They show what people at the time wanted to remember, which is not the same as a photograph. In some of them Native people stand at the edge or kneel. When the Baptism of Pocahontas was painted, the event was more than two hundred years in the past.",
+     "These are photographs released by the Architect of the Capitol. Ours are smaller than the real paintings."
+    ],
+    "ask": "Pick one painting. How would it look if somebody else in it had painted it?"
+   },
+   "source": [
+    "https://www.aoc.gov/explore-capitol-campus/buildings-grounds/capitol-building/rotunda",
+    "https://www.aoc.gov/explore-capitol-campus/art/declaration-independence",
+    "https://www.aoc.gov/explore-capitol-campus/art/baptism-pocahontas",
+    "https://www.aoc.gov/image-terms"
+   ],
+   "review": "涉及原住民、殖民和奴隶制的历史：请美国和中国的老师各看一遍再给学生用。",
+   "image": "images/dc-paintings.webp",
+   "table": {
+    "zh": [
+     [
+      "画",
+      "画家"
+     ],
+     [
+      "《独立宣言》",
+      "特朗布尔"
+     ],
+     [
+      "《伯戈因将军投降》",
+      "特朗布尔"
+     ],
+     [
+      "《康沃利斯勋爵投降》",
+      "特朗布尔"
+     ],
+     [
+      "《华盛顿交还军权》",
+      "特朗布尔"
+     ],
+     [
+      "《哥伦布登陆》",
+      "范德林"
+     ],
+     [
+      "《发现密西西比河》",
+      "鲍威尔"
+     ],
+     [
+      "《波卡洪塔斯受洗》",
+      "查普曼"
+     ],
+     [
+      "《清教徒登船》",
+      "韦尔"
+     ]
+    ],
+    "en": [
+     [
+      "Painting",
+      "Painter"
+     ],
+     [
+      "Declaration of Independence",
+      "John Trumbull"
+     ],
+     [
+      "Surrender of General Burgoyne",
+      "John Trumbull"
+     ],
+     [
+      "Surrender of Lord Cornwallis",
+      "John Trumbull"
+     ],
+     [
+      "General George Washington Resigning His Commission",
+      "John Trumbull"
+     ],
+     [
+      "Landing of Columbus",
+      "John Vanderlyn"
+     ],
+     [
+      "Discovery of the Mississippi",
+      "William H. Powell"
+     ],
+     [
+      "Baptism of Pocahontas",
+      "John Gadsby Chapman"
+     ],
+     [
+      "Embarkation of the Pilgrims",
+      "Robert W. Weir"
+     ]
+    ]
+   }
+  },
+  "dc-dome": {
+   "zh": {
+    "title": "抬头看穹顶",
+    "body": [
+     "最高处的壁画叫《华盛顿成神》，1865 年由意大利移民画家布鲁米迪画成。华盛顿坐在云上，身边是希腊罗马神话里的人物。",
+     "壁画下面有 36 扇窗，再往下是一圈灰色的画，看起来像石雕，其实是画在墙上的。它讲了 19 段美国历史，三位画家前后画，1953 年才画完。",
+     "我们的穹顶按真的分层来做，尺寸缩小了。灰色那一圈只画了大概的人影，不是原作。"
+    ],
+    "ask": "把一个真人画成神，你觉得合适吗？你们那里怎么纪念一个人？"
+   },
+   "en": {
+    "title": "Look up at the dome",
+    "body": [
+     "The fresco at the very top is called The Apotheosis of Washington. Constantino Brumidi, an immigrant from Italy, painted it in 1865. George Washington sits on the clouds with figures from Greek and Roman myth around him.",
+     "Below it are 36 windows, and below those a gray band that looks like carved stone but is painted. It tells 19 scenes from American history. Three painters worked on it one after another, and it was finished only in 1953.",
+     "Our dome has the same layers as the real one, at a smaller size. The gray band here shows rough figures only and does not copy the original."
+    ],
+    "ask": "Is it right to paint a real person as a god? How is a person remembered where you live?"
+   },
+   "source": [
+    "https://www.aoc.gov/explore-capitol-campus/art/apotheosis-washington",
+    "https://www.aoc.gov/explore-capitol-campus/art/frieze-american-history",
+    "https://www.aoc.gov/explore-capitol-campus/buildings-grounds/capitol-building/rotunda"
+   ],
+   "review": "政治内容：请美国和中国的老师各看一遍再给学生用。",
+   "image": "images/dc-dome.webp"
+  },
+  "dc-statuary": {
+   "zh": {
+    "title": "每个州送两座像",
+    "body": [
+     "这间大厅原来是众议院的会场，1857 年众议院搬走了。1864 年，国会请每个州送两座像来，纪念自己州的人物，这里就成了国家雕像厅。",
+     "柱子用的是波托马克河边的角砾岩，石头里嵌着各种颜色的石块；柱头是意大利的白色大理石。",
+     "真的大厅是半圆形，像也多得多，还有一些放在国会别的地方。这里做成了长方形，八座像只是示意，不是哪一个真人。"
+    ],
+    "ask": "如果你的省可以送两座像去首都，你送谁？为什么？"
+   },
+   "en": {
+    "title": "Two statues from every state",
+    "body": [
+     "This hall used to be the chamber of the House of Representatives, until the House moved out in 1857. In 1864 Congress invited every state to send two statues of people it wanted to honor, and the room became National Statuary Hall.",
+     "The columns are breccia from the banks of the Potomac, a rock full of pebbles in many colors. Their capitals are white marble from Italy.",
+     "The real hall is a half circle with many more statues, and others stand elsewhere in the Capitol. Ours is a plain rectangle, and the eight figures here are stand-ins, not real people."
+    ],
+    "ask": "If your state or province could send two statues to the capital, who would they be, and why?"
+   },
+   "source": [
+    "https://www.aoc.gov/capitol-buildings/national-statuary-hall"
+   ],
+   "review": "政治内容：请美国和中国的老师各看一遍再给学生用。",
+   "image": "images/dc-statuary.webp"
+  },
+  "dc-senate-floor": {
+   "zh": {
+    "title": "一百张桌子",
+    "body": [
+     "参议院会场没有窗，一百张木桌排成半圆，一层比一层高，每位参议员一张。有 48 张是 1819 年做的，今天还在用。",
+     "讲台上坐的是主持会议的人。美国副总统是参议院议长，表决打平的时候可以投一票。四面楼上是旁听席，墙边放着历任副总统的半身像。",
+     "红色大理石柱和大理石讲台，是 1949 到 1950 年重修时的样子。这里的尺寸和装饰做了简化。"
+    ],
+    "ask": "公众可以坐在楼上看，但不能说话。你觉得这样的旁听有没有用？"
+   },
+   "en": {
+    "title": "One hundred desks",
+    "body": [
+     "The Senate Chamber has no windows. A hundred wooden desks stand in a half circle on rising steps, one for each senator. Forty-eight of them were made in 1819 and are still in use.",
+     "The person at the rostrum runs the meeting. The vice president is the president of the Senate and may vote when there is a tie. The public sits in the gallery above, on all four sides, near busts of past vice presidents.",
+     "The red marble and the marble rostrum date from the rebuilding of 1949 and 1950. We simplified the sizes and the decoration."
+    ],
+    "ask": "The public may watch from above but may not speak. Is that kind of watching worth anything?"
+   },
+   "source": [
+    "https://www.aoc.gov/capitol-buildings/senate-chamber",
+    "https://www.senate.gov/about/historic-buildings-spaces/chamber/overview.htm"
+   ],
+   "review": "政治内容：请美国和中国的老师各看一遍再给学生用。",
+   "image": "images/dc-senate-floor.webp"
+  },
+  "dc-penn": {
+   "zh": {
+    "title": "路中间的自行车道",
+    "body": [
+     "宾夕法尼亚大道斜着穿过方格一样的街道，一头是国会，一头是白宫。总统就职的游行一般走这条路。",
+     "2010 年，路的正中间划出了两条自行车道，一来一去，两边用白线隔开。这里没有涂绿色，因为管城市样子的委员会不希望太显眼。",
+     "2026 年有人提议把自行车道移到路边，还只是提议。我们把路缩短了，斜的方向没有变。"
+    ],
+    "ask": "你家门口的路，走路的人、骑车的人和开车的人，各占多少地方？"
+   },
+   "en": {
+    "title": "The bike lanes in the middle of the road",
+    "body": [
+     "Pennsylvania Avenue cuts at a slant across a grid of streets, with the Capitol at one end and the White House at the other. The parade for a new president usually goes this way.",
+     "In 2010 two bike lanes were painted down the middle, one each way, with white lines on both sides. They are not green, because the commission that looks after how the city appears did not want them to stand out.",
+     "In 2026 there was a proposal to move the lanes to the side of the road. It is only a proposal so far. We made the avenue shorter but kept its slant."
+    ],
+    "ask": "On the street outside your home, how much room do walkers, cyclists and drivers each get?"
+   },
+   "source": [
+    "https://www.cfa.gov/node/948",
+    "https://www.cfa.gov/node/19876",
+    "https://www.nps.gov/places/000/pennsylvania-avenue-national-historic-site.htm"
+   ],
+   "review": "内容请老师看一遍再给学生用。",
+   "image": "images/dc-penn.webp"
+  },
+  "dc-bikeshare": {
+   "zh": {
+    "title": "借一辆红车",
+    "body": [
+     "华盛顿的街边常能看到一排锁在桩子上的共享自行车。从一个站取车，骑到目的地，还到那附近的任何一个站就行。",
+     "整个地区有七百多个站，用太阳能供电。白宫的院子里也有一个。",
+     "这里的车还骑不走。每一站总空着一个位置：有人正骑着它。"
+    ],
+    "ask": "你那里的共享单车是停在固定的站里，还是哪里都能停？哪一种更好？"
+   },
+   "en": {
+    "title": "Borrow a red bike",
+    "body": [
+     "In Washington you often see a row of shared bicycles locked to docks by the curb. You take one from a station, ride where you are going and leave it at any station nearby.",
+     "There are more than 700 stations in the region, and they run on solar power. There is even one on the White House grounds.",
+     "You cannot ride ours yet. One dock at every station is always empty: somebody is out on that bike."
+    ],
+    "ask": "Where you live, do shared bikes go back to a station, or can you leave them anywhere? Which works better?"
+   },
+   "source": [
+    "https://ddot.dc.gov/node/474672",
+    "https://capitalbikeshare.com/about",
+    "https://ddot.dc.gov/node/1561616"
+   ],
+   "review": "内容请老师看一遍再给学生用。",
+   "image": "images/dc-bikeshare.webp"
+  },
+  "dc-triangle": {
+   "zh": {
+    "title": "为什么这些楼长得像",
+    "body": [
+     "宪法大道和宾夕法尼亚大道夹出一块三角形，叫联邦三角。这里的办公楼大多是同一个时期一起规划的：浅色石灰岩、成排的柱子、红瓦屋顶，连屋檐都差不多高。",
+     "四面都是柱子的那栋是国家档案馆，《独立宣言》和宪法的原件放在里面。",
+     "灰色的老邮局更早，1899 年建成，有一座钟楼。后来政府想拆掉它，市民抗议，它留了下来。"
+    ],
+    "ask": "你的城市里，哪一片的房子长得最像？是谁决定的？"
+   },
+   "en": {
+    "title": "Why these buildings look alike",
+    "body": [
+     "Constitution Avenue and Pennsylvania Avenue close in a three-sided piece of land called Federal Triangle. Most of its offices were planned together: pale limestone, rows of columns, red tile roofs, even the same height for the eaves.",
+     "The one with columns all round is the National Archives. The originals of the Declaration of Independence and the Constitution are kept inside.",
+     "The gray Old Post Office is older. It was finished in 1899 and has a clock tower. Later the government wanted to pull it down, people in the city protested, and it stayed."
+    ],
+    "ask": "Where in your city do the buildings look most alike? Who decided that?"
+   },
+   "source": [
+    "https://www.gsa.gov/node/78950",
+    "https://www.archives.gov/founding-docs",
+    "https://www.nps.gov/nama/planyourvisit/opot.htm"
+   ],
+   "review": "内容请老师看一遍再给学生用。",
+   "image": "images/dc-triangle.webp"
+  }
+ },
+ "greeters": {
+  "bcea": {
+   "color": "#22375c",
+   "zh": {
+    "name": "小桥",
+    "hello": "欢迎来到 BCEA 馆！第一次来，先看正前方大屏幕上的三个短片，一共不到八分钟。",
+    "qa": [
+     [
+      "先看什么？",
+      "大屏幕上的三个短片：什么是全球智慧、第四届峰会回顾、BCEA 短片。看完再去墙上找你感兴趣的。"
+     ],
+     [
+      "墙上有什么？",
+      "左边是发展历程、人物访谈和学生论坛，右边是 2027 计划、历届峰会和校友故事。"
+     ],
+     [
+      "中间四个台子是什么？",
+      "是全球智慧的“四个打开”：双眼、头脑、心、双手。BCEA 的活动都从这里出发。"
+     ],
+     [
+      "看完去哪里？",
+      "出门过桥就是广场。正前方是云端会议厅，左边是河北馆，右边是爱荷华馆。"
+     ],
+     [
+      "对面的大屏幕是什么？",
+      "那是云幕影院。点一下格子就能放短片，几个人站在一起可以一起看。"
+     ],
+     [
+      "怎么和别人说话？",
+      "走到对方旁边，视频和声音会自动接通。走开就断开。"
+     ]
+    ]
+   },
+   "en": {
+    "name": "Qiao",
+    "hello": "Welcome to the BCEA Pavilion! New here? Start with the three short films on the big screen. They take under eight minutes.",
+    "qa": [
+     [
+      "What should I watch first?",
+      "Three short films on the big screen: What is Global Intelligence, the 4th summit recap, and the BCEA film. Then pick what interests you on the walls."
+     ],
+     [
+      "What is on the walls?",
+      "On the left: our story, profile interviews and student forums. On the right: plans for 2027, past summits and alumni stories."
+     ],
+     [
+      "What are the four stands in the middle?",
+      "The Four Opens of Global Intelligence: eyes, mind, heart and hands. Everything BCEA does starts there."
+     ],
+     [
+      "Where next?",
+      "Go out and over the bridge to the plaza. The Assembly Hall is straight ahead, Hebei is on the left and Iowa on the right."
+     ],
+     [
+      "What is the big screen across the terrace?",
+      "The Sky Cinema. Tap a tile to play a film. Stand together and watch together."
+     ],
+     [
+      "How do I talk to someone?",
+      "Walk up to them and your video and voice connect. Walk away and they stop."
+     ]
+    ]
+   }
+  },
+  "hebei": {
+   "color": "#b3262a",
+   "zh": {
+    "name": "小河",
+    "hello": "你好，欢迎来河北馆！这里有三层。一层过日子，二层看大家的事怎么定，三层望对岸。",
+    "qa": [
+     [
+      "先去哪里？",
+      "先到左边的饭桌坐下吃早饭，再去刻一张窗花。楼梯在最里面。"
+     ],
+     [
+      "怎么上楼？",
+      "走到最里面的楼梯口，一直往上走。点一下楼梯，也会自己走上去。"
+     ],
+     [
+      "二层有什么？",
+      "站到圆垫上表个态，看看村里的事怎么定，再和爱荷华比一比。"
+     ],
+     [
+      "三层有什么？",
+      "1983 年和 1985 年的故事、学生的来往，还有一架望远镜，能看到对面的爱荷华馆。"
+     ]
+    ]
+   },
+   "en": {
+    "name": "Xiao He",
+    "hello": "Hello, and welcome to the Hebei Pavilion! There are three floors: everyday life, how decisions are made, and the view across to Iowa.",
+    "qa": [
+     [
+      "Where do I start?",
+      "Sit down at the kitchen table on the left, then carve a paper-cut. The stairs are at the back."
+     ],
+     [
+      "How do I get upstairs?",
+      "Walk to the foot of the stairs at the back and keep going. Clicking the stairs works too."
+     ],
+     [
+      "What is on floor 2?",
+      "Stand on a mat to take a side, see how a village decides, and compare it with Iowa."
+     ],
+     [
+      "What is on floor 3?",
+      "The stories of 1983 and 1985, the student visits, and a telescope pointed at the Iowa Pavilion."
+     ]
+    ]
+   }
+  },
+  "iowa": {
+   "color": "#9c2f26",
+   "zh": {
+    "name": "艾薇",
+    "hello": "嗨，欢迎来爱荷华馆！这里只有一块屏幕和一扇传送门。真正的爱荷华在门的那一边。",
+    "qa": [
+     [
+      "怎么过去？",
+      "往里走，直接走进发光的圆环就行。回来也是一样。"
+     ],
+     [
+      "那边有什么？",
+      "密西西比河边的小城马斯卡廷：老主街、县法院、河滨公园，还有 1985 年河北客人住过的房子。城外是农场、高中和玉米地。"
+     ],
+     [
+      "为什么是爱荷华和河北？",
+      "两地在 1983 年结为友好省州，而且都有大片的农田。"
+     ],
+     [
+      "先看什么？",
+      "可以先坐在草垛上看个短片，再过去。"
+     ],
+     [
+      "怕走丢怎么办？",
+      "路口都有指路牌，点一下，选个地方，会带你走过去。"
+     ]
+    ]
+   },
+   "en": {
+    "name": "Ivy",
+    "hello": "Hi, welcome to the Iowa Pavilion! There is one screen here, and one portal. The real Iowa is on the other side.",
+    "qa": [
+     [
+      "How do I get there?",
+      "Go to the back and walk straight into the glowing ring. You come home the same way."
+     ],
+     [
+      "What is over there?",
+      "Muscatine, a small city on the Mississippi: an old main street, the courthouse, a riverside park, and the house where guests from Hebei stayed in 1985. Beyond it are a farm, a high school and cornfields."
+     ],
+     [
+      "Why Iowa and Hebei?",
+      "They became sister states in 1983, and both are farming places."
+     ],
+     [
+      "What should I do first?",
+      "Sit on a hay bale and watch a short film, then step through."
+     ],
+     [
+      "What if I get lost?",
+      "There are signposts at the corners. Open one, pick a place, and you will be walked there."
+     ]
+    ]
+   }
+  },
+  "nora": {
+   "color": "#a62f28",
+   "zh": {
+    "name": "诺拉",
+    "hello": "随便坐！咖啡马上来。第一次来马斯卡廷？",
+    "qa": [
+     [
+      "这里什么最好吃？",
+      "炸猪排三明治。肉比面包大，两只手拿。"
+     ],
+     [
+      "这里的人都在聊什么？",
+      "天气、玉米价钱、周五的球赛，还有谁家的孩子要去上大学了。"
+     ],
+     [
+      "我不知道和别人聊什么。",
+      "去窗边那张桌子抽一张话题卡，坐下就能聊。"
+     ],
+     [
+      "接下来去哪里？",
+      "出门左转，走到第二街尽头就是县法院。往右过马路再往东，就到河边。"
+     ]
+    ]
+   },
+   "en": {
+    "name": "Nora",
+    "hello": "Sit anywhere! Coffee’s coming. First time in Muscatine?",
+    "qa": [
+     [
+      "What is good here?",
+      "The breaded pork tenderloin. It’s bigger than the bun, so use both hands."
+     ],
+     [
+      "What do people talk about here?",
+      "The weather, the price of corn, Friday’s game, and whose kid is off to college."
+     ],
+     [
+      "I don’t know what to talk about.",
+      "Draw a conversation card at the table by the window and sit down."
+     ],
+     [
+      "Where next?",
+      "Turn left outside and the courthouse is at the end of Second Street. For the river, turn right, then head east."
+     ]
+    ]
+   }
+  },
+  "ray": {
+   "color": "#4a72a8",
+   "zh": {
+    "name": "雷叔",
+    "hello": "进来吧，门没锁。鞋上有泥也没关系。",
+    "qa": [
+     [
+      "这里种什么？",
+      "玉米和大豆，一年换一次，地才不会累。"
+     ],
+     [
+      "屋里能看什么？",
+      "厨房桌上摆着晚饭，架子上是孩子们的奖牌。狗在炉子边睡觉，别吵醒它。"
+     ],
+     [
+      "外面还有什么？",
+      "谷仓、拖拉机，还有那架老风车。天黑以后再来一次，地里全是萤火虫。"
+     ],
+     [
+      "玉米地能走进去吗？",
+      "能。出了院子往东走几步，玉米地里有一条小路。"
+     ]
+    ]
+   },
+   "en": {
+    "name": "Ray",
+    "hello": "Come on in, it’s open. Don’t worry about the mud on your shoes.",
+    "qa": [
+     [
+      "What do you grow?",
+      "Corn and soybeans. We switch them every year so the soil can rest."
+     ],
+     [
+      "What is inside?",
+      "Supper on the kitchen table, and the kids’ ribbons on the shelf. The dog is asleep by the stove, so go easy."
+     ],
+     [
+      "What else is out here?",
+      "The barn, the tractor and that old windmill. Come back after dark, when the fields are full of fireflies."
+     ],
+     [
+      "Can I walk into the corn?",
+      "Sure. Step out of the yard and head east. There’s a path into the corn."
+     ]
+    ]
+   }
+  },
+  "june": {
+   "color": "#2a2f86",
+   "zh": {
+    "name": "小禾",
+    "hello": "欢迎来友谊屋！上楼的时候看着点台阶。我是 BCEA 的讲解员。",
+    "qa": [
+     [
+      "这栋房子为什么有名？",
+      "1985 年，河北的农业考察团来马斯卡廷，带队的习近平和翻译在这户人家住了两晚。那时他是一位县委书记。"
+     ],
+     [
+      "屋里是原来的样子吗？",
+      "不是。外观照街景做，屋里没有公开的图纸，我们按报道里的描述布置。"
+     ],
+     [
+      "客人睡在哪一间？",
+      "走廊尽头左边那间。那是这家儿子的房间，他当时在外地上大学。"
+     ],
+     [
+      "真的能去参观吗？",
+      "能。它在马斯卡廷的邦尼路，是一家小博物馆，去之前要预约。"
+     ]
+    ]
+   },
+   "en": {
+    "name": "June",
+    "hello": "Welcome to the Friendship House! Mind the steps. I’m a BCEA guide.",
+    "qa": [
+     [
+      "Why is this house known?",
+      "In 1985 a farm delegation from Hebei came to Muscatine. Its leader, Xi Jinping, and the interpreter stayed with the family here for two nights. He was a county Party secretary at the time."
+     ],
+     [
+      "Did it really look like this?",
+      "Not inside. The outside follows street views. There are no public plans of the rooms, so we arranged them from news reports."
+     ],
+     [
+      "Which room did the guest sleep in?",
+      "The one at the end of the hallway, on the left. It belonged to the family’s son, who was away at college."
+     ],
+     [
+      "Can I visit the real one?",
+      "Yes. It is on Bonnie Drive in Muscatine, a small museum. Make an appointment first."
+     ]
+    ]
+   }
+  },
+  "marisol": {
+   "color": "#a62f28",
+   "zh": {
+    "name": "玛丽索",
+    "hello": "嗨，今天要点什么？咖啡在左边，自己倒。",
+    "qa": [
+     [
+      "有什么热的吃的？",
+      "保温柜里是披萨，按片卖。早上卖得最快。"
+     ],
+     [
+      "标价就是我要付的钱吗？",
+      "不是，结账的时候再加税。生的食物，比如牛奶和面包，一般不加。"
+     ],
+     [
+      "谁会来这里？",
+      "上夜班的，送孩子的，加油的。来得久了，我都知道他们喝什么。"
+     ]
+    ]
+   },
+   "en": {
+    "name": "Marisol",
+    "hello": "Hi, what can I get you? Coffee’s on the left. Pour your own.",
+    "qa": [
+     [
+      "What’s hot?",
+      "There’s pizza in the warmer, by the slice. Mornings go fastest."
+     ],
+     [
+      "Do I pay the price on the tag?",
+      "No, tax goes on at the register. Most plain food, like milk and bread, isn’t taxed."
+     ],
+     [
+      "Who comes in here?",
+      "Night-shift workers, parents after drop-off, people getting gas. After a while I know what they drink."
+     ]
+    ]
+   },
+   "review": "虚构人物。请爱荷华的学生看一遍，说得不像的地方直接改。"
+  },
+  "walt": {
+   "color": "#5e8f4a",
+   "zh": {
+    "name": "沃尔特",
+    "hello": "来看看瓜！都是今天早上从城南的沙地拉来的。",
+    "qa": [
+     [
+      "怎么挑西瓜？",
+      "看贴地的那一面，奶油黄的才熟透。白的还早。"
+     ],
+     [
+      "这里的瓜为什么出名？",
+      "土是沙的，水不积，太阳又足。旁边那块牌子上写着。"
+     ],
+     [
+      "夏天以外你卖什么？",
+      "秋天卖南瓜。冬天我在家修机器。"
+     ]
+    ]
+   },
+   "en": {
+    "name": "Walt",
+    "hello": "Come look at the melons! Hauled up from the sand south of town this morning.",
+    "qa": [
+     [
+      "How do I pick a watermelon?",
+      "Look at the side it lay on. Creamy yellow means ripe. White means too early."
+     ],
+     [
+      "Why are melons from here known?",
+      "The ground is sand, so water drains, and there’s plenty of sun. It’s on that board."
+     ],
+     [
+      "What do you sell the rest of the year?",
+      "Pumpkins in the fall. In winter I’m home fixing machines."
+     ]
+    ]
+   },
+   "review": "虚构人物。请爱荷华的学生看一遍，说得不像的地方直接改。"
+  },
+  "ana": {
+   "color": "#d07f9c",
+   "zh": {
+    "name": "安娜",
+    "hello": "我来药店给侄女挑生日卡，顺便买了洗发水。",
+    "qa": [
+     [
+      "药店还卖卡片？",
+      "卖，一整面墙都是。寄信我就投到前面那个蓝色邮筒。"
+     ],
+     [
+      "你在这里住了多久？",
+      "从小就在。我奶奶以前在纽扣厂做工。"
+     ]
+    ],
+    "short": "来药店，买张生日卡。"
+   },
+   "en": {
+    "name": "Ana",
+    "hello": "I came to the drugstore for my niece’s birthday card, and left with shampoo too.",
+    "qa": [
+     [
+      "They sell cards?",
+      "A whole wall of them. Then I mail it in the blue box up the street."
+     ],
+     [
+      "Have you lived here long?",
+      "All my life. My grandmother worked in a button factory."
+     ]
+    ],
+    "short": "Birthday card from the drugstore."
+   },
+   "review": "虚构人物。请爱荷华的学生看一遍，说得不像的地方直接改。"
+  },
+  "gus": {
+   "color": "#5e8f4a",
+   "zh": {
+    "name": "格斯",
+    "hello": "这个瓜我抱回家，晚上全家切着吃。",
+    "qa": [
+     [
+      "你以前种地吗？",
+      "种了四十年玉米和大豆。现在地交给儿子，我负责看天气。"
+     ],
+     [
+      "下雨了怎么办？",
+      "五月怕雨太多，种子下不去。七月怕没有雨。农民总有话说。"
+     ]
+    ],
+    "short": "今晚全家吃西瓜。"
+   },
+   "en": {
+    "name": "Gus",
+    "hello": "This melon’s coming home with me. We’ll cut it tonight.",
+    "qa": [
+     [
+      "Did you farm?",
+      "Forty years of corn and beans. My son does it now. I watch the weather."
+     ],
+     [
+      "What if it rains?",
+      "In May, too much rain and you can’t plant. In July, you beg for it. A farmer always has something to say."
+     ]
+    ],
+    "short": "Watermelon tonight."
+   },
+   "review": "虚构人物。请爱荷华的学生看一遍，说得不像的地方直接改。"
+  },
+  "tess": {
+   "color": "#7a5fa3",
+   "zh": {
+    "name": "泰丝",
+    "hello": "我在高中教历史。上课前先来一杯咖啡。",
+    "qa": [
+     [
+      "学生都怎么来上学？",
+      "坐校车的多。满了年纪的自己开车，还有几个骑车。"
+     ],
+     [
+      "你们会讲中国吗？",
+      "会。学生最爱问的是，同龄人早上几点起床。"
+     ]
+    ],
+    "short": "先喝咖啡，再去上课。"
+   },
+   "en": {
+    "name": "Tess",
+    "hello": "I teach history at the high school. Coffee first, then class.",
+    "qa": [
+     [
+      "How do students get to school?",
+      "Mostly the bus. The older ones drive, and a few ride bikes."
+     ],
+     [
+      "Do you teach about China?",
+      "We do. What students ask most is what time kids their age get up."
+     ]
+    ],
+    "short": "Coffee, then class."
+   },
+   "review": "虚构人物。请爱荷华的学生看一遍，说得不像的地方直接改。"
+  },
+  "omar": {
+   "color": "#e0a53c",
+   "zh": {
+    "name": "奥马尔",
+    "hello": "我上早班，下午三点就下班了，来河边走走。",
+    "qa": [
+     [
+      "城里的人都做什么工作？",
+      "工厂、医院、学校、农场都有。我在做家具的厂里上班。"
+     ],
+     [
+      "河边最好看的是什么时候？",
+      "太阳快下山的时候。带把椅子来坐着。"
+     ]
+    ],
+    "short": "下了早班，来河边走走。"
+   },
+   "en": {
+    "name": "Omar",
+    "hello": "I work the early shift and I’m off at three, so I walk by the river.",
+    "qa": [
+     [
+      "What do people do for work?",
+      "Factories, the hospital, schools, farms. I work at a furniture plant."
+     ],
+     [
+      "When is the river at its best?",
+      "Just before sunset. Bring a chair."
+     ]
+    ],
+    "short": "Off work, off to the river."
+   },
+   "review": "虚构人物。请爱荷华的学生看一遍，说得不像的地方直接改。"
+  },
+  "ruth": {
+   "color": "#3f6fa0",
+   "zh": {
+    "name": "露丝",
+    "hello": "图书馆今天有故事时间，我是志愿者。",
+    "qa": [
+     [
+      "在图书馆做志愿者做什么？",
+      "给孩子念书，也教老人用手机。"
+     ],
+     [
+      "邻居之间怎么来往？",
+      "谁家有事，大家就做好菜送过去。一锅焗菜，能说很多话。"
+     ]
+    ],
+    "short": "今天图书馆有故事时间。"
+   },
+   "en": {
+    "name": "Ruth",
+    "hello": "It’s story time at the library today. I volunteer.",
+    "qa": [
+     [
+      "What do volunteers do?",
+      "Read to children, and help older people with their phones."
+     ],
+     [
+      "How do neighbors look after each other?",
+      "When a family has trouble, people bring food. A casserole says a lot."
+     ]
+    ],
+    "short": "Story time at the library today."
+   },
+   "review": "虚构人物。请爱荷华的学生看一遍，说得不像的地方直接改。"
+  },
+  "cole": {
+   "color": "#4a5058",
+   "zh": {
+    "name": "科尔",
+    "hello": "放学了，先去买点吃的，晚上还有训练。",
+    "qa": [
+     [
+      "你会开车吗？",
+      "我刚考到学车执照，得有大人坐在旁边。"
+     ],
+     [
+      "暑假做什么？",
+      "去玉米地里打工，给玉米去雄。早上五点就出门，又湿又热。"
+     ]
+    ],
+    "short": "先买点吃的，晚上训练。"
+   },
+   "en": {
+    "name": "Cole",
+    "hello": "School’s out. Snack first, practice tonight.",
+    "qa": [
+     [
+      "Can you drive?",
+      "I just got my permit. An adult has to sit next to me."
+     ],
+     [
+      "What do you do in summer?",
+      "I work in the cornfields, pulling tassels. We leave at five in the morning, and it’s wet and hot."
+     ]
+    ],
+    "short": "Snack first, then practice."
+   },
+   "review": "虚构人物。请爱荷华的学生看一遍，说得不像的地方直接改。"
+  },
+  "dc": {
+   "color": "#24356e",
+   "zh": {
+    "name": "黛安",
+    "hello": "欢迎来到华盛顿馆！这是一座车站，火车不开，门开着。",
+    "qa": [
+     [
+      "怎么去华盛顿岛？",
+      "走到大厅尽头，穿过发光的圆环就到。回来也走这样的圆环。"
+     ],
+     [
+      "那边先看什么？",
+      "一出来，前面是国会大厦。进去有六个地方，走完就知道一条法律是怎么来的。"
+     ],
+     [
+      "能进白宫吗？",
+      "不能，只能在围栏外面看。真的白宫也要提前申请，最晚提前一周。"
+     ],
+     [
+      "走丢了怎么办？",
+      "路口都有指路牌，点一下，选个地方，会带你走过去。"
+     ]
+    ]
+   },
+   "en": {
+    "name": "Diane",
+    "hello": "Welcome to the Washington Pavilion! It is a station. The trains don't run, but the door is open.",
+    "qa": [
+     [
+      "How do I get to Washington Island?",
+      "Walk to the end of the hall and through the glowing ring. You come home through one just like it."
+     ],
+     [
+      "What should I see first?",
+      "You come out facing the Capitol. Six places inside it show you where a law comes from."
+     ],
+     [
+      "Can I go into the White House?",
+      "No, only look from the fence. At the real one you also have to apply, at least a week ahead."
+     ],
+     [
+      "What if I get lost?",
+      "There are signposts at the corners. Click one, pick a place, and it will walk you there."
+     ]
+    ]
+   },
+   "review": "虚构人物。请华盛顿的学生看一遍，说得不像的地方直接改。"
+  },
+  "dee": {
+   "color": "#5a3f2e",
+   "zh": {
+    "name": "迪",
+    "hello": "早！刚从地铁上来？往前走就是国会。",
+    "qa": [
+     [
+      "去哪里都要走路吗？",
+      "草坪这一段走路最好。远的地方坐地铁，红线能到动物园。"
+     ],
+     [
+      "你天天在这里？",
+      "对，我给游客指路。问得最多的是厕所在哪。"
+     ],
+     [
+      "什么时候人最多？",
+      "樱花开的那一两周。站台上挤得抬不起胳膊。"
+     ]
+    ]
+   },
+   "en": {
+    "name": "Dee",
+    "hello": "Morning! Just come up from the Metro? The Capitol is straight ahead.",
+    "qa": [
+     [
+      "Do I have to walk everywhere?",
+      "Along the lawn, walking is best. For places farther off take the Metro. The Red Line goes to the zoo."
+     ],
+     [
+      "Are you here every day?",
+      "I am. I point the way. The question I get most is where the restroom is."
+     ],
+     [
+      "When is it busiest?",
+      "The week or two when the cherry trees bloom. You can't lift an arm on the platform."
+     ]
+    ]
+   },
+   "review": "虚构人物。请华盛顿的学生看一遍，说得不像的地方直接改。"
+  },
+  "otis": {
+   "color": "#1f5a5f",
+   "zh": {
+    "name": "奥蒂斯",
+    "hello": "来根半熏肠？辣肉酱要不要多浇一勺？",
+    "qa": [
+     [
+      "半熏肠是什么？",
+      "一半牛肉一半猪肉，熏过，外皮一咬就脆。别处叫热狗，我们这里不这么叫。"
+     ],
+     [
+      "谁来买？",
+      "穿西装的、带孩子的、刚跑完步的。排队的时候没有谁比谁重要。"
+     ],
+     [
+      "旁边那辆车呢？",
+      "埃塞俄比亚菜，朋友开的。她收摊前常拿一张饼换我一根肠。"
+     ]
+    ]
+   },
+   "en": {
+    "name": "Otis",
+    "hello": "Half-smoke? Extra spoon of chili?",
+    "qa": [
+     [
+      "What is a half-smoke?",
+      "Half beef, half pork, smoked, and it snaps when you bite. Other places say hot dog. We don't."
+     ],
+     [
+      "Who buys them?",
+      "People in suits, people with kids, people who just finished a run. In line, nobody is more important than anybody else."
+     ],
+     [
+      "And the truck next door?",
+      "Ethiopian food. A friend runs it. Before she closes she trades me a flatbread for a sausage."
+     ]
+    ]
+   },
+   "review": "虚构人物。请华盛顿的学生看一遍，说得不像的地方直接改。"
+  },
+  "priya": {
+   "color": "#24356e",
+   "zh": {
+    "name": "普里娅",
+    "hello": "欢迎来国会！我带大家走一遍：一条法律从木箱开始，到总统的桌子上结束。",
+    "qa": [
+     [
+      "从哪里开始？",
+      "往右手边走，进南翼的众议院，讲台前面有个木箱。把你的想法投进去。"
+     ],
+     [
+      "真的游客也从这个门进吗？",
+      "不是，真的入口在东边地下的访客中心。这里省了排队。"
+     ],
+     [
+      "议员每天都在这里开会吗？",
+      "不一定。很多活是在委员会的小房间里干的，会场常常是空的。"
+     ]
+    ]
+   },
+   "en": {
+    "name": "Priya",
+    "hello": "Welcome to the Capitol! I'll walk you through it: a law starts in a wooden box and ends on the president's desk.",
+    "qa": [
+     [
+      "Where do I start?",
+      "Go right, into the House in the south wing. There is a wooden box in front of the rostrum. Drop your idea in."
+     ],
+     [
+      "Do real visitors use this door?",
+      "No. The real entrance is the visitor center, underground on the east side. We left out the line."
+     ],
+     [
+      "Do members meet here every day?",
+      "Not always. Much of the work happens in small committee rooms, and the big rooms are often empty."
+     ]
+    ]
+   },
+   "review": "虚构人物，政治内容：请中美老师各看一遍。"
+  },
+  "sam": {
+   "color": "#4a5058",
+   "zh": {
+    "name": "山姆",
+    "hello": "法庭在里面。进去请小声一点，手机收起来。",
+    "qa": [
+     [
+      "谁都能进来听吗？",
+      "能。开庭那天很早就有人排队，坐满为止。"
+     ],
+     [
+      "九个人意见不一样怎么办？",
+      "投票，五个人同意就算数。输的那一边常常也写一篇，说他们为什么不同意。"
+     ],
+     [
+      "他们会穿袍子吗？",
+      "会，黑色的。真的法庭里坐着人，这里只摆了椅子。"
+     ]
+    ]
+   },
+   "en": {
+    "name": "Sam",
+    "hello": "The courtroom is through there. Please keep your voice down and put your phone away.",
+    "qa": [
+     [
+      "Can anyone come and listen?",
+      "Yes. On argument days people line up early, until the seats run out."
+     ],
+     [
+      "What if the nine disagree?",
+      "They vote, and five decide it. The side that loses often writes down why it disagrees."
+     ],
+     [
+      "Do they wear robes?",
+      "Black ones. In the real courtroom people sit there. Here we only put out the chairs."
+     ]
+    ]
+   },
+   "review": "虚构人物，政治内容：请中美老师各看一遍。"
+  },
+  "grace": {
+   "color": "#a8506f",
+   "zh": {
+    "name": "格蕾丝",
+    "hello": "进来吧，鞋不用脱。家里窄，小心自行车。",
+    "qa": [
+     [
+      "几个人住这里？",
+      "四个人，三间卧室，都在楼上。早上抢卫生间要靠运气。"
+     ],
+     [
+      "为什么一面墙是砖的？",
+      "那是和邻居共用的墙。他们家弹钢琴，我们家全听得到。"
+     ],
+     [
+      "住在国会旁边是什么感觉？",
+      "有游行的时候路会封，买菜要绕。平时就是普通街坊，大家遛狗时聊天。"
+     ],
+     [
+      "你们能选议员吗？",
+      "能选一位代表，不过她不能投最后一票。外面那块牌子上写着。"
+     ]
+    ]
+   },
+   "en": {
+    "name": "Grace",
+    "hello": "Come in, shoes are fine. It's narrow, so mind the bicycle.",
+    "qa": [
+     [
+      "How many of you live here?",
+      "Four people, three bedrooms, all upstairs. The bathroom in the morning is a matter of luck."
+     ],
+     [
+      "Why is one wall brick?",
+      "We share it with the neighbors. They play the piano, and we hear every note."
+     ],
+     [
+      "What is it like next to the Capitol?",
+      "When there is a march the streets close and I go the long way round for groceries. Most days it is just a neighborhood. People talk while they walk their dogs."
+     ],
+     [
+      "Can you vote for Congress?",
+      "For one delegate, but she can't vote on the final passage. It's on the board outside."
+     ]
+    ]
+   },
+   "review": "虚构人物。请华盛顿的学生看一遍，说得不像的地方直接改。"
+  },
+  "maya": {
+   "color": "#4b3f86",
+   "zh": {
+    "name": "玛雅",
+    "hello": "嗨！我在给一位议员实习，今天送了六趟文件。",
+    "qa": [
+     [
+      "实习生做什么？",
+      "接选民电话最多。有人生气，有人道谢，每一条都要记下来。"
+     ],
+     [
+      "你见过议员吵架吗？",
+      "见过。吵完一起坐小火车回办公室，国会地下真的有小火车。"
+     ]
+    ],
+    "short": "今天又送了一叠文件！"
+   },
+   "en": {
+    "name": "Maya",
+    "hello": "Hi! I'm an intern for a member of Congress. Six trips with papers today.",
+    "qa": [
+     [
+      "What does an intern do?",
+      "Mostly answer calls from voters. Some are angry, some say thanks, and we write down every one."
+     ],
+     [
+      "Have you seen members argue?",
+      "I have. Then they ride back to their offices on the same little train. There really is one under the Capitol."
+     ]
+    ],
+    "short": "Another stack of papers today!"
+   },
+   "review": "虚构人物。请华盛顿的学生看一遍，说得不像的地方直接改。"
+  },
+  "leo": {
+   "color": "#3f6fa0",
+   "zh": {
+    "name": "里奥",
+    "hello": "让一让，我在练半马！从国会到林肯，来回跑。",
+    "qa": [
+     [
+      "一圈多远？",
+      "真的有六七公里。这里短多了，五分钟就能吹牛。"
+     ],
+     [
+      "跑步的人很多吗？",
+      "很多。早上七点，草坪边上比办公室热闹。"
+     ]
+    ],
+    "short": "早上好，借过！"
+   },
+   "en": {
+    "name": "Leo",
+    "hello": "Coming through, half-marathon training! Capitol to Lincoln and back.",
+    "qa": [
+     [
+      "How far is one lap?",
+      "About six or seven kilometers for real. Here it's far shorter, so I can brag after five minutes."
+     ],
+     [
+      "Are there many runners?",
+      "Lots. At seven in the morning it's busier out here than in the offices."
+     ]
+    ],
+    "short": "Morning, passing on your left!"
+   },
+   "review": "虚构人物。请华盛顿的学生看一遍，说得不像的地方直接改。"
+  },
+  "hana": {
+   "color": "#a8506f",
+   "zh": {
+    "name": "花",
+    "hello": "你也是来看樱花的吗？我每年都来同一棵树下拍一张。",
+    "qa": [
+     [
+      "哪里拍照最好？",
+      "湖北边，早上，太阳从背后来。人少，水也静。"
+     ],
+     [
+      "花能开多久？",
+      "真的只有几天，刮一场风就没了。所以大家才急着来。"
+     ]
+    ],
+    "short": "这棵今年开得真好。"
+   },
+   "en": {
+    "name": "Hana",
+    "hello": "Here for the blossoms too? I take one picture under the same tree every year.",
+    "qa": [
+     [
+      "Where is the best spot?",
+      "The north side, early, with the sun behind you. Few people, still water."
+     ],
+     [
+      "How long do they last?",
+      "Only a few days for real. One windy night and they're gone. That's why everyone hurries."
+     ]
+    ],
+    "short": "This one is lovely this year."
+   },
+   "review": "虚构人物。请华盛顿的学生看一遍，说得不像的地方直接改。"
+  },
+  "frank": {
+   "color": "#4a5058",
+   "zh": {
+    "name": "老陈",
+    "hello": "我在唐人街住了四十年。这座牌楼立起来的那天，我就站在路对面。",
+    "qa": [
+     [
+      "唐人街变了吗？",
+      "变多了。以前满街讲台山话，现在好些老店搬走了。牌楼还在。"
+     ],
+     [
+      "那天是什么样子？",
+      "放鞭炮，舞狮子，也有人举牌子反对。都是街坊。"
+     ]
+    ],
+    "short": "牌楼的颜色又新刷过了。"
+   },
+   "en": {
+    "name": "Mr. Chen",
+    "hello": "Forty years in Chinatown. The day this gate went up, I was standing across the street.",
+    "qa": [
+     [
+      "Has Chinatown changed?",
+      "A lot. You used to hear Taishanese on every corner. Many old shops have moved out. The gate is still here."
+     ],
+     [
+      "What was that day like?",
+      "Firecrackers, lion dances, and some people with protest signs. All of them neighbors."
+     ]
+    ],
+    "short": "They repainted the gate again."
+   },
+   "review": "虚构人物，含两岸和移民内容：请中美老师各看一遍。"
+  },
+  "noor": {
+   "color": "#2f7f86",
+   "zh": {
+    "name": "努尔",
+    "hello": "我在写作业：给一座纪念碑画速写。画了三张，全是歪的。",
+    "qa": [
+     [
+      "你选了哪一座？",
+      "华盛顿纪念碑。看着最简单，一根直线，其实最难画直。"
+     ],
+     [
+      "学校常带你们来吗？",
+      "一年两三次。博物馆不要钱，老师最喜欢。"
+     ]
+    ],
+    "short": "又画歪了……"
+   },
+   "en": {
+    "name": "Noor",
+    "hello": "Homework: sketch a monument. Three tries, all crooked.",
+    "qa": [
+     [
+      "Which one did you pick?",
+      "The Washington Monument. It looks easiest, just one straight line, and it's the hardest to draw straight."
+     ],
+     [
+      "Does your school bring you here a lot?",
+      "Two or three times a year. The museums are free, so teachers love it."
+     ]
+    ],
+    "short": "Crooked again…"
+   },
+   "review": "虚构人物。请华盛顿的学生看一遍，说得不像的地方直接改。"
+  }
+ },
+ "cards": [
+  [
+   "你手机里最近一张照片是什么？讲讲它。",
+   "What is the last photo on your phone? Tell its story."
+  ],
+  [
+   "你家里谁做饭最好吃？拿手菜是什么？",
+   "Who is the best cook in your family, and what do they make?"
+  ],
+  [
+   "你从小听到大的一句话是什么？",
+   "What is a sentence you grew up hearing?"
+  ],
+  [
+   "放学后你通常做什么？",
+   "What do you usually do after school or work?"
+  ],
+  [
+   "别人对你家乡最大的误会是什么？",
+   "What do people most often get wrong about your hometown?"
+  ],
+  [
+   "有什么事是你最近改变了看法的？",
+   "What have you changed your mind about lately?"
+  ],
+  [
+   "教大家说一句你家乡的话。",
+   "Teach everyone one phrase from where you live."
+  ],
+  [
+   "如果这一桌人一起做一件事，你想做什么？",
+   "If this table did one thing together, what would you pick?"
+  ]
+ ],
+ "library": {
+  "start": {
+   "zh": "先看这三个",
+   "en": "Start with these three",
+   "lead_zh": "一共不到八分钟。看完点“看过了”，护照上会盖章。",
+   "lead_en": "Under eight minutes in all. Mark each as watched to earn a stamp.",
+   "items": [
+    {
+     "id": "ntr5_loULYY",
+     "time": "2:22",
+     "zh": "什么是全球智慧",
+     "en": "What is Global Intelligence",
+     "about_zh": "先弄懂 GQ 和“四个打开”。",
+     "about_en": "GQ and the Four Opens, explained.",
+     "file": ""
+    },
+    {
+     "id": "-2QhmovRIZY",
+     "time": "1:52",
+     "zh": "第四届峰会回顾",
+     "en": "4th summit recap",
+     "about_zh": "看看以前的同学是怎么一起度过峰会的。",
+     "about_en": "How earlier students spent a summit together.",
+     "file": ""
+    },
+    {
+     "id": "A5HYsdd8GH0",
+     "time": "3:26",
+     "zh": "每天都听说彼此，却很少听见彼此",
+     "en": "We hear about each other every day. But how often do we hear from each other?",
+     "about_zh": "BCEA 短片。",
+     "about_en": "The BCEA film.",
+     "file": ""
+    }
+   ]
+  },
+  "diplomats": {
+   "zh": "人物访谈",
+   "en": "Quiet Diplomats and DiplomaC-Tea",
+   "lead_zh": "他们不一定有外交官的头衔，但都在搭桥。",
+   "lead_en": "Not all of them hold a title. All of them build bridges.",
+   "items": [
+    {
+     "id": "M9Tkz_F_OAg",
+     "time": "22:21",
+     "zh": "“别”和陌生人说话：我的公民外交人生",
+     "en": "\"Don't\" Talk to Strangers: My Life in Citizen Diplomacy",
+     "about_zh": "Sherry Mueller 博士，从一次去德国的学生交流讲起。",
+     "about_en": "Dr. Sherry Mueller, beginning with a student exchange to Germany.",
+     "file": ""
+    },
+    {
+     "id": "zfurxoVHYgc",
+     "time": "28:11",
+     "zh": "以农业促和平：从越南到中国",
+     "en": "Peace Through Agriculture: From Vietnam to China",
+     "about_zh": "肯尼斯·奎因大使谈他的外交生涯。看完再去爱荷华馆。",
+     "about_en": "Ambassador Kenneth Quinn on a life in diplomacy. Watch it before the Iowa Pavilion.",
+     "file": ""
+    },
+    {
+     "id": "wcQJP9RdLFQ",
+     "time": "20:23",
+     "zh": "一个美国女孩的中国印象",
+     "en": "A US Girl's Chinese Impression",
+     "about_zh": "Kate Denny 第一次来中国，好奇怎样变成了友谊。",
+     "about_en": "Kate Denny's first encounters with China, and how curiosity became friendship.",
+     "file": ""
+    },
+    {
+     "id": "NxktTz-1W20",
+     "time": "21:51",
+     "zh": "同样的人，不同的字体：从得州到中国",
+     "en": "Same People, Different Font: My Journey from Texas to China",
+     "about_zh": "Krislyn Massey，曾经的峰会学员。",
+     "about_en": "Krislyn Massey, who came up through BCEA summits.",
+     "file": ""
+    },
+    {
+     "id": "COAkF95kXM0",
+     "time": "20:42",
+     "zh": "从村庄到世界",
+     "en": "From Village to the World",
+     "about_zh": "Camilia，为巴西学生创办了教育平台。",
+     "about_en": "Camilia, who founded an education platform for Brazilian students.",
+     "file": ""
+    },
+    {
+     "id": "2jwZZFaWJr4",
+     "time": "11:21",
+     "zh": "走过许多国家，走进自己",
+     "en": "Across Countries, Into Myself",
+     "about_zh": "Jordan Williams，国际事务从业者。",
+     "about_en": "Jordan Williams, who works in international affairs.",
+     "file": ""
+    },
+    {
+     "id": "JAN1C56K-yk",
+     "time": "23:33",
+     "zh": "从十六岁的第一杯茶到茶文化大使",
+     "en": "From a First Cup at Sixteen to Tea Culture Ambassador",
+     "about_zh": "Vincent Liu 的故事。",
+     "about_en": "The story of Vincent Liu.",
+     "file": ""
+    },
+    {
+     "id": "pRDewb6nbOI",
+     "time": "19:34",
+     "zh": "在欧洲和中国之间搭桥：从西西里到北大",
+     "en": "Building a Bridge Between Europe and China",
+     "about_zh": "Enrico Fardella，从西西里到北京大学。",
+     "about_en": "Enrico Fardella, from Sicily to Peking University.",
+     "file": ""
+    },
+    {
+     "id": "Z7kZdjCHcyk",
+     "time": "25:00",
+     "zh": "真正的对话从倾听开始",
+     "en": "Why Real Dialogue Starts With Listening",
+     "about_zh": "Simon Koo，走过香港、硅谷和北京。",
+     "about_en": "Simon Koo, by way of Hong Kong, Silicon Valley and Beijing.",
+     "file": ""
+    },
+    {
+     "id": "y2JGNRtp9-Y",
+     "time": "34:34",
+     "zh": "用中文逗笑中国人的美国喜剧人",
+     "en": "American Comedian Makes China Laugh in Chinese",
+     "about_zh": "艾杰西（Jesse Appell）用幽默跨过隔阂。",
+     "about_en": "Jesse Appell on crossing divides with humor.",
+     "file": ""
+    },
+    {
+     "id": "R4lCKQZQJaA",
+     "time": "21:53",
+     "zh": "我是学校里唯一的外国人",
+     "en": "I Was the Only Foreigner at the School",
+     "about_zh": "Taylor Loeb 在中国的五年。",
+     "about_en": "Taylor Loeb on five years in China.",
+     "file": ""
+    },
+    {
+     "id": "e3qFR4AHgyM",
+     "time": "16:44",
+     "zh": "中美对彼此的误会",
+     "en": "What Americans and Chinese Get Wrong About Each Other",
+     "about_zh": "Cecil Brooks（博思远），从纽约到上海。",
+     "about_en": "Cecil Brooks, from New York to Shanghai.",
+     "file": ""
+    }
+   ]
+  },
+  "forums": {
+   "zh": "学生论坛",
+   "en": "Student forums",
+   "lead_zh": "学生主持，和学者、从业者面对面。",
+   "lead_en": "Hosted by students, with scholars and practitioners.",
+   "items": [
+    {
+     "id": "bpGGNTfI8qI",
+     "time": "1:06:26",
+     "zh": "对话迈克尔·桑德尔：精英的傲慢",
+     "en": "Michael Sandel: The Tyranny of Merit",
+     "about_zh": "成功是靠自己，还是靠运气？",
+     "about_en": "Is success earned, or lucky?",
+     "file": ""
+    },
+    {
+     "id": "1I9Y5P2PqL8",
+     "time": "1:02:31",
+     "zh": "对话 Mueller 博士：国际交流的艺术",
+     "en": "Dr. Mueller: The Arts of International Exchanges",
+     "about_zh": "交流怎样做才真正有效。",
+     "about_en": "What makes an exchange work.",
+     "file": ""
+    },
+    {
+     "id": "GLkJo7x49gI",
+     "time": "50:14",
+     "zh": "公民外交的影响",
+     "en": "The Impact of Citizen Diplomacy",
+     "about_zh": "普通人能改变两国关系吗？",
+     "about_en": "Can ordinary people change how countries relate?",
+     "file": ""
+    },
+    {
+     "id": "jUUIKj5V8UU",
+     "time": "53:53",
+     "zh": "对话的力量：用交谈促进和平",
+     "en": "The Power of Conversation: Fostering Peace Through Dialogue",
+     "about_zh": "BCEA 公开活动。",
+     "about_en": "A BCEA public program.",
+     "file": ""
+    },
+    {
+     "id": "9uKscTvZhhs",
+     "time": "1:28:12",
+     "zh": "中外大学教育的差异与融合",
+     "en": "Differences and Integration in University Education",
+     "about_zh": "青年对话。",
+     "about_en": "A BCEA Youth Dialogue.",
+     "file": ""
+    }
+   ]
+  },
+  "summits": {
+   "zh": "历届峰会",
+   "en": "Past summits",
+   "lead_zh": "从 2021 年到现在。",
+   "lead_en": "From 2021 on.",
+   "items": [
+    {
+     "id": "hXeeJsuzytE",
+     "time": "7:03",
+     "zh": "2021 峰会：文化交流是什么感觉",
+     "en": "2021 Summit: what cultural exchange feels like",
+     "about_zh": "最早的参与者怎么说。",
+     "about_en": "What the first participants said.",
+     "file": ""
+    },
+    {
+     "id": "vw8y-Kho6yk",
+     "time": "7:02",
+     "zh": "第一次文化交流",
+     "en": "First cultural exchange experience",
+     "about_zh": "Hello Bridgers!",
+     "about_en": "Hello Bridgers!",
+     "file": ""
+    },
+    {
+     "id": "JfXDLgIjlf4",
+     "time": "12:34",
+     "zh": "第二届文化交流峰会",
+     "en": "The Second Cultural Exchange",
+     "about_zh": "Bridge Story。",
+     "about_en": "A Bridge Story.",
+     "file": ""
+    },
+    {
+     "id": "StdisA-EYu0",
+     "time": "49:54",
+     "zh": "第四届峰会开幕式",
+     "en": "4th Summit: Opening Ceremony",
+     "about_zh": "完整录像。",
+     "about_en": "Full recording.",
+     "file": ""
+    },
+    {
+     "id": "miRobrZ3IDs",
+     "time": "1:23:31",
+     "zh": "第四届峰会闭幕式",
+     "en": "4th Summit: Closing Ceremony",
+     "about_zh": "完整录像。",
+     "about_en": "Full recording.",
+     "file": ""
+    },
+    {
+     "id": "T2Nu4hLOy4s",
+     "time": "1:45",
+     "zh": "友谊的传承：爱荷华的故事",
+     "en": "Inheritance of Friendship: Iowa stories",
+     "about_zh": "爱荷华的故事怎样影响中美关系。",
+     "about_en": "How Iowa stories help shape US-China relations.",
+     "file": ""
+    }
+   ]
+  },
+  "alumni": {
+   "zh": "校友故事",
+   "en": "Alumni stories",
+   "lead_zh": "活动结束以后，他们带走了什么。",
+   "lead_en": "What they carried away.",
+   "items": [
+    {
+     "id": "r0ScIi3Q5Nk",
+     "time": "3:01",
+     "zh": "Jay",
+     "en": "Jay",
+     "about_zh": "BCEA 校友。",
+     "about_en": "BCEA alum.",
+     "file": ""
+    },
+    {
+     "id": "2s8aCnwNWIU",
+     "time": "1:54",
+     "zh": "Joshua",
+     "en": "Joshua",
+     "about_zh": "BCEA 校友。",
+     "about_en": "BCEA alum.",
+     "file": ""
+    },
+    {
+     "id": "zNMXTCdHfqo",
+     "time": "3:27",
+     "zh": "Noman Sami",
+     "en": "Noman Sami",
+     "about_zh": "BCEA 校友。",
+     "about_en": "BCEA alum.",
+     "file": ""
+    },
+    {
+     "id": "nWxgOG6OBvg",
+     "time": "3:24",
+     "zh": "Tania",
+     "en": "Tania",
+     "about_zh": "BCEA 校友。",
+     "about_en": "BCEA alum.",
+     "file": ""
+    },
+    {
+     "id": "T1gPi73G-js",
+     "time": "3:32",
+     "zh": "Yudi Liu",
+     "en": "Yudi Liu",
+     "about_zh": "BCEA 校友。",
+     "about_en": "BCEA alum.",
+     "file": ""
+    }
+   ]
+  }
+ },
+ "rules": {
+  "version": "2026-12-23",
+  "review": "这 8 条是 Claude 起草的，请创始人确认；招收未成年人之前请律师看一遍。",
+  "items": [
+   {
+    "key": "name",
+    "zh": {
+     "title": "做真实的自己",
+     "body": "用你的真名，或朋友平时叫你的名字。不冒充别人，也不冒充 BCEA 的工作人员。"
+    },
+    "en": {
+     "title": "Be yourself",
+     "body": "Use your real name, or the name friends call you. Never pretend to be someone else or BCEA staff."
+    }
+   },
+   {
+    "key": "near",
+    "zh": {
+     "title": "走近，就会接通",
+     "body": "麦克风和摄像头进来时是关着的，由你自己打开。打开后，走近的人能听见你、看见你；走开就断开。"
+    },
+    "en": {
+     "title": "Walk close to connect",
+     "body": "Your microphone and camera start off, and only you can turn them on. Once on, people near you can hear and see you. Walk away and it stops."
+    }
+   },
+   {
+    "key": "respect",
+    "zh": {
+     "title": "可以不同意，不可以攻击",
+     "body": "谈看法，不骂人。不因为国籍、种族、性别、信仰、口音或身体状况看不起任何人。"
+    },
+    "en": {
+     "title": "Disagree without attacking",
+     "body": "Talk about ideas, not insults. Never put anyone down for their nationality, race, gender, faith, accent or disability."
+    }
+   },
+   {
+    "key": "record",
+    "zh": {
+     "title": "不录音，不录像，不截图",
+     "body": "除非在场的每个人都同意。主持人要录像时，会先告诉大家。"
+    },
+    "en": {
+     "title": "No recording, no screenshots",
+     "body": "Unless everyone present agrees. If a host wants to record, they will tell you first."
+    }
+   },
+   {
+    "key": "private",
+    "zh": {
+     "title": "保护自己，也保护别人",
+     "body": "不公开、不追问别人的住址、学校、电话、账号和密码。有人问你要这些，不要给。"
+    },
+    "en": {
+     "title": "Protect privacy, yours and theirs",
+     "body": "Do not share or press for addresses, schools, phone numbers, accounts or passwords. If someone asks for yours, say no."
+    }
+   },
+   {
+    "key": "safe",
+    "zh": {
+     "title": "不骚扰，不越界",
+     "body": "没有色情、暴力、仇恨和威胁的内容。对方说“不”，或者走开了，就停下来。"
+    },
+    "en": {
+     "title": "No harassment",
+     "body": "No sexual, violent, hateful or threatening content. If someone says no or walks away, stop."
+    }
+   },
+   {
+    "key": "spam",
+    "zh": {
+     "title": "不推销，不刷屏",
+     "body": "这里不卖东西，不拉人进群，不反复发同样的话。"
+    },
+    "en": {
+     "title": "No selling, no spam",
+     "body": "Nothing for sale here. No recruiting, and no posting the same thing over and over."
+    }
+   },
+   {
+    "key": "host",
+    "zh": {
+     "title": "有事，找主持人",
+     "body": "看到或遇到不对的事，马上告诉主持人。违反守则的人会被静音，或请出园区。"
+    },
+    "en": {
+     "title": "Ask a host for help",
+     "body": "If you see or experience something wrong, tell a host right away. People who break these rules can be muted or removed."
+    }
+   }
+  ]
+ },
+ "walls": {
+  "clips": [
+   {
+    "id": "bridge",
+    "kind": "bridge",
+    "secs": 13,
+    "zh": "一代搭桥人",
+    "en": "A generation of bridge builders"
+   },
+   {
+    "id": "opens",
+    "kind": "opens",
+    "secs": 18,
+    "zh": "四个打开",
+    "en": "The Four Opens"
+   },
+   {
+    "id": "chapters",
+    "kind": "chapters",
+    "secs": 14,
+    "zh": "五座城市，一座桥",
+    "en": "Five cities, one bridge"
+   },
+   {
+    "id": "story",
+    "kind": "story",
+    "secs": 20,
+    "zh": "我们怎么走到这里",
+    "en": "How we got here"
+   },
+   {
+    "id": "hebei",
+    "kind": "pics",
+    "secs": 18,
+    "pics": [
+     "arch-hebei",
+     "hebei-bridge",
+     "hebei-crop",
+     "hebei-sister"
+    ],
+    "zh": "河北",
+    "en": "Hebei"
+   },
+   {
+    "id": "iowa",
+    "kind": "pics",
+    "secs": 18,
+    "pics": [
+     "arch-iowa",
+     "iowa-river",
+     "iowa-crop",
+     "iowa-sister"
+    ],
+    "zh": "爱荷华",
+    "en": "Iowa"
+   },
+   {
+    "id": "dc",
+    "kind": "pics",
+    "secs": 22,
+    "pics": [
+     "arch-dc",
+     "dc-mall",
+     "dc-cherry",
+     "dc-arch",
+     "dc-panda"
+    ],
+    "zh": "华盛顿",
+    "en": "Washington DC"
+   }
+  ],
+  "show": {
+   "plaza": [
+    "bridge",
+    "opens",
+    "chapters",
+    "story",
+    "hebei",
+    "iowa",
+    "dc"
+   ],
+   "hebei": [
+    "hebei",
+    "bridge"
+   ],
+   "iowa": [
+    "iowa",
+    "bridge"
+   ],
+   "bonding": [
+    "chapters",
+    "opens",
+    "story"
+   ],
+   "dc": [
+    "dc",
+    "bridge"
+   ]
+  },
+  "names": {
+   "plaza": {
+    "zh": "云幕影院",
+    "en": "Sky Cinema"
+   },
+   "hebei": {
+    "zh": "河北馆屏幕",
+    "en": "Hebei screen"
+   },
+   "iowa": {
+    "zh": "爱荷华馆屏幕",
+    "en": "Iowa screen"
+   },
+   "bonding": {
+    "zh": "交流厅屏幕",
+    "en": "Bonding Room screen"
+   },
+   "dc": {
+    "zh": "华盛顿馆屏幕",
+    "en": "Washington screen"
+   }
+  },
+  "films": []
+ },
+ "votes": {
+  "hebei-2": [
+   {
+    "zh": [
+     "村里有一笔钱，只够做一件事",
+     "修路",
+     "办老年食堂"
+    ],
+    "en": [
+     "The village can afford one thing",
+     "Fix the road",
+     "A canteen for the elderly"
+    ]
+   },
+   {
+    "zh": [
+     "学校要不要全天收手机？",
+     "要收",
+     "不用收"
+    ],
+    "en": [
+     "Should school collect phones all day?",
+     "Yes, collect",
+     "No, keep them"
+    ]
+   },
+   {
+    "zh": [
+     "村口的老戏台又旧又占地方",
+     "修好留着",
+     "拆了停车"
+    ],
+    "en": [
+     "The old village stage is worn and in the way",
+     "Repair and keep",
+     "Clear it for parking"
+    ]
+   }
+  ],
+  "townhall": [
+   {
+    "zh": [
+     "市里今年的钱，只够做一件事",
+     "修游泳池",
+     "补马路"
+    ],
+    "en": [
+     "The city can afford one thing this year",
+     "Fix the swimming pool",
+     "Fill the potholes"
+    ]
+   },
+   {
+    "zh": [
+     "一所高中只剩八十个学生，要不要和隔壁镇合并？",
+     "合并",
+     "留着自己的学校"
+    ],
+    "en": [
+     "A high school is down to 80 students. Merge with the next town?",
+     "Merge",
+     "Keep our own school"
+    ]
+   },
+   {
+    "zh": [
+     "主街的老店要关门了，市里要不要出钱帮它？",
+     "要帮",
+     "不该用公家的钱"
+    ],
+    "en": [
+     "An old shop on Main Street is closing. Should the city pay to help?",
+     "Yes, help",
+     "Not with public money"
+    ]
+   }
+  ]
+ },
+ "voteText": {
+  "zh": {
+   "title": "站一次队",
+   "lead": "地上有三块圆垫。走到你同意的那块上，大家都能在黑板上看到人数。随时可以换边。",
+   "rule": "村民会议的规矩：到会的人过半数同意，才算通过。这里只是练习，题目是我们编的。真的选村委会时，投票是不公开的。",
+   "ask": "对面那边最好的理由是什么？说给他们听，看他们点不点头。",
+   "next": "换一题",
+   "undecided": "还没想好",
+   "pass": "通过",
+   "wait": "还没有哪边过半数",
+   "none": "还没有人站上来",
+   "people": "人"
+  },
+  "en": {
+   "title": "Take a side",
+   "lead": "There are three round mats on the floor. Walk to the one you agree with and the board shows the count. You can change sides at any time.",
+   "rule": "In a villagers' meeting, a decision needs more than half of those present. This is only practice, and we made up the questions. In a real village committee election the ballot is secret.",
+   "ask": "What is the best reason on the other side? Say it to them and see if they nod.",
+   "next": "Next question",
+   "undecided": "Not sure yet",
+   "pass": "Passed",
+   "wait": "Neither side has more than half yet",
+   "none": "Nobody is standing here yet",
+   "people": ""
+  },
+  "townhall": {
+   "zh": {
+    "title": "在议事厅站一次队",
+    "rule": "真的市议会由选出来的议员投票，居民可以来听。这里只是练习，题目是我们编的，过半数就算通过。"
+   },
+   "en": {
+    "title": "Take a side in the Courthouse Hall",
+    "rule": "In a real city the elected council votes, and residents can come and listen. This is only practice. We made up the questions, and more than half is enough to pass."
+   }
+  }
+ },
+ "bill": {
+  "zh": {
+   "yours": "你的法案：",
+   "did": "你在这一步的结果：",
+   "first": "先去做前一步：",
+   "again": "重新开始",
+   "count": "这一届国会（2025 年初到 2026 年 9 月）有一万六千多个法案，成为法律的约 0.7%，87% 停在委员会。",
+   "practice": "这是练习，数字和表决结果是我们编的，步骤是真的。真的过程更长，也常常走回头路。",
+   "bills": [
+    "每天多一小时课间",
+    "每条河都要公布水质",
+    "周末公交对学生免费"
+   ],
+   "steps": [
+    {
+     "short": "投进木箱",
+     "body": [
+      "任何一位议员都可以提出法案。在众议院，把纸放进讲台前的一个木箱就行，这个箱子真的有，叫 hopper。",
+      "主意可以来自议员自己，也可以来自选民、学校、公司或者一个学生写的信。"
+     ],
+     "ask": "选一个，投进去："
+    },
+    {
+     "short": "委员会",
+     "body": [
+      "法案先交给管这件事的委员会。他们请人来说话，改字句，再决定要不要往下送。",
+      "大多数法案停在这里，再也没有动静。"
+     ],
+     "ask": "你是委员会主席，怎么办？",
+     "options": [
+      "请反对的人来说，照他们的意见改一条",
+      "原样送出去",
+      "先放着，以后再说"
+     ]
+    },
+    {
+     "short": "众议院表决",
+     "body": [
+      "法案回到大会场。辩论的时间有限，过半数同意就通过。435 位议员都到场，要 218 票。"
+     ],
+     "ask": "时间到了：",
+     "options": [
+      "表决"
+     ]
+    },
+    {
+     "short": "参议院",
+     "body": [
+      "另一半国会要从头再来一遍：委员会、辩论、表决。",
+      "参议院辩论没有时间限制。想停下来表决，大多数法案要 100 人里有 60 人同意。"
+     ],
+     "ask": "你怎么做？",
+     "options": [
+      "够了，停止辩论，表决",
+      "再改一条，多争取几个人",
+      "不改，一直辩下去"
+     ]
+    },
+    {
+     "short": "两院协商",
+     "body": [
+      "两院通过的稿子常常不一样。总统只能收到一份，所以要派人坐下来，改成同一份，再各自投一次票。"
+     ],
+     "ask": "留哪一种说法？",
+     "options": [
+      "听众议院的",
+      "听参议院的",
+      "各退一步，取中间"
+     ]
+    },
+    {
+     "short": "总统签字",
+     "body": [
+      "法案送到总统桌上。他可以签字，可以退回去，也可以十天不理：国会还在开会的话，不签也会成为法律。",
+      "这个房间真的在国会里，以前总统会来这里签字。现在大多在白宫签。"
+     ],
+     "ask": "你坐在桌前：",
+     "options": [
+      "签字",
+      "否决，退回国会",
+      "放着，等十天"
+     ]
+    }
+   ],
+   "ends": {
+    "shelved": [
+     "停在了委员会",
+     "没有人投反对票，它就是没有再被提起。大多数法案都是这样结束的。"
+    ],
+    "stuck": [
+     "卡在了参议院",
+     "辩论停不下来，表决就开不了。议员只好先去做别的事。"
+    ],
+    "signed": [
+     "成了一条法律",
+     "它会得到一个编号，印出来，由政府部门去执行。有人觉得它违反宪法，还可以去法院告。"
+    ],
+    "vetoed": [
+     "被总统否决了",
+     "国会还有一次机会：两院都有三分之二的人同意，就能推翻否决。这很难做到。"
+    ],
+    "tendays": [
+     "没有签字，也成了法律",
+     "十天到了，国会还在开会，它自动生效。要是国会已经休会，它就作废，英文叫 pocket veto。"
+    ]
+   },
+   "next": "去下一步：",
+   "tally": "{a} 票赞成，{b} 票反对，通过",
+   "senate": "现在有 {n} 位参议员愿意停止辩论。要 60 位。"
+  },
+  "en": {
+   "yours": "Your bill: ",
+   "did": "What happened at this step: ",
+   "first": "Do the earlier step first: ",
+   "again": "Start again",
+   "count": "This Congress (January 2025 to September 2026) has seen more than 16,000 bills. About 0.7% became law, and 87% stopped in committee.",
+   "practice": "This is practice. The numbers and votes are made up, the steps are real. The real path is longer and often turns back.",
+   "bills": [
+    "One more hour of recess every day",
+    "Every river must publish its water quality",
+    "Free weekend buses for students"
+   ],
+   "steps": [
+    {
+     "short": "Into the box",
+     "body": [
+      "Any member can introduce a bill. In the House you drop the paper into a wooden box at the front of the room. The box is real and is called the hopper.",
+      "The idea may come from the member, or from voters, a school, a company, or a letter from a student."
+     ],
+     "ask": "Pick one and drop it in:"
+    },
+    {
+     "short": "Committee",
+     "body": [
+      "The bill goes first to the committee in charge of the subject. It hears people, changes the wording and decides whether to send the bill on.",
+      "Most bills stop here and are never heard of again."
+     ],
+     "ask": "You chair the committee. What now?",
+     "options": [
+      "Hear the people against it and change one part",
+      "Send it on as it is",
+      "Put it aside for later"
+     ]
+    },
+    {
+     "short": "House vote",
+     "body": [
+      "The bill comes back to the big room. Time for debate is limited, and more than half the votes will pass it. With all 435 members there, that is 218."
+     ],
+     "ask": "Time is up:",
+     "options": [
+      "Vote"
+     ]
+    },
+    {
+     "short": "Senate",
+     "body": [
+      "The other half of Congress starts over: committee, debate, vote.",
+      "Debate in the Senate has no time limit. To end it and vote, most bills need 60 of the 100 senators."
+     ],
+     "ask": "What do you do?",
+     "options": [
+      "Enough: end the debate and vote",
+      "Change one more part to win a few people over",
+      "Change nothing and keep debating"
+     ]
+    },
+    {
+     "short": "Settling differences",
+     "body": [
+      "The two houses often pass different versions. The president can only receive one, so members sit down, write a single text, and both houses vote again."
+     ],
+     "ask": "Whose wording stays?",
+     "options": [
+      "The House's",
+      "The Senate's",
+      "Meet in the middle"
+     ]
+    },
+    {
+     "short": "President signs",
+     "body": [
+      "The bill reaches the president's desk. He or she can sign it, send it back, or do nothing for ten days: if Congress is still in session, it becomes law without a signature.",
+      "This room really is in the Capitol. Presidents used to come here to sign. Now most signing is done at the White House."
+     ],
+     "ask": "You are at the desk:",
+     "options": [
+      "Sign",
+      "Veto it and send it back",
+      "Leave it for ten days"
+     ]
+    }
+   ],
+   "ends": {
+    "shelved": [
+     "Stopped in committee",
+     "Nobody voted against it. It just never came up again. That is how most bills end."
+    ],
+    "stuck": [
+     "Stuck in the Senate",
+     "The debate can't be ended, so there is no vote. Senators move on to other things."
+    ],
+    "signed": [
+     "It is a law",
+     "It gets a number, is printed, and government departments carry it out. Anyone who thinks it breaks the Constitution can still take it to court."
+    ],
+    "vetoed": [
+     "Vetoed by the president",
+     "Congress has one more chance: two thirds of both houses can overturn the veto. That is hard to reach."
+    ],
+    "tendays": [
+     "Law without a signature",
+     "Ten days passed with Congress in session, so it took effect by itself. If Congress had gone home, it would have died. That is called a pocket veto."
+    ]
+   },
+   "next": "Next step: ",
+   "tally": "{a} in favor, {b} against. Passed",
+   "senate": "Right now {n} senators would end the debate. You need 60."
+  },
+  "source": [
+   "https://www.usa.gov/how-laws-are-made",
+   "https://www.visitthecapitol.gov/node/42",
+   "https://www.everycrsreport.com/files/2025-11-19_R42843_cdf621299f01d09b7cd626c88b7cd08ba51c3360.html",
+   "https://usafacts.org/answers/how-many-laws-has-congress-passed-in-its-current-term/country/united-states/",
+   "https://www.senate.gov/about/historic-buildings-spaces/rooms/presidents-room/"
+  ],
+  "review": "政治内容：请美国和中国的老师各看一遍再给学生用。"
+ }
+}
