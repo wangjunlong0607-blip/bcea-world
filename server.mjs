@@ -1,6 +1,6 @@
-// Serves the park and keeps visitors in step. Voice and video never pass through here:
-// they go straight between visitors' browsers (or through your TURN relay).
-//   PORT=8080  ROOM_CODE=optional door code  HOST_KEY=optional host password  MAX_PEOPLE=30
+// Serves the park and keeps visitors in step. Voice and video go straight between visitors' browsers.
+// Where two networks do not allow that, the voice is passed on here, from one to the other. It is never kept.
+//   PORT=8080  ROOM_CODE=optional door code  HOST_KEY=optional host password  MAX_PEOPLE=50
 //   MEDIA_DIR=folder for uploaded films (default ./media)  MAX_VIDEO_MB=300  MAX_MEDIA_MB=5000
 //   DATABASE_URL=postgres://...  where the planks of the bridge are kept (default: planks.json in MEDIA_DIR)
 //   ICE_SERVERS='[{"urls":"turn:...","username":"...","credential":"..."}]'
@@ -15,7 +15,7 @@ const same = (a, b) => { const h = s => crypto.createHash("sha256").update(Strin
 const clean = (s, n) => String(s ?? "").replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, "").trim().slice(0, n);
 
 export function createPark(env = process.env) {
-  const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "public"), max = +(env.MAX_PEOPLE || 30), code = env.ROOM_CODE || "", hostKey = env.HOST_KEY || "";
+  const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "public"), max = +(env.MAX_PEOPLE || 50), code = env.ROOM_CODE || "", hostKey = env.HOST_KEY || "";
   const ice = env.ICE_SERVERS ? JSON.parse(env.ICE_SERVERS) : [{ urls: ["stun:stun.cloudflare.com:3478", "stun:stun.miwifi.com:3478"] }];
   // ---------- films: a host uploads them, everybody watches ----------
   const media = path.resolve(env.MEDIA_DIR || path.join(path.dirname(fileURLToPath(import.meta.url)), "media")), index = path.join(media, "films.json"), limit = +(env.MAX_VIDEO_MB || 300) * 1e6, total = +(env.MAX_MEDIA_MB || 5000) * 1e6, tries = new Map();
@@ -84,10 +84,11 @@ export function createPark(env = process.env) {
   const all = (m, but) => { for (const p of people.values()) if (p !== but) send(p.ws, m); };
   const view = p => ({ id: p.id, name: p.name, look: p.look, x: p.x, z: p.z, a: p.a, mic: p.mic, cam: p.cam, bike: !!p.bike, host: p.host, muted: p.muted });
   wss.on("connection", ws => {
-    let me = null, seat = null, budget = 60; ws.alive = true; ws.on("pong", () => { ws.alive = true; });
-    const refill = setInterval(() => { budget = Math.min(80, budget + 40); }, 1000), late = setTimeout(() => me || seat || ws.close(4000, "no join"), 15000), slow = setTimeout(() => me || ws.close(4000, "no agreement"), 20 * 60000);
-    ws.on("error", () => {}); ws.on("close", () => { clearInterval(refill); clearTimeout(late); clearTimeout(slow); seats.delete(ws); if (me) { stand(me); people.delete(me.id); all({ t: "leave", id: me.id }); me = null; } });
-    ws.on("message", raw => {
+    let me = null, seat = null, budget = 60, voice = 30; ws.missed = 0; ws.on("pong", () => { ws.missed = 0; });
+    const refill = setInterval(() => { budget = Math.min(80, budget + 40); voice = Math.min(40, voice + 24); }, 1000), late = setTimeout(() => me || seat || ws.close(4000, "no join"), 15000), slow = setTimeout(() => me || ws.close(4000, "no agreement"), 20 * 60000);
+    ws.on("error", () => {}); ws.on("close", () => { clearInterval(refill); clearTimeout(late); clearTimeout(slow); seats.delete(ws); if (me) { stand(me); people.delete(me.id); for (const p of people.values()) { hear(p, me, false); hear(me, p, false); } all({ t: "leave", id: me.id }); me = null; } });
+    ws.on("message", (raw, binary) => {
+      ws.missed = 0; if (binary) { if (me && raw.length > 1 && --voice >= 0) pass(me, raw); return; }
       if (--budget < 0) return; let m; try { m = JSON.parse(raw); } catch { return; } if (!m || typeof m !== "object") return;
       if (m.t === "join") {
         if (me || seat) return; const name = clean(m.name, 20); if (!name) return send(ws, { t: "denied", why: "name" });
@@ -102,12 +103,13 @@ export function createPark(env = process.env) {
       if (m.t === "agree") {
         if (me || !seat) return; const keys = RULES.items.map(r => r.key);
         if (m.version !== RULES.version || !Array.isArray(m.keys) || !keys.every(k => m.keys.includes(k))) return send(ws, { t: "denied", why: "rules" });
-        me = { id: next++, ...seat }; seat = null; seats.delete(ws);
+        me = { id: next++, ...seat, hears: new Set(), heardBy: new Set(), told: 0, at: -99 }; seat = null; seats.delete(ws);
         send(ws, { t: "welcome", id: me.id, x: me.x, z: me.z, host: me.host, ice, films: list(), shows: showNow(), people: [...people.values()].map(view), votes, planks, tables: TABLES.map(t => seats2(t.id)) }); people.set(me.id, me); all({ t: "join", p: view(me) }, me); return;
       }
       if (!me) return;
       if (m.t === "pos") { if (![m.x, m.z, m.a].every(Number.isFinite)) return; { const p = clampSpot(m.x, flat(m.z)); me.x = p.x; const f = isleOf(p.x) ? 0 : floorOf(m.z), z = p.z; me.z = f && f < 4 && groundHeight(me.x, z + f * FLOOR) > 0 ? z + f * FLOOR : z; } me.a = m.a; me.moved = true; if (me.sit) { const t = TABLES.find(t => t.id === me.sit.table); if (Math.hypot(t.x - me.x, t.z - me.z) > 3) stand(me); } }
       else if (m.t === "duo") duo(me, m);
+      else if (m.t === "hear") { const p = people.get(m.id); if (p && p !== me) hear(me, p, !!m.on); }
       else if (m.t === "host" && m.act === "plank") { const q = me.host && planks.find(q => q.n === m.n); if (q) book.hide(q.n).then(() => { q.a = q.b = q.line = ""; q.hidden = true; all({ t: "planks", list: planks }); }).catch(e => console.error("plank could not be changed:", e.message)); }
       else if (m.t === "flags") { me.mic = !!m.mic; me.cam = !!m.cam; me.bike = !!m.bike; all({ t: "flags", id: me.id, mic: me.mic, cam: me.cam, bike: me.bike }, me); }
       else if (m.t === "vote") { const room = zoneAt(me.x, me.z).id; if (room in votes) { votes[room] = (votes[room] + 1) % 1000; all({ t: "vote", room, i: votes[room] }); } }
@@ -121,9 +123,23 @@ export function createPark(env = process.env) {
       else if (m.t === "host" && me.host) { const p = people.get(m.id); if (!p || p.host) return; if (m.act === "mute") { p.muted = !p.muted; all({ t: "muted", id: p.id, muted: p.muted }); } if (m.act === "remove") { send(p.ws, { t: "removed" }); p.ws.close(4003, "removed"); } }
     });
   });
+  // ---------- voices for those who cannot be reached directly ----------
+  // Whoever cannot connect to somebody nearby asks to hear them from here. It ends when they walk apart, just like a direct call.
+  const wanted = p => { const n = p.heardBy.size; if (n !== p.told) { p.told = n; send(p.ws, { t: "wanted", n }); } };
+  const hear = (me, p, on) => { if (on ? me.hears.size >= 48 || hearing(me, p, true) <= 0 : !me.hears.has(p.id)) return; me.hears[on ? "add" : "delete"](p.id); p.heardBy[on ? "add" : "delete"](me.id); wanted(p); };
+  function pass(me, b) {
+    const kind = b[0], sound = kind === 1; if (!(sound ? me.mic && !me.muted && b.length <= 485 : kind === 2 && me.cam && b.length <= 14001) || !me.heardBy.size) return;
+    const out = Buffer.allocUnsafe(b.length + 4); out.writeUInt32LE(me.id, 0); b.copy(out, 4);
+    for (const id of me.heardBy) { const q = people.get(id); if (!q) { me.heardBy.delete(id); continue; } if (hearing(q, me, true) <= 0) { hear(q, me, false); continue; } if (q.ws.readyState === 1 && q.ws.bufferedAmount < (sound ? 12000 : 3000)) q.ws.send(out); }
+  }
   const near = (a, b) => zoneAt(a.x, a.z).id === zoneAt(b.x, b.z).id && (hearing(a, b, true) > 0 || Math.hypot(a.x - b.x, a.z - b.z) < 14);
-  const beat = setInterval(() => { const p = []; for (const q of people.values()) if (q.moved) { p.push([q.id, +q.x.toFixed(2), +q.z.toFixed(2), +q.a.toFixed(2)]); q.moved = false; } if (p.length) all({ t: "pos", p }); }, 100);
-  const alive = setInterval(() => { for (const w of wss.clients) { if (!w.alive) { w.terminate(); continue; } w.alive = false; w.ping(); } }, 20000);
+  // Where everybody walks: those close by are told at once, those further off less often. That keeps the traffic small when many are here.
+  let tick = 0; const often = (a, b) => isleOf(a.x) !== isleOf(b.x) ? 8 : Math.hypot(a.x - b.x, a.z - b.z) < 28 || a.z > 500 !== b.z > 500 ? 1 : 3;
+  const beat = setInterval(() => {
+    tick++; const went = []; for (const q of people.values()) { if (q.moved) { q.moved = false; q.at = tick; } if (tick - q.at < 8) went.push([q, JSON.stringify([q.id, +q.x.toFixed(2), +q.z.toFixed(2), +q.a.toFixed(2)])]); } if (!went.length) return;
+    for (const p of people.values()) { let s = ""; for (const [q, t] of went) { const n = q === p ? 0 : often(p, q); if (n && tick % n === 0 && tick - q.at < n) s += (s ? "," : "") + t; } if (s && p.ws.readyState === 1 && p.ws.bufferedAmount < 1e6) p.ws.send(`{"t":"pos","p":[${s}]}`); }
+  }, 150);
+  const alive = setInterval(() => { for (const w of wss.clients) { if (++w.missed > 2) { w.terminate(); continue; } w.ping(); } }, 20000);
   server.on("close", () => { clearInterval(beat); clearInterval(alive); });
   return { server, ready, stop: () => new Promise(r => { ended = true; book.close(); for (const w of wss.clients) w.terminate(); wss.close(); server.close(r); }) };
 }
