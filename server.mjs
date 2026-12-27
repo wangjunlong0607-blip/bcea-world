@@ -1,6 +1,6 @@
 // Serves the park and keeps visitors in step. Voice and video go straight between visitors' browsers.
 // Where two networks do not allow that, the voice is passed on here, from one to the other. It is never kept.
-//   PORT=8080  ROOM_CODE=optional door code  HOST_KEY=optional host password  MAX_PEOPLE=50
+//   PORT=8080  ROOM_CODE=optional door code  HOST_KEY=optional host password  MAX_PEOPLE=60
 //   MEDIA_DIR=folder for uploaded films (default ./media)  MAX_VIDEO_MB=300  MAX_MEDIA_MB=5000
 //   DATABASE_URL=postgres://...  where the planks of the bridge are kept (default: planks.json in MEDIA_DIR)
 //   ICE_SERVERS='[{"urls":"turn:...","username":"...","credential":"..."}]'
@@ -15,7 +15,7 @@ const same = (a, b) => { const h = s => crypto.createHash("sha256").update(Strin
 const clean = (s, n) => String(s ?? "").replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, "").trim().slice(0, n);
 
 export function createPark(env = process.env) {
-  const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "public"), max = +(env.MAX_PEOPLE || 50), code = env.ROOM_CODE || "", hostKey = env.HOST_KEY || "";
+  const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "public"), max = +(env.MAX_PEOPLE || 60), code = env.ROOM_CODE || "", hostKey = env.HOST_KEY || "";
   const ice = env.ICE_SERVERS ? JSON.parse(env.ICE_SERVERS) : [{ urls: ["stun:stun.cloudflare.com:3478", "stun:stun.miwifi.com:3478"] }];
   // ---------- films: a host uploads them, everybody watches ----------
   const media = path.resolve(env.MEDIA_DIR || path.join(path.dirname(fileURLToPath(import.meta.url)), "media")), index = path.join(media, "films.json"), limit = +(env.MAX_VIDEO_MB || 300) * 1e6, total = +(env.MAX_MEDIA_MB || 5000) * 1e6, tries = new Map();
